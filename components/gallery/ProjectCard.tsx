@@ -13,9 +13,10 @@ type ProjectCardProps = {
   project: GalleryProject
   onSelect?: (id: string) => void
   eager?: boolean
+  sizes?: string
 }
 
-export default function ProjectCard({ project, onSelect, eager = false }: ProjectCardProps) {
+export default function ProjectCard({ project, onSelect, eager = false, sizes = IMAGE_SIZES.galleryGrid }: ProjectCardProps) {
   const categoryLabel = galleryCategoryLabels[project.category]
   const hasSlider = Boolean(project.before)
   const openProject = () => onSelect?.(project.id)
@@ -49,6 +50,7 @@ export default function ProjectCard({ project, onSelect, eager = false }: Projec
           before={{ ...project.before, priority: eager }}
           after={{ ...project.after, priority: eager }}
           aspectClassName="aspect-[4/3] rounded-none"
+          sizes={sizes}
           hint="Slide to compare"
           onActivate={openProject}
         />
@@ -63,7 +65,7 @@ export default function ProjectCard({ project, onSelect, eager = false }: Projec
             src={project.after.src}
             alt={project.after.alt}
             fill
-            sizes={IMAGE_SIZES.galleryGrid}
+            sizes={sizes}
             priority={eager}
             style={project.after.objectPosition ? { objectPosition: project.after.objectPosition } : undefined}
           />

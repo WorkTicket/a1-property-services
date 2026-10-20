@@ -67,13 +67,14 @@ function flattenRscFiles() {
   walk(OUT, (full, entry) => {
     if (!entry.isDirectory() || !entry.name.startsWith('__next.')) return
     const parent = path.dirname(full)
-    for (const child of readdirSync(full, { withFileTypes: true })) {
-      if (!child.isFile() || !child.name.endsWith('.txt')) continue
-      const dotted = path.join(parent, `${entry.name}.${child.name}`)
-      if (existsSync(dotted)) continue
-      copyFileSync(path.join(full, child.name), dotted)
+    walk(full, (childPath, child) => {
+      if (!child.isFile() || !child.name.endsWith('.txt')) return
+      const segment = path.relative(full, childPath).split(path.sep).join('.')
+      const dotted = path.join(parent, `${entry.name}.${segment}`)
+      if (existsSync(dotted)) return
+      copyFileSync(childPath, dotted)
       copied++
-    }
+    })
   })
   return copied
 }

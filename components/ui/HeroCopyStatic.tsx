@@ -79,10 +79,10 @@ export default function HeroCopyStatic({
           display: 'flex',
           alignItems: 'center',
           justifyContent: eyebrowAlign,
-          gap: editorial ? '0.85rem' : '0.75rem',
+          gap: editorial ? 'clamp(0.5rem, 2vw, 0.85rem)' : '0.75rem',
           color: '#fff',
           letterSpacing: editorial ? '0.22em' : eyebrowStyle.letterSpacing,
-          fontSize: editorial ? '11px' : eyebrowStyle.fontSize,
+          fontSize: editorial ? 'clamp(0.5625rem, 2.6vw, 0.6875rem)' : eyebrowStyle.fontSize,
           textShadow: editorial ? '0 1px 10px rgba(0,0,0,0.55)' : undefined,
         }}
       >
@@ -91,7 +91,7 @@ export default function HeroCopyStatic({
             aria-hidden="true"
             style={{
               display: 'inline-block',
-              width: '2.75rem',
+              width: 'clamp(1.25rem, 4vw, 2.75rem)',
               height: '1.5px',
               background: BRAND_ACCENT,
               flexShrink: 0,

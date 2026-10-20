@@ -66,8 +66,12 @@ export default function LazyQuoteForm({ eager = false, ...props }: LazyQuoteForm
     }
   }, [eager])
 
+  // Reserve the loaded compact form's space so mounting it cannot push the footer down.
   return (
-    <div ref={ref}>
+    <div
+      ref={ref}
+      className={props.compact && !props.lockService ? 'min-h-[32.5rem] sm:min-h-[23.75rem]' : undefined}
+    >
       {Form ? <Form {...props} /> : <QuoteFormSkeleton compact={props.compact} />}
     </div>
   )

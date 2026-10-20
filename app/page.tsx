@@ -22,7 +22,7 @@ import { sinceYearPhrase, startedInYearPhrase } from '@/lib/years-in-business'
 import StatsBar from '@/components/sections/StatsBar'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import FaqAccordion from '@/components/ui/FaqAccordion'
-import ProjectPreviewGrid from '@/components/gallery/LazyProjectPreviewGrid'
+import ProjectPreviewGrid from '@/components/gallery/ProjectPreviewGrid'
 
 export const metadata: Metadata = generatePageMetadata({
   title: siteConfig.homeTitle,
@@ -168,8 +168,8 @@ export default function HomePage() {
                         src={imageSrc}
                         alt={feature.name}
                         fill
-                        sizes={IMAGE_SIZES.thirdCol}
-                        maxWidth={768}
+                        sizes={IMAGE_SIZES.homeHardscape}
+                        maxWidth={1280}
                         className="card-image-zoom object-cover"
                       />
                     </div>

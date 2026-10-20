@@ -53,9 +53,11 @@ export default function ResponsiveImage({
       })}
       <img
         src={getVariantUrl(src, 'webp', priority ? 1536 : 768)}
+        srcSet={buildSrcset(src, 'webp', maxWidth)}
+        sizes={sizes}
         alt={alt}
-        width={fill ? dimensions?.width : width}
-        height={fill ? dimensions?.height : height}
+        width={width ?? dimensions?.width}
+        height={height ?? dimensions?.height}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}

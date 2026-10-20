@@ -11,12 +11,16 @@ export const IMAGE_SIZES = {
   homeHero: '(max-aspect-ratio: 3/2) max(100vw, 150vh), 100vw',
   /** Inner-page heroes are ~50vh; 1280 CSS px keeps 2x displays on the 1920 variant. */
   pageHero: '(max-width: 768px) 100vw, 1280px',
-  /** Two-column grids inside section-inner (~640px max display width). */
-  halfCol: '(max-width: 1024px) 100vw, (max-width: 1280px) 50vw, 640px',
+  /** Two-column grids inside section-inner (~592px max display width). */
+  halfCol: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 56px), 592px',
   /** Three-column service cards (~400px max display width). */
   thirdCol: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
-  /** 1–3 column gallery cards (~420px CSS on desktop, 2x → 840). */
-  galleryGrid: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 768px',
+  /** Homepage hardscape cards: one column, two at sm, four at lg. */
+  homeHardscape: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 36px), (max-width: 1279px) calc(25vw - 30px), 290px',
+  /** Gallery cards switch to two columns at sm and three at lg. */
+  galleryGrid: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 36px), (max-width: 1279px) calc(33.33vw - 43px), 384px',
+  /** Two-column project previews switch columns at md (768px). */
+  galleryPreview: '(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 48px), 592px',
   /** Project modal image pane (~half of max-w-5xl, 2x → 1440). */
   galleryModal: '(max-width: 1024px) 100vw, 720px',
   /** Case-study slider matches the article column (max-w-3xl, 2x → 1536). */

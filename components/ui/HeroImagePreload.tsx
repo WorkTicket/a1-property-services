@@ -4,6 +4,7 @@ import { IMAGE_SIZES } from '@/lib/image-sizes'
 
 type HeroImagePreloadProps = {
   src: string
+  mobileSrc?: string
   sizes?: string
   maxWidth?: number
 }
@@ -11,6 +12,7 @@ type HeroImagePreloadProps = {
 /** One AVIF preload hint. A second raw <link> duplicates the request. */
 export default function HeroImagePreload({
   src,
+  mobileSrc,
   sizes = IMAGE_SIZES.hero,
   maxWidth,
 }: HeroImagePreloadProps) {
@@ -21,6 +23,17 @@ export default function HeroImagePreload({
     imageSrcSet: getLcpPreloadSrcset(src, maxWidth),
     imageSizes: sizes,
     fetchPriority: 'high',
+    ...(mobileSrc ? { media: '(min-width: 768px)' } : {}),
   })
+  if (mobileSrc) {
+    preload(getLcpPreloadHref(mobileSrc), {
+      as: 'image',
+      type: 'image/avif',
+      imageSrcSet: getLcpPreloadSrcset(mobileSrc),
+      imageSizes: '100vw',
+      media: '(max-width: 767px)',
+      fetchPriority: 'high',
+    })
+  }
   return null
 }

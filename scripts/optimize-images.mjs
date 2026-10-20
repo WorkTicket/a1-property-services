@@ -1,6 +1,7 @@
 import sharp from 'sharp'
 import { readdirSync, statSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
 import path from 'path'
+import { createHash } from 'node:crypto'
 
 const ROOT = path.resolve('public/images')
 const OUTPUT_DIR = path.join(ROOT, 'generated')
@@ -16,21 +17,36 @@ const FORMAT_CONFIG = {
 }
 
 const HERO_FORMAT_CONFIG = {
-  avif: { quality: 62, effort: 6, lossless: false },
-  webp: { quality: 82, effort: 6 },
+  avif: { quality: 45, effort: 4, lossless: false },
+  webp: { quality: 76, effort: 5 },
   jpeg: { quality: 88, mozjpeg: true },
 }
 
 const HERO_MOBILE_WEBP_CONFIG = { quality: 76, effort: 6 }
 
+// Preserve fine foliage, masonry and water detail on homepage photos without
+// raising the payload of every image on the site. Effort affects build time only.
+const HOME_PHOTO_NAMES = new Set([
+  'hero-background-image', 'hero-background-image-mobile',
+  'wall-after-4', 'patio-after-2', 'driveway-after-2', 'water-pond-after',
+  'wall-before-2', 'wall-after-2', 'wall-before-3', 'wall-after-3',
+  'patio-before-4', 'patio-after-4', 'driveway-before-2',
+])
+const HOME_PHOTO_FORMAT_CONFIG = {
+  avif: { quality: 58, effort: 6, lossless: false },
+  webp: { quality: 84, effort: 6 },
+  jpeg: { quality: 88, mozjpeg: true },
+}
+
 const GALLERY_FORMAT_CONFIG = {
-  avif: { quality: 68, effort: 7, lossless: false },
-  webp: { quality: 88, effort: 6 },
+  avif: { quality: 50, effort: 4, lossless: false },
+  webp: { quality: 78, effort: 5 },
   jpeg: { quality: 85, mozjpeg: true },
 }
 
 const HERO_MAX_WIDTH = 2560
 const GALLERY_MAX_WIDTH = 2560
+const MOBILE_HERO_NAME = 'hero-background-image-mobile'
 
 const HERO_NAMES = new Set([
   'hero-background-image', 'contact-page-hero', 'paver-patio-hero',
@@ -59,9 +75,10 @@ function getFormatConfig(isHero, isGallery, format) {
   return FORMAT_CONFIG[format]
 }
 
-function getBreakpoints(width, isHero, isGallery) {
+function getBreakpoints(width, isHero, isGallery, isMobileHero = false) {
   const capped = BREAKPOINTS.filter((bp) => bp <= width)
   const withOriginal = [...capped, width].filter((v, i, a) => a.indexOf(v) === i)
+  if (isMobileHero) return withOriginal
 
   if (isHero) {
     const heroBreakpoints = BREAKPOINTS.filter((bp) => bp <= HERO_MAX_WIDTH)
@@ -88,7 +105,8 @@ async function generateBlurPlaceholder(input, meta) {
 async function processImage(filePath) {
   const parsed = path.parse(filePath)
   const name = parsed.name
-  const isHero = HERO_NAMES.has(name)
+  const isMobileHero = name === MOBILE_HERO_NAME
+  const isHero = HERO_NAMES.has(name) || isMobileHero
   const isGallery = isGalleryImage(name)
   const sourceBuf = readFileSync(filePath)
   const input = sharp(sourceBuf).rotate()
@@ -96,7 +114,7 @@ async function processImage(filePath) {
   const originalWidth = meta.width
   const originalHeight = meta.height
   const aspectRatio = originalWidth / originalHeight
-  const breakpoints = getBreakpoints(originalWidth, isHero, isGallery)
+  const breakpoints = getBreakpoints(originalWidth, isHero, isGallery, isMobileHero)
 
   const variants = {}
   const blurPlaceholder = await generateBlurPlaceholder(input, meta)
@@ -105,12 +123,12 @@ async function processImage(filePath) {
     variants[format] = {}
     for (const bp of breakpoints) {
       let formatConfig = getFormatConfig(isHero, isGallery, format)
-      if (isHero && format === 'webp' && bp <= 768) {
+      if (HOME_PHOTO_NAMES.has(name)) {
+        formatConfig = HOME_PHOTO_FORMAT_CONFIG[format]
+      } else if (isHero && format === 'webp' && bp <= 768) {
         formatConfig = HERO_MOBILE_WEBP_CONFIG
       }
       const height = Math.round(bp / aspectRatio)
-      const filename = `${name}-${bp}.${format}`
-      const outputPath = path.join(OUTPUT_DIR, filename)
 
       const upscale = (isHero || isGallery) && bp > originalWidth
       let pipeline = input.clone().resize(bp, height, {
@@ -135,6 +153,13 @@ async function processImage(filePath) {
           break
       }
       const buf = await pipeline.toBuffer()
+      // Images have immutable cache headers; changed bytes need a new URL.
+      const hash = createHash('sha256').update(buf).digest('hex').slice(0, 10)
+      const legacyFilename = `${name}-${bp}.${format}`
+      const legacyPath = path.join(OUTPUT_DIR, legacyFilename)
+      const unchanged = existsSync(legacyPath) && readFileSync(legacyPath).equals(buf)
+      const filename = unchanged ? legacyFilename : `${name}-${bp}-${hash}.${format}`
+      const outputPath = path.join(OUTPUT_DIR, filename)
       writeFileSync(outputPath, buf)
 
       const relPath = `/images/generated/${filename}`
@@ -161,14 +186,26 @@ async function main() {
     mkdirSync(OUTPUT_DIR, { recursive: true })
   }
 
+  const selected = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7)
+  const selection = selected ? new RegExp(selected) : null
+  // Match the narrow crop shown by object-fit: cover on the full-height phone hero.
+  // Keep it reproducible whenever the main hero is replaced.
+  if (!selection || selection.test('hero-background-image') || selection.test(MOBILE_HERO_NAME)) {
+    await sharp(path.join(ROOT, 'hero-background-image.webp'))
+      .rotate()
+      .resize(960, 1920, { fit: 'cover', position: 'centre' })
+      .webp({ quality: 95 })
+      .toFile(path.join(ROOT, `${MOBILE_HERO_NAME}.webp`))
+  }
   const imageFiles = readdirSync(ROOT, { recursive: true })
     .filter((f) => typeof f === 'string' && /\.(webp|png|jpg|jpeg)$/i.test(f))
     .filter((f) => !f.startsWith('generated') && !f.startsWith('gallery-hq'))
     .map((f) => path.join(ROOT, f))
+    .filter((f) => !selection || selection.test(path.parse(f).name))
 
   console.log(`Processing ${imageFiles.length} images...`)
 
-  const manifest = {}
+  const manifest = selection && existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {}
   let processed = 0
 
   for (const f of imageFiles) {

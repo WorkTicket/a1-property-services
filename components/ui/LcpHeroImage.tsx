@@ -5,6 +5,7 @@ import { buildSrcset, getBlurPlaceholder, getImageDimensions, getVariantUrl } fr
 
 type LcpHeroImageProps = {
   src: string
+  mobileSrc?: string
   alt: string
   sizes?: string
   maxWidth?: number
@@ -15,6 +16,7 @@ type LcpHeroImageProps = {
 /** LCP hero: AVIF-first picture; preload in HeroImagePreload must use the same format. */
 export default function LcpHeroImage({
   src,
+  mobileSrc,
   alt,
   sizes = IMAGE_SIZES.hero,
   maxWidth,
@@ -48,6 +50,8 @@ export default function LcpHeroImage({
       className={cn('absolute inset-0 block h-full w-full bg-neutral-900', className)}
       style={pictureStyle}
     >
+      {mobileSrc ? <source media="(max-width: 767px)" srcSet={buildSrcset(mobileSrc, 'avif')} sizes="100vw" type="image/avif" /> : null}
+      {mobileSrc ? <source media="(max-width: 767px)" srcSet={buildSrcset(mobileSrc, 'webp')} sizes="100vw" type="image/webp" /> : null}
       <source srcSet={avifSrcset} sizes={sizes} type="image/avif" />
       <source srcSet={webpSrcset} sizes={sizes} type="image/webp" />
       <img

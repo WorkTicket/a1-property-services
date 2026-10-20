@@ -32,7 +32,7 @@ export default function CookieConsentBanner() {
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-describedby="cookie-consent-desc"
-      className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px))] z-[70] border-t border-black/[0.06] bg-white/95 p-4 shadow-[0_-16px_48px_-12px_rgba(13,13,13,0.18)] backdrop-blur-md md:bottom-0 md:p-5"
+      className="fixed inset-x-0 bottom-[var(--mobile-cta-offset,0px)] z-[70] border-t border-black/[0.06] bg-white/95 p-4 shadow-[0_-16px_48px_-12px_rgba(13,13,13,0.18)] backdrop-blur-md md:bottom-0 md:p-5"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="min-w-0 flex-1">

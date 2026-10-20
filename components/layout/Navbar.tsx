@@ -717,7 +717,7 @@ export default function Navbar() {
           )
         : []
       const sticky = document.querySelector<HTMLElement>('.sticky-cta-bar--fixed')
-      const stickyVisible = Boolean(sticky && getComputedStyle(sticky).display !== 'none')
+      const stickyVisible = Boolean(sticky && !sticky.inert && getComputedStyle(sticky).display !== 'none')
       const stickyItems = stickyVisible
         ? Array.from(sticky!.querySelectorAll<HTMLElement>('a[href]'))
         : []

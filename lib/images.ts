@@ -88,6 +88,7 @@ const siteImages = {
 
   // Page heroes: unique per page
   homeHero: img('hero-background-image.webp'),
+  homeHeroMobile: img('hero-background-image-mobile.webp'),
   homeHeroVideoMp4: img('hero-drone-cedar-falls.mp4'),
   homeHeroVideoWebm: img('hero-drone-cedar-falls.webm'),
   servicesHero: img('services-hero.webp'),

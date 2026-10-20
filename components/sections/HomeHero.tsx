@@ -15,13 +15,19 @@ import HeroOverlay from '@/components/ui/HeroOverlay'
 export default function HomeHero() {
   return (
     <>
-      <HeroImagePreload src={siteImages.homeHero} sizes={IMAGE_SIZES.homeHero} maxWidth={2560} />
+      <HeroImagePreload
+        src={siteImages.homeHero}
+        mobileSrc={siteImages.homeHeroMobile}
+        sizes={IMAGE_SIZES.homeHero}
+        maxWidth={2560}
+      />
 
-      <section className="home-hero">
+      <section className="home-hero" data-page-hero>
         <div className="home-hero-media">
           <div className="home-hero-media-zoom">
             <LcpHeroImage
               src={siteImages.homeHero}
+              mobileSrc={siteImages.homeHeroMobile}
               alt="Aerial view of Cedar Falls, Iowa"
               sizes={IMAGE_SIZES.homeHero}
               maxWidth={2560}

@@ -1,10 +1,13 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import LazyProjectCard from '@/components/gallery/LazyProjectCard'
-import ProjectModal from '@/components/gallery/ProjectModal'
+import ProjectCard from '@/components/gallery/ProjectCard'
+import dynamic from 'next/dynamic'
+import { IMAGE_SIZES } from '@/lib/image-sizes'
 import type { GalleryProject } from '@/lib/images'
 import { cn } from '@/lib/utils'
+
+const ProjectModal = dynamic(() => import('@/components/gallery/ProjectModal'))
 
 type ProjectPreviewGridProps = {
   projects: GalleryProject[]
@@ -27,10 +30,11 @@ export default function ProjectPreviewGrid({ projects, columns = 2 }: ProjectPre
         )}
       >
         {projects.map((project) => (
-          <LazyProjectCard
+          <ProjectCard
             key={project.id}
             project={project}
             onSelect={handleSelect}
+            sizes={columns === 3 ? IMAGE_SIZES.galleryGrid : IMAGE_SIZES.galleryPreview}
           />
         ))}
       </div>

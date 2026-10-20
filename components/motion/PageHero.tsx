@@ -8,7 +8,7 @@ import { IMAGE_SIZES } from '@/lib/image-sizes'
 const PAGE_HERO_MAX_WIDTH = 1920
 
 const heroSizeClasses = {
-  default: 'h-[50vh] min-h-[360px] md:h-[55vh] md:min-h-[420px]',
+  default: 'min-h-[max(50svh,360px)] md:min-h-[max(55svh,420px)]',
   compact: 'min-h-[22rem] md:min-h-[26rem]',
 } as const
 
@@ -52,6 +52,7 @@ export default function PageHero({
         />
       ) : null}
       <section
+        data-page-hero
         className={`relative overflow-hidden flex ${heroLayoutClasses[size]} ${heroSizeClasses[size]} text-white ${usePhoto ? '' : 'bg-hero-gradient'}`}
       >
         {usePhoto && imageSrc && (

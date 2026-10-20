@@ -6,6 +6,7 @@
  *   node scripts/lighthouse-audit.mjs                    # localhost after build
  *   node scripts/lighthouse-audit.mjs --url https://preview.a1pslandscape.com
  *   node scripts/lighthouse-audit.mjs --mobile-only
+ *   node scripts/lighthouse-audit.mjs --pages /,/gallery
  */
 
 import { spawn, spawnSync } from 'node:child_process'
@@ -21,7 +22,7 @@ const liveUrl = args.includes('--url') ? args[args.indexOf('--url') + 1] : null
 const mobileOnly = args.includes('--mobile-only')
 const desktopOnly = args.includes('--desktop-only')
 
-const PAGES = [
+const DEFAULT_PAGES = [
   '/',
   '/services',
   '/services/retaining-walls',
@@ -39,6 +40,12 @@ const PAGES = [
   '/cedar-falls/landscape-installation',
   '/waterloo/lawn-care-mowing',
 ]
+
+const requestedPages = args.includes('--pages') ? args[args.indexOf('--pages') + 1] : null
+const PAGES = requestedPages ? requestedPages.split(',').map((page) => page.trim()).filter(Boolean) : DEFAULT_PAGES
+if (PAGES.length === 0 || PAGES.some((page) => !page.startsWith('/') || page.startsWith('//'))) {
+  throw new Error('--pages must contain comma-separated paths, for example /,/gallery')
+}
 
 function run(cmd, cmdArgs, opts = {}) {
   const result = spawnSync(cmd, cmdArgs, {
@@ -63,16 +70,15 @@ function runLighthouse(url, formFactor, outfile) {
     '--only-categories=performance',
     `--form-factor=${formFactor}`,
     `--screenEmulation.mobile=${formFactor === 'mobile'}`,
-    '--throttling.cpuSlowdownMultiplier=4',
+    `--throttling.cpuSlowdownMultiplier=${formFactor === 'desktop' ? 1 : 4}`,
     '--output=json',
     `--output-path=${outfile}`,
     '--quiet',
     '--chrome-flags=--headless',
   ]
 
-  if (formFactor === 'desktop') {
-    lhArgs.push('--screenEmulation.mobile=false')
-  }
+  if (formFactor === 'desktop') lhArgs.push('--preset=desktop')
+  if (args.includes('--save-assets')) lhArgs.push('--save-assets')
 
   run('npx', ['lighthouse', ...lhArgs])
 }
