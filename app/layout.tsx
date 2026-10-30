@@ -28,7 +28,7 @@ const googleTagsBootstrap = buildGoogleTagsBootstrap(gaId, adsId)
 const playfair = Playfair_Display({
   subsets: ['latin'],
   variable: '--font-display',
-  display: 'swap',
+  display: 'optional',
   weight: ['700'],
   preload: false,
   adjustFontFallback: true,
@@ -37,7 +37,7 @@ const playfair = Playfair_Display({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-body',
-  display: 'swap',
+  display: 'optional',
   weight: ['400', '500', '600'],
   preload: false,
   adjustFontFallback: true,
@@ -97,9 +97,16 @@ export default function RootLayout({
   const localBusinessJsonLd = buildLocalBusinessJsonLd()
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${playfair.variable} ${inter.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <SitePreloaderHead fontClassNames={[playfair.variable, inter.variable]} />
+        {/* Font variables are present in the initial HTML to avoid a late
+            font-class swap causing layout shift on mobile. */}
+        <SitePreloaderHead />
         <link rel="icon" href="/images/icon.webp" type="image/webp" />
         <link rel="apple-touch-icon" href="/images/icon.webp" />
         <link rel="alternate" type="application/rss+xml" title="A1 Property Services Blog" href="/feed.xml" />
