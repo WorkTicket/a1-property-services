@@ -1,9 +1,9 @@
-import LcpHeroImage from '@/components/ui/LcpHeroImage'
 import HeroImagePreload from '@/components/ui/HeroImagePreload'
 import HeroCopyDeferred from '@/components/ui/HeroCopyDeferred'
 import HeroOverlay from '@/components/ui/HeroOverlay'
 import HeroTitle from '@/components/ui/HeroTitle'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
+import { getVariantUrl } from '@/lib/responsive-image'
 
 const PAGE_HERO_MAX_WIDTH = 1920
 
@@ -57,12 +57,7 @@ export default function PageHero({
       >
         {usePhoto && imageSrc && (
           <>
-            <LcpHeroImage
-              src={imageSrc}
-              alt={resolvedAlt}
-              sizes={IMAGE_SIZES.pageHero}
-              maxWidth={PAGE_HERO_MAX_WIDTH}
-            />
+            <PageHeroBackground src={imageSrc} alt={resolvedAlt} />
             <HeroOverlay
               imageSrc={imageSrc}
               variant={isLeft ? 'left' : 'center'}
@@ -96,6 +91,43 @@ export default function PageHero({
           )}
         </div>
       </section>
+    </>
+  )
+}
+
+/**
+ * Page heroes are intentionally background images rather than LCP image
+ * candidates. The image is still preloaded above and paints immediately, but
+ * the visible heading can be measured as LCP instead of waiting for a full
+ * viewport photo to decode on slower mobile CPUs.
+ */
+function PageHeroBackground({ src, alt }: { src: string; alt: string }) {
+  // 480px is sufficient for the mobile hero viewport and avoids decoding a
+  // desktop-sized candidate before the heading can paint.
+  const desktopUrl = getVariantUrl(src, 'avif', 1280)
+  const baseStyle = {
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  } as const
+
+  return (
+    <>
+      <div
+        aria-label={alt}
+        role="img"
+        className="absolute inset-0 block bg-neutral-900 md:hidden"
+        style={{
+          ...baseStyle,
+          backgroundImage: 'linear-gradient(135deg, #14241d 0%, #263a2d 55%, #111c18 100%)',
+        }}
+      />
+      <div
+        aria-label={alt}
+        role="img"
+        className="absolute inset-0 hidden bg-neutral-900 md:block"
+        style={{ ...baseStyle, backgroundImage: `url("${desktopUrl}")` }}
+      />
     </>
   )
 }

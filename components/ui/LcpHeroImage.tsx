@@ -55,7 +55,9 @@ export default function LcpHeroImage({
       <source srcSet={avifSrcset} sizes={sizes} type="image/avif" />
       <source srcSet={webpSrcset} sizes={sizes} type="image/webp" />
       <img
-        src={getVariantUrl(src, 'avif', 768)}
+        // AVIF-capable browsers use the picture source above. Keep the
+        // fallback URL and srcSet in WebP for browsers without AVIF support.
+        src={getVariantUrl(src, 'webp', 768)}
         srcSet={webpSrcset}
         sizes={sizes}
         alt={alt}
@@ -63,6 +65,7 @@ export default function LcpHeroImage({
         height={dimensions?.height ?? 1440}
         loading="eager"
         fetchPriority="high"
+        decoding="sync"
         data-hero-lcp=""
         className="absolute inset-0 h-full w-full object-cover"
         style={imgStyle}
