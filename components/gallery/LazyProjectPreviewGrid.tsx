@@ -33,10 +33,7 @@ export default function LazyProjectPreviewGrid({
           observer.disconnect()
         }
       },
-      // Keep the gallery's slider handlers and image components out of the
-      // initial mobile render. They load as the grid actually approaches the
-      // viewport instead of competing with the page hero.
-      { rootMargin: '100px' },
+      { rootMargin: '400px' },
     )
 
     observer.observe(el)
