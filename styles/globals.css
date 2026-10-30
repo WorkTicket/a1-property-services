@@ -212,14 +212,13 @@
 
   .section {
     @apply py-24 md:py-32;
+    /* Avoid below-the-fold sections competing with the hero on mobile while
+       preserving their reserved space to prevent layout shifts. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
 
   @media (min-width: 768px) {
-    .section {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 900px;
-    }
-
     #estimate {
       content-visibility: visible;
       contain-intrinsic-size: none;
