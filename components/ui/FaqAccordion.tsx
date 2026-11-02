@@ -13,7 +13,7 @@ type FaqAccordionProps = {
  *  so long FAQ pages do not expand dozens of panels before layout settles. */
 export default function FaqAccordion({ items }: FaqAccordionProps) {
   return (
-    <div className="mt-10 space-y-3">
+    <div className="stack-content space-y-3">
       {items.map((faq) => (
         <details
           key={faq.q}

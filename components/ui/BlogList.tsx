@@ -162,10 +162,10 @@ export default function BlogList({ posts }: { posts: BlogIndexPost[] }) {
           ) : null}
 
           {compactPosts.length > 0 ? (
-            <div className="mt-10 border-t border-black/10 pt-8">
+            <div className="stack-content border-t border-black/10 pt-8">
               <p className="section-eyebrow">Archive</p>
-              <h2 className="section-heading mt-3">More Articles</h2>
-              <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
+              <h2 className="section-heading mt-4">More Articles</h2>
+              <div className="stack-lead divide-y divide-black/10 border-y border-black/10">
                 {compactPosts.map((post) => (
                   <CompactRow key={post.slug} post={post} />
                 ))}

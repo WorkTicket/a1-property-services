@@ -25,6 +25,7 @@ type BeforeAfterSliderProps = {
   featured?: boolean
   hint?: string
   onActivate?: () => void
+  compact?: boolean
 }
 
 const DRAG_THRESHOLD = 10
@@ -100,6 +101,7 @@ export default function BeforeAfterSlider({
   featured = false,
   hint,
   onActivate,
+  compact = false,
 }: BeforeAfterSliderProps) {
   const resolvedSizes = sizes ?? (featured ? IMAGE_SIZES.galleryFeatured : IMAGE_SIZES.galleryGrid)
   const resolvedFallback =
@@ -115,12 +117,6 @@ export default function BeforeAfterSlider({
   const hasMoved = useRef(false)
   const suppressActivate = useRef(false)
   const [hintVisible, setHintVisible] = useState(Boolean(hint))
-  /** Load the "before" layer only after the user engages — halves image requests until then. */
-  const [beforeReady, setBeforeReady] = useState(Boolean(before.priority || after.priority))
-
-  const ensureBeforeReady = useCallback(() => {
-    setBeforeReady(true)
-  }, [])
 
   const applyPosition = useCallback((pct: number) => {
     positionRef.current = pct
@@ -162,14 +158,13 @@ export default function BeforeAfterSlider({
 
   const beginDrag = useCallback(
     (e: React.PointerEvent) => {
-      ensureBeforeReady()
       isDragging.current = true
       setHintVisible(false)
       containerRef.current?.setPointerCapture(e.pointerId)
       containerRef.current?.classList.add('ba-slider-active')
       updatePosition(e.clientX)
     },
-    [ensureBeforeReady, updatePosition],
+    [updatePosition],
   )
 
   const resetPointerState = useCallback(() => {
@@ -180,7 +175,6 @@ export default function BeforeAfterSlider({
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
 
-    ensureBeforeReady()
     hasMoved.current = false
     suppressActivate.current = false
     pointerStart.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
@@ -256,7 +250,6 @@ export default function BeforeAfterSlider({
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
-      ensureBeforeReady()
       setHintVisible(false)
       const next = positionRef.current + (e.key === 'ArrowRight' ? 5 : -5)
       applyPosition(Math.max(0, Math.min(100, next)))
@@ -282,7 +275,6 @@ export default function BeforeAfterSlider({
           onPointerMove={handlePointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
-          onFocus={ensureBeforeReady}
           onKeyDown={handleKeyDown}
         >
           <SliderPicture
@@ -299,26 +291,22 @@ export default function BeforeAfterSlider({
             className="ba-slider-before absolute inset-0 [transform:translateZ(0)]"
             style={{ clipPath: 'inset(0 50% 0 0)' }}
           >
-            {beforeReady ? (
-              <SliderPicture
-                src={before.src}
-                alt={before.alt}
-                className="saturate-[0.75]"
-                objectPosition={before.objectPosition}
-                priority={before.priority}
-                sizes={resolvedSizes}
-                fallbackWidth={resolvedFallback}
-              />
-            ) : (
-              <div className="absolute inset-0 bg-neutral-300/40" aria-hidden />
-            )}
+            <SliderPicture
+              src={before.src}
+              alt={before.alt}
+              className="saturate-[0.75]"
+              objectPosition={before.objectPosition}
+              priority={before.priority}
+              sizes={resolvedSizes}
+              fallbackWidth={resolvedFallback}
+            />
           </div>
 
           <div
             ref={handleRef}
             className={cn(
               'ba-slider-handle absolute inset-y-0 z-10 [transform:translate3d(-50%,0,0)]',
-              featured ? 'w-24 sm:w-16' : 'w-24 sm:w-14',
+              compact ? 'w-10' : featured ? 'w-24 sm:w-16' : 'w-24 sm:w-14',
             )}
             style={{ left: '50%' }}
           >
@@ -326,11 +314,11 @@ export default function BeforeAfterSlider({
             <div
               className={cn(
                 'absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-brand-gold shadow-lg',
-                featured ? 'h-16 w-16 sm:h-14 sm:w-14' : 'h-14 w-14 sm:h-10 sm:w-10',
+                compact ? 'h-8 w-8' : featured ? 'h-16 w-16 sm:h-14 sm:w-14' : 'h-14 w-14 sm:h-10 sm:w-10',
               )}
             >
               <ChevronsLeftRight
-                className={cn('text-white', featured ? 'h-7 w-7 sm:h-6 sm:w-6' : 'h-6 w-6 sm:h-4 sm:w-4')}
+                className={cn('text-white', compact ? 'h-3.5 w-3.5' : featured ? 'h-7 w-7 sm:h-6 sm:w-6' : 'h-6 w-6 sm:h-4 sm:w-4')}
                 aria-hidden
               />
             </div>
@@ -338,22 +326,22 @@ export default function BeforeAfterSlider({
 
           <span
             className={cn(
-              'pointer-events-none absolute bottom-3 left-3 z-20 rounded-md bg-black/60 font-semibold uppercase tracking-wide text-white backdrop-blur-[2px]',
-              featured ? 'px-3 py-1.5 text-[11px]' : 'px-2.5 py-1 text-[10px]',
+              'pointer-events-none absolute z-20 rounded-md bg-black/60 font-semibold uppercase tracking-wide text-white backdrop-blur-[2px]',
+              compact ? 'bottom-2 left-2 px-1.5 py-0.5 text-[9px]' : featured ? 'bottom-3 left-3 px-3 py-1.5 text-[11px]' : 'bottom-3 left-3 px-2.5 py-1 text-[10px]',
             )}
           >
             Before
           </span>
           <span
             className={cn(
-              'pointer-events-none absolute bottom-3 right-3 z-20 rounded-md bg-black/60 font-semibold uppercase tracking-wide text-white backdrop-blur-[2px]',
-              featured ? 'px-3 py-1.5 text-[11px]' : 'px-2.5 py-1 text-[10px]',
+              'pointer-events-none absolute z-20 rounded-md bg-black/60 font-semibold uppercase tracking-wide text-white backdrop-blur-[2px]',
+              compact ? 'bottom-2 right-2 px-1.5 py-0.5 text-[9px]' : featured ? 'bottom-3 right-3 px-3 py-1.5 text-[11px]' : 'bottom-3 right-3 px-2.5 py-1 text-[10px]',
             )}
           >
             After
           </span>
 
-          {hint && hintVisible ? (
+          {hint && hintVisible && !compact ? (
             <span
               className={cn(
                 'pointer-events-none absolute left-1/2 z-20 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm',
@@ -373,15 +361,18 @@ export default function BeforeAfterSlider({
               event.stopPropagation()
               onActivate()
             }}
-            className="absolute z-30 inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full bg-black/65 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-black/80"
+            className={cn(
+              'absolute z-30 inline-flex items-center gap-1.5 rounded-full bg-black/65 font-semibold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-black/80',
+              compact ? 'px-2.5 py-1 text-[10px]' : 'min-h-11 min-w-11 px-3.5 py-2 text-[11px]',
+            )}
             style={{
-              top: 'max(0.75rem, env(safe-area-inset-top, 0px))',
-              right: 'max(0.75rem, env(safe-area-inset-right, 0px))',
+              top: compact ? '0.45rem' : 'max(0.75rem, env(safe-area-inset-top, 0px))',
+              right: compact ? '0.45rem' : 'max(0.75rem, env(safe-area-inset-right, 0px))',
             }}
             aria-label="Preview project"
           >
-            <Maximize2 className="h-4 w-4" aria-hidden />
-            Preview
+            <Maximize2 className={compact ? 'h-3 w-3' : 'h-4 w-4'} aria-hidden />
+            {compact ? null : 'Preview'}
           </button>
         ) : null}
       </div>

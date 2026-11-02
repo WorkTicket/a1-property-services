@@ -33,14 +33,14 @@ export default function RelatedContent({
   if (groups.length === 0) return null
 
   return (
-    <section className={cn('section bg-brand-stone', className)}>
+    <section className={cn('section-compact bg-brand-stone', className)}>
       <div className="section-inner">
-        <FadeIn className="mb-10 text-center">
+        <FadeIn className="text-center">
           <p className="section-eyebrow">{eyebrow}</p>
           <h2 className="section-heading mt-4">{heading}</h2>
         </FadeIn>
 
-        <div className="space-y-10">
+        <div className="stack-content space-y-10">
           {groups.map((group) => (
             <FadeIn key={group.heading}>
               <h3 className="font-display text-xl font-bold text-brand-dark mb-4">{group.heading}</h3>

@@ -215,6 +215,26 @@
     @apply py-24 md:py-32;
   }
 
+  .section-compact {
+    @apply py-16 md:py-20;
+  }
+
+  .section-accent {
+    @apply py-14 md:py-16;
+  }
+
+  .stack-lead {
+    @apply mt-5;
+  }
+
+  .stack-content {
+    @apply mt-10;
+  }
+
+  .stack-cta {
+    @apply mt-8;
+  }
+
   .stats-marquee {
     @apply relative isolate overflow-hidden bg-brand-green-100;
     contain: layout paint;
@@ -312,6 +332,10 @@
 
   .section-inner {
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-inner-mid {
+    @apply mx-auto max-w-5xl px-4 sm:px-6 lg:px-8;
   }
 
   .section-inner-narrow {
@@ -524,20 +548,61 @@
   }
 
   @media (max-width: 767px) {
+    .home-hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      --hero-title-size: clamp(2.05rem, 9.2vw, 2.7rem);
+      --hero-italic-size: clamp(1.05rem, 4.1vw, 1.3rem);
+      --hero-sub-size: 0.9375rem;
+      --hero-title-gap: 0.7rem;
+      --hero-stack-gap: 0.35rem;
+      --hero-sub-gap: 0.7rem;
+      --hero-sub-leading: 1.5;
+    }
+
+    .home-hero-media {
+      /* Keep buildings and lawn behind the centered copy stack. */
+      --hero-object-position: 48% 36%;
+    }
+
+    .home-hero-content {
+      justify-content: center;
+      padding-top: calc(var(--header-offset) + 0.35rem);
+      /* Leave room for the sticky Call / Quote bar. */
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .home-hero-copy {
+      max-width: 21.5rem;
+    }
+
+    .home-hero-ctas {
+      margin-top: 1.2rem;
+    }
+
+    .home-hero-cta-primary {
+      width: 100%;
+    }
+
     .home-hero .hero-trust-bar {
       display: none;
     }
 
     .home-hero .hero-image-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(13, 13, 13, 0.28) 0%,
-        rgba(13, 13, 13, 0.06) 32%,
-        rgba(13, 13, 13, 0.28) 52%,
-        rgba(10, 8, 8, 0.78) 74%,
-        rgba(10, 8, 8, 0.94) 88%,
-        #0a0808 100%
-      );
+      /* Even wash so the full frame reads as one panel, not empty sky. */
+      background:
+        linear-gradient(
+          180deg,
+          rgba(10, 8, 8, 0.66) 0%,
+          rgba(10, 8, 8, 0.5) 38%,
+          rgba(10, 8, 8, 0.58) 68%,
+          rgba(10, 8, 8, 0.9) 100%
+        ),
+        radial-gradient(
+          120% 85% at 50% 45%,
+          rgba(10, 8, 8, 0.08) 0%,
+          rgba(10, 8, 8, 0.42) 100%
+        );
     }
   }
 

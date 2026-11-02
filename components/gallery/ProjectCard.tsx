@@ -14,9 +14,10 @@ type ProjectCardProps = {
   onSelect?: (id: string) => void
   eager?: boolean
   sizes?: string
+  compact?: boolean
 }
 
-export default function ProjectCard({ project, onSelect, eager = false, sizes = IMAGE_SIZES.galleryGrid }: ProjectCardProps) {
+export default function ProjectCard({ project, onSelect, eager = false, sizes = IMAGE_SIZES.galleryGrid, compact = false }: ProjectCardProps) {
   const categoryLabel = galleryCategoryLabels[project.category]
   const hasSlider = Boolean(project.before)
   const openProject = () => onSelect?.(project.id)
@@ -24,19 +25,21 @@ export default function ProjectCard({ project, onSelect, eager = false, sizes = 
 
   const copy = (
     <>
-      <span className="block h-4 truncate text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-brand-gold">
+      <span className={compact ? 'block truncate text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-brand-gold' : 'block h-4 truncate text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-brand-gold'}>
         {categoryLabel}
       </span>
-      <p className="mt-1 truncate font-display text-lg font-bold leading-snug text-brand-dark transition-colors group-hover:text-brand-green-800">
+      <p className={compact ? 'mt-1 truncate font-display text-base font-bold leading-snug text-brand-dark transition-colors group-hover:text-brand-green-800' : 'mt-1 truncate font-display text-lg font-bold leading-snug text-brand-dark transition-colors group-hover:text-brand-green-800'}>
         {project.title}
       </p>
       <p className="mt-0.5 truncate text-xs font-medium uppercase tracking-wider text-brand-muted">
         {project.location}
       </p>
-      <p className="mt-2 line-clamp-2 min-h-[2.625rem] text-sm leading-relaxed text-brand-body">
-        {project.description}
-      </p>
-      <span className="mt-2.5 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-green-800">
+      {compact ? null : (
+        <p className="mt-2 line-clamp-2 min-h-[2.625rem] text-sm leading-relaxed text-brand-body">
+          {project.description}
+        </p>
+      )}
+      <span className={compact ? 'mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-green-800' : 'mt-2.5 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand-green-800'}>
         Project overview
         <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
@@ -49,9 +52,10 @@ export default function ProjectCard({ project, onSelect, eager = false, sizes = 
         <BeforeAfterSlider
           before={{ ...project.before, priority: eager }}
           after={{ ...project.after, priority: eager }}
-          aspectClassName="aspect-[4/3] rounded-none"
+          aspectClassName={compact ? 'aspect-[3/2] rounded-none' : 'aspect-[4/3] rounded-none'}
           sizes={sizes}
           hint="Slide to compare"
+          compact={compact}
           onActivate={openProject}
         />
       ) : (
@@ -73,14 +77,14 @@ export default function ProjectCard({ project, onSelect, eager = false, sizes = 
       )}
 
       {caseStudyHref ? (
-        <Link href={caseStudyHref} className="group flex flex-1 flex-col p-5 text-left">
+        <Link href={caseStudyHref} className={compact ? 'group flex flex-1 flex-col p-4 text-left' : 'group flex flex-1 flex-col p-5 text-left'}>
           {copy}
         </Link>
       ) : (
         <button
           type="button"
           onClick={openProject}
-          className="group flex flex-1 flex-col p-5 text-left"
+          className={compact ? 'group flex flex-1 flex-col p-4 text-left' : 'group flex flex-1 flex-col p-5 text-left'}
         >
           {copy}
         </button>

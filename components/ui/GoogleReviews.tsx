@@ -69,7 +69,7 @@ export default function GoogleReviews() {
         <FadeIn className="text-center">
           <p className="section-eyebrow">From Cedar Falls &amp; Waterloo Homeowners</p>
           <h2 className="section-heading mt-4">What Our Customers Say</h2>
-          <p className="mx-auto mt-3 flex items-center justify-center gap-2 text-sm text-brand-subtle">
+          <p className="stack-lead mx-auto flex items-center justify-center gap-2 text-sm text-brand-subtle">
             <span className="flex text-brand-gold">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} size={14} className="fill-brand-gold" />
@@ -81,7 +81,7 @@ export default function GoogleReviews() {
           </p>
         </FadeIn>
 
-        <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-3">
+        <StaggerContainer className="stack-content grid gap-6 md:grid-cols-3">
           {reviews.map((review) => (
             <StaggerItem key={review.author + review.text}>
               <div className="card flex h-full flex-col p-7">
@@ -114,7 +114,7 @@ export default function GoogleReviews() {
           ))}
         </StaggerContainer>
 
-        <FadeIn className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <FadeIn className="stack-content flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button
             href={siteConfig.social.googleBusiness}
             variant="outline"

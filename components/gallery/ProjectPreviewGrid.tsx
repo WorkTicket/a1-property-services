@@ -11,7 +11,7 @@ const ProjectModal = dynamic(() => import('@/components/gallery/ProjectModal'))
 
 type ProjectPreviewGridProps = {
   projects: GalleryProject[]
-  columns?: 2 | 3
+  columns?: 2 | 3 | 4
 }
 
 export default function ProjectPreviewGrid({ projects, columns = 2 }: ProjectPreviewGridProps) {
@@ -25,8 +25,12 @@ export default function ProjectPreviewGrid({ projects, columns = 2 }: ProjectPre
     <>
       <div
         className={cn(
-          'grid grid-cols-1 gap-6 md:gap-8',
-          columns === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2',
+          'grid grid-cols-1 gap-5 md:gap-6',
+          columns === 4
+            ? 'sm:grid-cols-2 lg:grid-cols-4'
+            : columns === 3
+              ? 'sm:grid-cols-2 lg:grid-cols-3'
+              : 'md:grid-cols-2',
         )}
       >
         {projects.map((project) => (
@@ -34,7 +38,14 @@ export default function ProjectPreviewGrid({ projects, columns = 2 }: ProjectPre
             key={project.id}
             project={project}
             onSelect={handleSelect}
-            sizes={columns === 3 ? IMAGE_SIZES.galleryGrid : IMAGE_SIZES.galleryPreview}
+            compact={columns === 4}
+            sizes={
+              columns === 4
+                ? IMAGE_SIZES.homeGallery
+                : columns === 3
+                  ? IMAGE_SIZES.galleryGrid
+                  : IMAGE_SIZES.galleryPreview
+            }
           />
         ))}
       </div>

@@ -7,7 +7,7 @@ type HubPagePromoProps = {
   className?: string
 }
 
-export default function HubPagePromo({ className = 'section bg-brand-stone py-10' }: HubPagePromoProps) {
+export default function HubPagePromo({ className = 'section-compact bg-brand-stone' }: HubPagePromoProps) {
   return (
     <section className={className}>
       <FadeIn className="section-inner-narrow text-center">

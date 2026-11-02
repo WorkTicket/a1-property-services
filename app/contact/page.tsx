@@ -74,11 +74,11 @@ export default function ContactPage() {
 
       <section className="section bg-white">
         <div className="section-inner">
-          <div className="grid gap-16 lg:grid-cols-2">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Form */}
             <FadeIn direction="left">
               <h2 className="section-heading">Tell Us About Your Project</h2>
-              <p className="mt-2 text-sm text-brand-body">
+              <p className="stack-lead text-sm text-brand-body">
                 Fill out the form and we&rsquo;ll get back to you within 24 hours with a free quote.
               </p>
 
@@ -94,7 +94,7 @@ export default function ContactPage() {
                 </span>
               </div>
 
-              <div className="mt-8" id={ESTIMATE_ID} tabIndex={-1}>
+              <div className="stack-cta" id={ESTIMATE_ID} tabIndex={-1}>
                 <Suspense fallback={<div className="space-y-3" aria-hidden>
                   <div className="h-12 rounded-lg bg-black/[0.04]" />
                   <div className="h-12 rounded-lg bg-black/[0.04]" />

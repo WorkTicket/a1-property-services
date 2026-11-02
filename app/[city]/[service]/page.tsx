@@ -170,7 +170,7 @@ export default async function CityServicePage({ params }: Props) {
             </>
           ) : (
             <>
-              <p className="mt-6 text-lg leading-relaxed text-brand-body">{service.longDesc}</p>
+              <p className="stack-lead text-lg leading-relaxed text-brand-body">{service.longDesc}</p>
               <p className="mt-4 leading-relaxed text-brand-body">
                 {city.name} sits in {city.county} County ({city.population} people). We do {service.name.toLowerCase()} for homes and businesses in town and the surrounding county.
               </p>
@@ -248,9 +248,9 @@ export default async function CityServicePage({ params }: Props) {
         <div className="section-inner">
           <FadeIn className="text-center">
             <p className="section-eyebrow">Also Serving</p>
-            <h2 className="section-heading mt-3">Nearby Cities</h2>
+            <h2 className="section-heading mt-4">Nearby Cities</h2>
           </FadeIn>
-          <StaggerContainer className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerContainer className="stack-cta grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {nearbyCities.map((nearby) => (
               <StaggerItem key={nearby.slug}>
                 <Link

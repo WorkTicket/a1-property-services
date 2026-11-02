@@ -15,6 +15,8 @@ export const IMAGE_SIZES = {
   halfCol: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 56px), 592px',
   /** Three-column service cards (~400px max display width). */
   thirdCol: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
+  /** Homepage before/after row: one column, two at sm, four at lg. */
+  homeGallery: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 36px), (max-width: 1279px) calc(25vw - 30px), 290px',
   /** Homepage hardscape cards: one column, two at sm, four at lg. */
   homeHardscape: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 36px), (max-width: 1279px) calc(25vw - 30px), 290px',
   /** Gallery cards switch to two columns at sm and three at lg. */

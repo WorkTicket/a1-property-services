@@ -157,8 +157,8 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
             <FadeIn className="flex items-end justify-between gap-4">
               <div>
                 <p className="section-eyebrow">Recent Work</p>
-                <h2 className="section-heading mt-3">Before &amp; After</h2>
-                <p className="mt-2 max-w-xl text-brand-body">
+                <h2 className="section-heading mt-4">Before &amp; After</h2>
+                <p className="stack-lead max-w-xl text-brand-body">
                   Real {serviceName.toLowerCase()} projects in Cedar Falls and Waterloo. Drag to compare, then open the project.
                 </p>
               </div>
@@ -166,10 +166,10 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
                 View Gallery
               </Button>
             </FadeIn>
-            <div className="mt-10">
+            <div className="stack-content">
               <LazyProjectPreviewGrid projects={proofProjects} columns={3} />
             </div>
-            <div className="mt-10 flex justify-center">
+            <div className="stack-content flex justify-center">
               <Button href="#estimate">
                 {CTA_COPY.quote}
                 <ChevronRight className="h-4 w-4" aria-hidden />
@@ -186,16 +186,16 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
         >
           {index === 0 ? (
             <div className="section-inner">
-              <div className="grid items-center gap-12 lg:grid-cols-2">
+              <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
                 <FadeIn direction="left">
                   <h2 className="section-heading">{section.heading}</h2>
-                  <div className="mt-6 space-y-4 text-brand-body leading-relaxed">
+                  <div className="stack-lead space-y-4 text-brand-body leading-relaxed">
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph.slice(0, 48)}>{paragraph}</p>
                     ))}
                   </div>
                   {section.showCta ? (
-                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <div className="stack-cta flex flex-col gap-3 sm:flex-row sm:items-center">
                       <Button href="#estimate">
                         {CTA_COPY.quote}
                         <ChevronRight className="h-4 w-4" aria-hidden />
@@ -320,12 +320,12 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn>
               <p className="section-eyebrow">Get Started</p>
-              <h2 className="section-heading mt-3">Request Your Free Estimate</h2>
-              <p className="mt-4 leading-relaxed text-brand-body">
+              <h2 className="section-heading mt-4">Request Your Free Estimate</h2>
+              <p className="stack-lead leading-relaxed text-brand-body">
                 Tell us about your {serviceName.toLowerCase()} project. We follow up with a clear on-site
                 quote for Cedar Falls, Waterloo, and Black Hawk County homeowners. No pressure.
               </p>
-              <ul className="mt-8 space-y-4">
+              <ul className="stack-cta space-y-4">
                 <li className="flex items-start gap-3 text-sm text-brand-body">
                   <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
                   Free on-site estimates for local homeowners
@@ -341,7 +341,7 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
               </ul>
               <a
                 href={`tel:${siteConfig.phone}`}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
+                className="stack-cta inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
               >
                 <Phone size={16} className="text-brand-gold" />
                 Or call {siteConfig.phoneDisplay}
@@ -376,7 +376,7 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
       <section className="section bg-white">
         <FadeIn className="section-inner-narrow text-center">
           <p className="text-lg text-brand-body leading-relaxed">{page.closingCopy}</p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="stack-cta flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="#estimate" size="lg">
               {CTA_COPY.quote}
               <ChevronRight className="h-4 w-4" aria-hidden />
@@ -394,13 +394,13 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
       {complementaryServices.length > 0 ? (
         <section className="section bg-white">
           <div className="section-inner">
-            <FadeIn className="mb-10 text-center">
+            <FadeIn className="text-center">
               <h2 className="section-heading">Related Landscaping Services</h2>
-              <p className="mx-auto mt-3 max-w-2xl text-brand-body">
+              <p className="stack-lead mx-auto max-w-2xl text-brand-body">
                 Planning a bigger outdoor project? These services often pair with {serviceName.toLowerCase()}.
               </p>
             </FadeIn>
-            <StaggerContainer className="grid gap-6 sm:grid-cols-3">
+            <StaggerContainer className="stack-content grid gap-6 sm:grid-cols-3">
               {complementaryServices.map((s) => (
                 <StaggerItem key={s.slug}>
                   <Link href={getLegacyLandingPageHref(s.slug) ?? getServicePageHref(s.slug)} className="card block h-full p-6">

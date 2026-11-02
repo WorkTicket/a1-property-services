@@ -159,8 +159,8 @@ export default function LandscapingHubLanding() {
           <FadeIn className="flex items-end justify-between">
             <div>
               <p className="section-eyebrow">Recent Work</p>
-              <h2 className="section-heading mt-3">Before &amp; After</h2>
-              <p className="mt-2 max-w-xl text-brand-body">
+              <h2 className="section-heading mt-4">Before &amp; After</h2>
+              <p className="stack-lead max-w-xl text-brand-body">
                 Drag the slider to compare, then open a project for materials and details.
               </p>
             </div>
@@ -169,7 +169,7 @@ export default function LandscapingHubLanding() {
             </Button>
           </FadeIn>
 
-          <div className="mt-10">
+          <div className="stack-content">
             <LazyProjectPreviewGrid projects={hubGalleryPreview} columns={3} />
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function LandscapingHubLanding() {
           <FaqAccordion
             items={page.faqs.map((faq) => ({ q: faq.question, a: faq.answer }))}
           />
-          <div className="mt-8 flex justify-center">
+          <div className="stack-cta flex justify-center">
             <Button href="#estimate">
               {CTA_COPY.quote}
               <ChevronRight className="h-4 w-4" aria-hidden />
@@ -195,9 +195,9 @@ export default function LandscapingHubLanding() {
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn>
               <p className="section-eyebrow">Get Started</p>
-              <h2 className="section-heading mt-3">{page.contactHeading}</h2>
-              <p className="mt-4 leading-relaxed text-brand-body">{page.contactIntro}</p>
-              <ul className="mt-8 space-y-4">
+              <h2 className="section-heading mt-4">{page.contactHeading}</h2>
+              <p className="stack-lead leading-relaxed text-brand-body">{page.contactIntro}</p>
+              <ul className="stack-cta space-y-4">
                 <li className="flex items-start gap-3 text-sm text-brand-body">
                   <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
                   Free on-site estimates in Cedar Falls, Waterloo &amp; Black Hawk County
@@ -213,7 +213,7 @@ export default function LandscapingHubLanding() {
               </ul>
               <a
                 href={`tel:${siteConfig.phone}`}
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
+                className="stack-cta inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
               >
                 <Phone size={16} className="text-brand-gold" />
                 Or call {siteConfig.phoneDisplay}
@@ -236,10 +236,10 @@ export default function LandscapingHubLanding() {
 
       <section className="section bg-white">
         <div className="section-inner">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn direction="left">
               <h2 className="section-heading">{page.introHeading}</h2>
-              <div className="mt-6 space-y-4 text-brand-body leading-relaxed">
+              <div className="stack-lead space-y-4 text-brand-body leading-relaxed">
                 {page.introParagraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 48)}>{paragraph}</p>
                 ))}
@@ -265,8 +265,8 @@ export default function LandscapingHubLanding() {
           <FadeIn className="flex items-end justify-between">
             <div>
               <p className="section-eyebrow">Recent Projects</p>
-              <h2 className="section-heading mt-3">Work in Cedar Falls, Waterloo &amp; Black Hawk County</h2>
-              <p className="mt-2 max-w-xl text-brand-body">
+              <h2 className="section-heading mt-4">Work in Cedar Falls, Waterloo &amp; Black Hawk County</h2>
+              <p className="stack-lead max-w-xl text-brand-body">
                 Real work from homes we serve: retaining walls, patios, water features, and full installs.
               </p>
             </div>
@@ -275,7 +275,7 @@ export default function LandscapingHubLanding() {
             </Button>
           </FadeIn>
 
-          <StaggerContainer className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerContainer className="stack-content grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {page.recentProjects.map((project) => (
               <StaggerItem key={project.href + project.title}>
                 <Link href={project.href} className="group card block h-full overflow-hidden">
@@ -306,12 +306,12 @@ export default function LandscapingHubLanding() {
 
       <section className="section bg-white">
         <div className="section-inner">
-          <FadeIn className="mb-10 text-center">
+          <FadeIn className="text-center">
             <h2 className="section-heading">{page.allServicesHeading}</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-brand-body">{page.allServicesIntro}</p>
+            <p className="stack-lead mx-auto max-w-2xl text-brand-body">{page.allServicesIntro}</p>
           </FadeIn>
 
-          <StaggerContainer className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainer className="stack-content grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {page.serviceSections.map((section) => (
               <StaggerItem key={section.heading}>
                 <div className="card flex h-full flex-col p-6">
@@ -342,7 +342,7 @@ export default function LandscapingHubLanding() {
       <section className="section bg-brand-stone">
         <FadeIn className="section-inner-narrow text-center">
           <p className="text-lg text-brand-body leading-relaxed">{page.closingCopy}</p>
-          <div className="mt-8">
+          <div className="stack-cta">
             <Button href="#estimate" size="lg">
               {CTA_COPY.quote}
               <ChevronRight className="h-4 w-4" aria-hidden />

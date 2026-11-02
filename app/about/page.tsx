@@ -8,7 +8,6 @@ import DeferredImage from '@/components/ui/DeferredImage'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 import CtaBanner from '@/components/sections/CtaBanner'
 import EstimateSection from '@/components/sections/EstimateSection'
-import StatsBar from '@/components/sections/StatsBar'
 import PageHero from '@/components/motion/PageHero'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
@@ -87,12 +86,12 @@ export default function AboutPage() {
 
       <section className="section bg-white">
         <div className="section-inner">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn direction="left">
-              <div className="media-frame relative aspect-[4/3]">
+              <div className="media-frame relative aspect-[16/9]">
                 <DeferredImage
                   src={siteImages.aboutTeam}
-                  alt="A1 Property Services crew meeting on a retaining wall jobsite in Cedar Falls, Iowa"
+                  alt="A1 Property Services crew on a landscaping jobsite in Cedar Falls, Iowa"
                   fill
                   objectPosition="center"
                   className="transition-transform duration-700 hover:scale-105"
@@ -103,7 +102,7 @@ export default function AboutPage() {
             <FadeIn direction="right" delay={0.1}>
               <p className="section-eyebrow">Who We Are</p>
               <h2 className="section-heading mt-4">Same Crew. Same Town.</h2>
-              <p className="mt-6 text-lg leading-relaxed text-brand-body">
+              <p className="stack-lead text-lg leading-relaxed text-brand-body">
                 A1 Property Services {startedInYearPhrase()} because Cedar Falls and Waterloo homeowners needed a crew they could count on. We&apos;re still here, still doing the work.
               </p>
               <p className="mt-4 leading-relaxed text-brand-body">
@@ -112,7 +111,7 @@ export default function AboutPage() {
               <p className="mt-4 leading-relaxed text-brand-body">
                 We have served Cedar Falls, Waterloo, and Black Hawk County {sinceYearPhrase()}. When you hire us, you are hiring neighbors who care how your yard looks when we drive past it.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href="#estimate" trackLabel="About Quote">
                   {CTA_COPY.quote}
                 </Button>
@@ -147,8 +146,6 @@ export default function AboutPage() {
           </StaggerContainer>
         </div>
       </section>
-
-      <StatsBar />
 
       <LazyGoogleReviews />
 

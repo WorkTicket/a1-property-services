@@ -32,13 +32,13 @@ function CtaBannerContent({
         <h2
           className={cn(
             'font-display text-[1.75rem] font-bold tracking-[-0.02em] text-white md:text-[2.15rem] md:leading-tight',
-            eyebrow && 'mt-3',
+            eyebrow && 'mt-4',
             titleClassName,
           )}
         >
           {title}
         </h2>
-        <p className="mt-3 max-w-lg text-base leading-relaxed text-white">{description}</p>
+        <p className="stack-lead max-w-lg text-base leading-relaxed text-white">{description}</p>
       </div>
       <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
         <QuoteButton href={quoteHref} variant="white" size="lg" trackLabel="Banner Quote" />
@@ -69,7 +69,7 @@ export default function CtaBanner({
             'linear-gradient(135deg, rgba(13,13,13,0.18) 0%, transparent 46%), linear-gradient(to right, rgba(13,13,13,0.12) 0%, transparent 40%)',
         }}
       />
-      <div className="section-inner relative py-14 md:py-16">
+      <div className="section-inner section-accent relative">
         {animated ? (
           <FadeIn>
             <CtaBannerContent

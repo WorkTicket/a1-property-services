@@ -42,12 +42,12 @@ export default function SiteMapPage() {
         <section className="section bg-white">
           <FadeIn className="section-inner">
             <p className="section-eyebrow">Index</p>
-            <h1 className="section-heading mt-3">Site Map</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-brand-body">
+            <h1 className="section-heading mt-4">Site Map</h1>
+            <p className="stack-lead max-w-2xl text-lg leading-relaxed text-brand-body">
               Every public page on a1pslandscape.com, grouped by topic so you can find services, cities, and guides quickly.
             </p>
 
-            <div className="mt-12 space-y-12">
+            <div className="stack-content space-y-12">
               {groups.map((group) => (
                 <section key={group.heading}>
                   <h2 className="font-display text-2xl font-bold text-brand-dark">{group.heading}</h2>

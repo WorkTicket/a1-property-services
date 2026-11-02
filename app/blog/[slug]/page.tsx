@@ -114,10 +114,10 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.12em] text-brand-green-800">
               {post.category}
             </p>
-            <h1 className="section-heading mt-3">{post.title}</h1>
-            <p className="mt-5 text-lg leading-relaxed text-brand-body md:text-xl">{post.excerpt}</p>
+            <h1 className="section-heading mt-4">{post.title}</h1>
+            <p className="stack-lead text-lg leading-relaxed text-brand-body md:text-xl">{post.excerpt}</p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-black/10 pt-6 text-sm text-brand-muted">
+            <div className="stack-cta flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-black/10 pt-6 text-sm text-brand-muted">
               <span className="font-semibold text-brand-dark">{siteConfig.name}</span>
               <span className="text-brand-body/30" aria-hidden>
                 ·
@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: Props) {
           </FadeIn>
         </header>
 
-        <div className="section bg-white !pt-12 md:!pt-16">
+        <div className="section-compact bg-white">
           <FadeIn className="section-inner-narrow">
             <div className="space-y-6">
               {lead && (
@@ -160,19 +160,19 @@ export default async function BlogPostPage({ params }: Props) {
       </article>
 
       {relatedPosts.length > 0 && (
-        <section className="border-t border-black/5 bg-brand-stone py-16 md:py-20">
-          <div className="section-inner max-w-5xl">
+        <section className="section-compact border-t border-black/5 bg-brand-stone">
+          <div className="section-inner-mid">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="section-eyebrow">Keep Reading</p>
-                <h2 className="section-heading mt-3">Related Articles</h2>
+                <h2 className="section-heading mt-4">Related Articles</h2>
               </div>
               <Link href="/blog" className="link-cta-md group">
                 View all posts
                 <ChevronRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
-            <ul className="mt-10 divide-y divide-black/10 border-y border-black/10">
+            <ul className="stack-content divide-y divide-black/10 border-y border-black/10">
               {relatedPosts.map((related) => {
                 const relatedPhoto = getBlogPostImage(related)
                 return (

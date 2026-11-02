@@ -16,8 +16,10 @@ const heroSizeClasses = {
 } as const
 
 const heroLayoutClasses = {
-  default: 'items-center justify-center pt-24 pb-12',
-  compact: 'items-start justify-center pt-28 pb-10 md:pt-32',
+  default:
+    'items-center justify-center pb-12 pt-[calc(var(--header-offset)+2.5rem)] md:pt-[calc(var(--header-offset)+3rem)]',
+  compact:
+    'items-start justify-center pb-10 pt-[calc(var(--header-offset)+2.75rem)] md:pb-10 md:pt-[calc(var(--header-offset)+3.25rem)]',
 } as const
 
 type PageHeroProps = {

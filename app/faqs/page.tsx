@@ -54,12 +54,12 @@ export default function FaqsPage() {
         subtitle="Timelines, pricing, and what actually happens on a Cedar Falls or Waterloo job."
       />
 
-      <section className="section bg-white">
+      <section className="section-compact bg-white">
         <div className="section-inner-narrow">
           <p className="text-lg leading-relaxed text-brand-body">
             Jump to a service for the nitty-gritty, or start with the general questions people ask before they hire us in Cedar Falls, Waterloo, and Black Hawk County.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="stack-cta flex flex-wrap gap-3">
             {faqPageServices.map((s) => (
               <Link
                 key={s.slug}
@@ -82,9 +82,7 @@ export default function FaqsPage() {
       <section className="section bg-brand-stone">
         <div className="section-inner-narrow">
           <h2 className="section-heading">General Landscaping FAQs</h2>
-          <div className="mt-10">
-            <FaqAccordion items={servicesHubFaqs.map((faq) => ({ q: faq.question, a: faq.answer }))} />
-          </div>
+          <FaqAccordion items={servicesHubFaqs.map((faq) => ({ q: faq.question, a: faq.answer }))} />
           <FaqSectionCta
             learnMoreHref="/services"
             learnMoreLabel="Learn More About Our Services"
@@ -96,17 +94,15 @@ export default function FaqsPage() {
         <section key={service.slug} id={service.slug} className="section bg-white even:bg-brand-stone">
           <div className="section-inner-narrow">
             <h2 className="section-heading">{service.name} FAQs</h2>
-            <p className="mt-3 text-brand-body">
+            <p className="stack-lead text-brand-body">
               What people ask about {service.name.toLowerCase()} around Cedar Falls, Waterloo, and Black Hawk County.
             </p>
-            <div className="mt-8">
-              <FaqAccordion
-                items={serviceFaqs[service.slug].map((faq) => ({
-                  q: faq.question,
-                  a: faq.answer,
-                }))}
-              />
-            </div>
+            <FaqAccordion
+              items={serviceFaqs[service.slug].map((faq) => ({
+                q: faq.question,
+                a: faq.answer,
+              }))}
+            />
             <FaqSectionCta
               learnMoreHref={getServicePageHref(service.slug)}
               learnMoreLabel={`Learn More About ${service.name}`}

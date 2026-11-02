@@ -53,7 +53,7 @@ export default function TermsPage() {
         <FadeIn className="section-inner-narrow">
           <p className="text-sm text-brand-body/70">Last updated: {lastUpdated}</p>
 
-          <p className="mt-6 text-lg leading-relaxed text-brand-body">
+          <p className="stack-lead text-lg leading-relaxed text-brand-body">
             Welcome to {url}. These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern your access to
             and use of the website operated by {name} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or
             &ldquo;our&rdquo;), a landscaping and property services business based in {address.city},{' '}

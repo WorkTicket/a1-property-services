@@ -136,7 +136,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
               &larr; Back to gallery
             </Link>
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">{categoryLabel}</p>
-            <h1 className="section-heading mt-3">{study.h1}</h1>
+            <h1 className="section-heading mt-4">{study.h1}</h1>
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-brand-muted">
               <MapPin size={14} />
               {project.location}

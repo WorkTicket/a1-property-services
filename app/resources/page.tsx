@@ -298,11 +298,11 @@ export default function ResourcesPage() {
           <FadeIn>
             <p className="section-eyebrow">Before You Dig</p>
             <h2 className="section-heading">For Cedar Falls &amp; Waterloo Homeowners</h2>
-            <p className="mt-3 max-w-2xl text-brand-body">
+            <p className="stack-lead max-w-2xl text-brand-body">
               Official links worth checking before you dig: permits, utility locates, soil maps, and plant hardiness for Cedar Falls, Waterloo, and nearby towns.
             </p>
           </FadeIn>
-          <StaggerContainer className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainer className="stack-cta grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {cedarValleyLinks.map((link) => (
               <StaggerItem key={link.href}>
                 <a

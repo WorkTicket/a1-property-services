@@ -1,23 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Check, ChevronRight, MapPin, Phone, Star } from 'lucide-react'
-import { hardscapeFeatures, services } from '@/lib/services'
+import { Check, MapPin, Phone, Star } from 'lucide-react'
 import { CTA_COPY, QUOTE_HREF } from '@/lib/cta'
 import { generatePageMetadata, siteConfig, faqPageJsonLd, webPageJsonLd } from '@/lib/metadata'
 import Button from '@/components/ui/Button'
 import { siteImages, homepageGalleryPreview } from '@/lib/images'
 import { blogPosts, getSortedPosts } from '@/lib/blog'
 import RelatedContent from '@/components/sections/RelatedContent'
-import ServiceCard from '@/components/ui/ServiceCard'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
 import HomeHero from '@/components/sections/HomeHero'
-import ResponsiveImage from '@/components/ui/ResponsiveImage'
-import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
-import QuoteFormCard from '@/components/cta/QuoteFormCard'
+import HomeServices from '@/components/sections/HomeServices'
+import EstimateSection from '@/components/sections/EstimateSection'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 import LazyGoogleMap from '@/components/ui/LazyGoogleMap'
-import { IMAGE_SIZES } from '@/lib/image-sizes'
 import { sinceYearPhrase, startedInYearPhrase } from '@/lib/years-in-business'
 import StatsBar from '@/components/sections/StatsBar'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
@@ -107,89 +103,7 @@ export default function HomePage() {
 
       <StatsBar />
 
-      {/* SERVICES TEASER */}
-      <section id="services" className="section bg-brand-stone">
-        <div className="section-inner">
-          <FadeIn className="text-center">
-            <p className="section-eyebrow">What We Do</p>
-            <h2 className="section-heading mt-4">Our Services</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-brand-body">
-              Weekly mowing, retaining walls, a new patio, a full yard redo. We handle it for Cedar Falls, Waterloo, and Black Hawk County homeowners.
-            </p>
-          </FadeIn>
-
-          <StaggerContainer className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.slice(0, 8).map((service) => (
-              <StaggerItem key={service.slug}>
-                <ServiceCard service={service} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-
-          <FadeIn className="mt-10 text-center" delay={0.15}>
-            <Button href="/services">
-              View All Services &rarr;
-            </Button>
-            <p className="mt-3 text-sm text-brand-muted">
-              Lawn care, hardscaping, drainage, and the rest, all in one list.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* HARDSCAPE RANKING PAGES: same targets as live site footer/CTAs */}
-      <section className="section bg-white">
-        <div className="section-inner">
-          <FadeIn className="text-center">
-            <p className="section-eyebrow">Hardscaping</p>
-            <h2 className="section-heading mt-4">Retaining Walls, Patios, Driveways &amp; Water Features</h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-brand-body">
-              Walls, patios, driveways, and water features each have their own page if you want the details on how we build them here.
-            </p>
-          </FadeIn>
-          <StaggerContainer className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {hardscapeFeatures
-              .filter((feature) => Boolean(feature.oldHref))
-              .map((feature) => {
-              const imageSrc =
-                feature.slug === 'retaining-walls'
-                  ? siteImages.hardscapeRetainingWalls
-                  : feature.slug === 'paver-patio'
-                    ? siteImages.hardscapePaverPatio
-                    : feature.slug === 'paver-driveway'
-                      ? siteImages.hardscapePaverDriveway
-                      : siteImages.hardscapePondsWaterFeatures
-
-              return (
-                <StaggerItem key={feature.slug}>
-                  <Link href={feature.oldHref || feature.href} className="card group flex h-full flex-col overflow-hidden">
-                    <div className="card-image relative aspect-[4/3]">
-                      <ResponsiveImage
-                        src={imageSrc}
-                        alt={feature.name}
-                        fill
-                        sizes={IMAGE_SIZES.homeHardscape}
-                        maxWidth={1280}
-                        className="card-image-zoom object-cover"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col gap-3 p-6">
-                      <h3 className="text-lg font-bold text-brand-dark transition-colors group-hover:text-brand-green-800">
-                        {feature.name}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-brand-muted">{feature.shortDesc}</p>
-                      <span className="link-cta-sm mt-auto">
-                        View {feature.name}{' '}
-                        <ChevronRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </Link>
-                </StaggerItem>
-              )
-            })}
-          </StaggerContainer>
-        </div>
-      </section>
+      <HomeServices />
 
       {/* BEFORE & AFTER GALLERY */}
       <section className="section bg-brand-stone">
@@ -198,7 +112,7 @@ export default function HomePage() {
             <div>
               <p className="section-eyebrow">Our Work</p>
               <h2 className="section-heading mt-4">Before &amp; After</h2>
-              <p className="mt-3 max-w-xl text-lg leading-relaxed text-brand-body">
+              <p className="stack-lead max-w-xl text-lg leading-relaxed text-brand-body">
                 Drag the slider to compare, then open a project to see materials and how we built it.
               </p>
             </div>
@@ -207,11 +121,11 @@ export default function HomePage() {
             </Button>
           </FadeIn>
 
-          <div className="mt-10">
-            <LazyProjectPreviewGrid projects={homepageGalleryPreview} />
+          <div className="stack-content">
+            <LazyProjectPreviewGrid projects={homepageGalleryPreview} columns={2} />
           </div>
 
-          <FadeIn className="mt-8 text-center sm:hidden" delay={0.1}>
+          <FadeIn className="stack-cta text-center sm:hidden" delay={0.1}>
             <Button href="/gallery" variant="outline" size="sm">View Full Gallery &rarr;</Button>
           </FadeIn>
         </div>
@@ -220,19 +134,19 @@ export default function HomePage() {
       {/* ABOUT / TRUST BLOCK */}
       <section className="section bg-white">
         <div className="section-inner">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn direction="left">
               <p className="section-eyebrow">Who We Are</p>
               <h2 className="section-heading mt-4">
                 A Local Landscaping Crew in Cedar Falls &amp; Waterloo
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-brand-body">
+              <p className="stack-lead text-lg leading-relaxed text-brand-body">
                 A1 Property Services {startedInYearPhrase()} with one goal: do good work and keep showing up. Retaining walls, paver patios, full yard installs, seasonal maintenance. Big jobs and small ones.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-brand-body">
                 We&rsquo;ve served Cedar Falls, Waterloo, and Black Hawk County {sinceYearPhrase()}. When you hire us, you&rsquo;re hiring neighbors who care how your yard looks when we drive past it.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href={QUOTE_HREF}>
                   {CTA_COPY.quote}
                 </Button>
@@ -242,14 +156,15 @@ export default function HomePage() {
               </div>
             </FadeIn>
             <FadeIn direction="right" delay={0.1}>
-              <div className="media-frame relative aspect-[4/3]">
-                <ResponsiveImage
+              <div className="relative aspect-[3/1] overflow-hidden">
+                <img
                   src={siteImages.aboutCrew}
-                  alt="A1 Property Services crew on a retaining wall jobsite in Cedar Falls, Iowa"
-                  fill
-                  objectPosition="center"
-                  sizes={IMAGE_SIZES.halfCol}
-                  maxWidth={1024}
+                  alt="A1 Property Services — proud to serve the Cedar Valley"
+                  width={1024}
+                  height={342}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-contain object-center"
                 />
               </div>
             </FadeIn>
@@ -311,64 +226,16 @@ export default function HomePage() {
         }] : []),
       ]} />
 
-      {/* CTA / QUOTE FORM */}
-      <section className="section bg-brand-stone">
-        <div className="section-inner relative">
-          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-            <FadeIn>
-              <p className="section-eyebrow">Get Started</p>
-              <h2 className="section-heading mt-4">
-                Want a Quote on Your Project?
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-brand-body">
-                Tell us about your project and we&rsquo;ll get back to you within 24 hours with honest, upfront pricing.
-              </p>
-              <ul className="mt-8 space-y-4">
-                <li className="flex items-start gap-3 text-sm text-brand-body">
-                  <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
-                  Free on-site estimates in Cedar Falls, Waterloo &amp; Black Hawk County
-                </li>
-                <li className="flex items-start gap-3 text-sm text-brand-body">
-                  <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
-                  Licensed &amp; insured Iowa contractor
-                </li>
-                <li className="flex items-start gap-3 text-sm text-brand-body">
-                  <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
-                  Response within one business day
-                </li>
-              </ul>
-              <TrackPhoneLink
-                location="Homepage Estimate"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
-              >
-                <Phone size={16} className="text-brand-gold" />
-                Or call {siteConfig.phoneDisplay}
-              </TrackPhoneLink>
-            </FadeIn>
-
-            <FadeIn delay={0.1}>
-            <QuoteFormCard>
-              <h3 className="font-display text-xl font-bold text-brand-dark">Request a Free Quote</h3>
-              <p className="mt-1 text-sm text-brand-muted">
-                Name and phone are enough. We&rsquo;ll take it from there.
-              </p>
-              <div className="mt-6">
-                <LazyQuoteForm variant="light" formLocation="Homepage" compact />
-              </div>
-            </QuoteFormCard>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
+      <EstimateSection formLocation="Homepage" />
 
       {/* MAP + CONTACT */}
       <section className="section bg-white">
         <div className="section-inner">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn direction="left">
               <p className="section-eyebrow">Find Us</p>
               <h2 className="section-heading mt-4">Serving Cedar Falls, Waterloo &amp; Black Hawk County</h2>
-              <p className="mt-5 text-lg leading-relaxed text-brand-body">
+              <p className="stack-lead text-lg leading-relaxed text-brand-body">
                 A1 Property Services is a locally owned and operated{' '}
                 <Link
                   href="/landscaping-services-in-cedar-falls"
@@ -378,7 +245,7 @@ export default function HomePage() {
                 </Link>{' '}
                 based in Cedar Falls, Iowa (50613). We serve Waterloo and Black Hawk County homeowners, including Hudson, Evansdale, Elk Run Heights, Dunkerton, and La Porte City.
               </p>
-              <div className="mt-8 space-y-3 text-sm text-brand-body">
+              <div className="stack-cta space-y-3 text-sm text-brand-body">
                 <p className="flex items-center gap-2">
                   <MapPin size={16} className="text-brand-gold shrink-0" />
                   <span>503 Bergstrom Blvd, Cedar Falls, IA 50613</span>

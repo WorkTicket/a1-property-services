@@ -208,19 +208,19 @@ export default async function CityPage({ params }: Props) {
       {city.slug === 'cedar-falls' ? <HubPagePromo /> : null}
 
       {/* Signature Work */}
-      <section className="relative overflow-hidden bg-brand-green-800 py-12 md:py-16">
+      <section className="section-compact relative overflow-hidden bg-brand-green-800">
         <div className="absolute inset-0" aria-hidden="true">
           <ResponsiveImage src={siteImages.serviceLandscapeInstallation} alt="Landscape installation work by A1 Property Services" fill className="opacity-20" sizes={IMAGE_SIZES.fullWidth} />
         </div>
         <div className="absolute inset-0 bg-brand-green-800/85" />
         <div className="section-inner relative">
-          <FadeIn className="mb-6 text-center">
+          <FadeIn className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">Signature Work</p>
-            <h2 className="font-display text-3xl font-bold text-white md:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-bold text-white md:text-4xl">
               Hardscaping in {city.name}
             </h2>
           </FadeIn>
-          <StaggerContainer className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <StaggerContainer className="stack-content grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {hardscapeFeatures.map((f) => (
               <StaggerItem key={f.slug}>
                 <Link
@@ -244,7 +244,7 @@ export default async function CityPage({ params }: Props) {
         <div className="section-inner">
           <FadeIn className="text-center">
             <h2 className="section-heading">Specialty Hardscaping</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-brand-body">
+            <p className="stack-lead mx-auto max-w-2xl text-brand-body">
               Retaining walls, paver patios, paver driveways, and water features built for Iowa winters.
             </p>
           </FadeIn>
@@ -316,11 +316,11 @@ export default async function CityPage({ params }: Props) {
       {/* Why Choose Us */}
       <section className="section bg-white">
         <div className="section-inner">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <FadeIn direction="left">
               <p className="section-eyebrow">Why {city.name} Chooses A1</p>
-              <h2 className="section-heading mt-3">{city.uniqueContent.heading}</h2>
-              <p className="mt-6 leading-relaxed text-brand-body">
+              <h2 className="section-heading mt-4">{city.uniqueContent.heading}</h2>
+              <p className="stack-lead leading-relaxed text-brand-body">
                 {city.uniqueContent.body}
               </p>
               {city.introBody2.map((p, i) => (
@@ -371,17 +371,17 @@ export default async function CityPage({ params }: Props) {
       <section className="section bg-white">
         <FadeIn className="section-inner text-center">
           <p className="section-eyebrow">See Our Work</p>
-          <h2 className="section-heading mt-3">
+          <h2 className="section-heading mt-4">
             {city.isCedarValley
               ? 'Completed Projects in Cedar Falls & Waterloo'
               : 'View Our Completed Projects'}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-brand-body">
+          <p className="stack-lead mx-auto max-w-2xl text-brand-body">
             {city.isCedarValley
               ? `Browse before and after photos of real projects in ${city.name} and across Black Hawk County.`
               : 'Browse before and after photos of our landscaping and hardscaping projects.'}
           </p>
-          <Button href="/gallery" className="mt-8">
+          <Button href="/gallery" className="stack-cta">
             {CTA_COPY.viewGallery}
             <ChevronRight className="h-4 w-4" aria-hidden />
           </Button>
@@ -393,7 +393,7 @@ export default async function CityPage({ params }: Props) {
         <div className="section-inner-narrow">
           <FadeIn className="text-center">
             <p className="section-eyebrow">Questions?</p>
-            <h2 className="section-heading mt-3">
+            <h2 className="section-heading mt-4">
               Landscaping in {city.name}: FAQ
             </h2>
           </FadeIn>

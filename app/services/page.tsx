@@ -115,14 +115,14 @@ export default function ServicesPage() {
         ]}
       />
 
-      <section className="bg-white py-12 md:py-16">
+      <section className="section-compact bg-white">
         <div className="section-inner">
           <FadeIn className="mx-auto max-w-3xl text-center">
             <h2 className="section-heading">Choose a Service</h2>
-            <p className="mt-5 text-lg leading-relaxed text-brand-body">
+            <p className="stack-lead text-lg leading-relaxed text-brand-body">
               Every card below opens that service page. Not sure which one you need? Jump to a category or request a free estimate and we&rsquo;ll help you decide.
             </p>
-            <nav aria-label="Service categories" className="mt-8 flex flex-wrap items-center justify-center gap-2">
+            <nav aria-label="Service categories" className="stack-cta flex flex-wrap items-center justify-center gap-2">
               {serviceNavGroups.map((group) => (
                 <a
                   key={group.key}

@@ -38,10 +38,10 @@ export default function ServiceDetailSections({
         <section id="problems" className="section bg-brand-stone">
           <FadeIn className="section-inner">
             <h2 className="section-heading text-center">Common Problems We Solve</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-brand-body">
+            <p className="stack-lead mx-auto max-w-2xl text-center text-brand-body">
               Every property is different, but these are the most common challenges we help {locationPhrase} homeowners overcome.
             </p>
-            <StaggerContainer className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerContainer className="stack-content grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {problems.map((item) => (
                 <StaggerItem key={item.problem}>
                   <div className="card h-full p-6">
@@ -70,8 +70,8 @@ export default function ServiceDetailSections({
         <section id="process" className="section bg-white">
           <FadeIn className="section-inner-narrow">
             <h2 className="section-heading">Our {serviceName} Process</h2>
-            <p className="mt-4 text-brand-body">We follow a proven process to deliver consistent results on every project.</p>
-            <ol className="relative mt-10 space-y-8 before:absolute before:bottom-2 before:left-5 before:top-2 before:w-px before:bg-brand-gold/20">
+            <p className="stack-lead text-brand-body">We follow a proven process to deliver consistent results on every project.</p>
+            <ol className="stack-content relative space-y-8 before:absolute before:bottom-2 before:left-5 before:top-2 before:w-px before:bg-brand-gold/20">
               {processSteps.map((step) => {
                 const StepIcon = getProcessStepIcon(step.title)
                 return (
@@ -98,7 +98,7 @@ export default function ServiceDetailSections({
         <section id="what-you-get" className="section bg-brand-stone">
           <FadeIn className="section-inner-narrow">
             <h2 className="section-heading">What You Get with {serviceName}</h2>
-            <StaggerContainer className="mt-8 grid gap-4 sm:grid-cols-2">
+            <StaggerContainer className="stack-cta grid gap-4 sm:grid-cols-2">
               {benefits.map((benefit) => (
                 <StaggerItem key={benefit}>
                   <div className="flex items-start gap-3 rounded-lg bg-white p-4 shadow-sm">
@@ -118,10 +118,10 @@ export default function ServiceDetailSections({
         <section id="equipment" className="section bg-white">
           <FadeIn className="section-inner">
             <h2 className="section-heading text-center">Equipment We Use</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-brand-body">
+            <p className="stack-lead mx-auto max-w-2xl text-center text-brand-body">
               We use quality equipment to get every job done right.
             </p>
-            <div className="mt-10 space-y-10">
+            <div className="stack-content space-y-10">
               {equipment.map((item) => (
                 <div key={item.name} className="rounded-xl border border-black/5 bg-brand-stone p-6 md:p-8">
                   <h3 className="text-xl font-bold text-brand-dark">{item.name}</h3>
@@ -144,10 +144,10 @@ export default function ServiceDetailSections({
         <section id="materials" className={cn('section', equipment.length > 0 ? 'bg-brand-stone' : 'bg-white')}>
           <FadeIn className="section-inner">
             <h2 className="section-heading text-center">{comparisonMeta.heading}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-brand-body">
+            <p className="stack-lead mx-auto max-w-2xl text-center text-brand-body">
               {comparisonMeta.intro}
             </p>
-            <div className="mt-10 space-y-10">
+            <div className="stack-content space-y-10">
               {materials.map((material) => (
                 <div
                   key={material.name}

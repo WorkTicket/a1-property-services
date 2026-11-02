@@ -57,7 +57,7 @@ export default function BlogPage() {
       subtitle="Hardscaping tips, lawn care advice, and seasonal notes from your local Cedar Falls crew."
     />
 
-    <section className="border-b border-black/5 bg-white py-10 md:py-12">
+    <section className="section-compact border-b border-black/5 bg-white">
       <FadeIn className="section-inner">
         <p className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-brand-body">
           Practical guides written for Cedar Falls and Waterloo homeowners, from patio planning
@@ -67,7 +67,7 @@ export default function BlogPage() {
     </section>
 
     <section className="section bg-white">
-      <div className="section-inner max-w-5xl">
+      <div className="section-inner-mid">
         <BlogList posts={indexPosts} />
       </div>
     </section>

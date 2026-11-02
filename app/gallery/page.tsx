@@ -52,15 +52,15 @@ export default function GalleryPage() {
       />
       <GalleryFilter />
       <section className="section border-t border-black/5 bg-white">
-        <div className="section-inner max-w-5xl">
+        <div className="section-inner-mid">
           <div className="max-w-2xl">
             <p className="section-eyebrow">Project overviews</p>
             <h2 className="section-heading mt-4">Every gallery project</h2>
-            <p className="mt-3 text-lg leading-relaxed text-brand-body">
+            <p className="stack-lead text-lg leading-relaxed text-brand-body">
               Open a project overview for the problem, the build, and the result.
             </p>
           </div>
-          <ul className="mt-10 divide-y divide-black/10 border-y border-black/10">
+          <ul className="stack-content divide-y divide-black/10 border-y border-black/10">
             {projectCaseStudies.map((study) => (
               <li key={study.slug}>
                 <Link

@@ -89,7 +89,7 @@ export default function Footer() {
     <footer className="bg-brand-dark text-neutral-300">
       <div className="h-px bg-brand-gold/80" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <div className="section-inner section-compact">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.35fr_repeat(4,0.85fr)_1.25fr] lg:gap-x-10">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <div className="flex items-center gap-2.5">

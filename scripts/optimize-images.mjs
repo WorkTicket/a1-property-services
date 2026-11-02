@@ -38,6 +38,14 @@ const HOME_PHOTO_FORMAT_CONFIG = {
   jpeg: { quality: 88, mozjpeg: true },
 }
 
+// Logo/banner graphics with hard edges and text — keep near-lossless.
+const GRAPHIC_NAMES = new Set(['about-crew'])
+const GRAPHIC_FORMAT_CONFIG = {
+  avif: { quality: 90, effort: 7, lossless: false },
+  webp: { lossless: true, effort: 6 },
+  jpeg: { quality: 95, mozjpeg: true },
+}
+
 const GALLERY_FORMAT_CONFIG = {
   avif: { quality: 50, effort: 4, lossless: false },
   webp: { quality: 78, effort: 5 },
@@ -123,7 +131,9 @@ async function processImage(filePath) {
     variants[format] = {}
     for (const bp of breakpoints) {
       let formatConfig = getFormatConfig(isHero, isGallery, format)
-      if (HOME_PHOTO_NAMES.has(name)) {
+      if (GRAPHIC_NAMES.has(name)) {
+        formatConfig = GRAPHIC_FORMAT_CONFIG[format]
+      } else if (HOME_PHOTO_NAMES.has(name)) {
         formatConfig = HOME_PHOTO_FORMAT_CONFIG[format]
       } else if (isHero && format === 'webp' && bp <= 768) {
         formatConfig = HERO_MOBILE_WEBP_CONFIG

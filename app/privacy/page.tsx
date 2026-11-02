@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
         <FadeIn className="section-inner-narrow">
           <p className="text-sm text-brand-body/70">Last updated: {lastUpdated}</p>
 
-          <p className="mt-6 text-lg leading-relaxed text-brand-body">
+          <p className="stack-lead text-lg leading-relaxed text-brand-body">
             This Privacy Policy describes how {name} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
             collects, uses, and shares information when you visit {url}, request a quote, call or
             email us, or otherwise interact with our landscaping and property services business serving

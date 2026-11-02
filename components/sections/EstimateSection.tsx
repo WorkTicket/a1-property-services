@@ -40,8 +40,8 @@ export default function EstimateSection({
           <FadeIn>
             <p className="section-eyebrow">Get Started</p>
             <h2 className="section-heading mt-4">{heading}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-brand-body">{description}</p>
-            <ul className="mt-8 space-y-4">
+            <p className="stack-lead text-lg leading-relaxed text-brand-body">{description}</p>
+            <ul className="stack-cta space-y-4">
               {bulletPoints.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-brand-body">
                   <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
@@ -51,7 +51,7 @@ export default function EstimateSection({
             </ul>
             <TrackPhoneLink
               location={`Estimate ${formLocation}`}
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
+              className="stack-cta inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
             >
               <Phone size={16} className="text-brand-gold" />
               Or call {siteConfig.phoneDisplay}

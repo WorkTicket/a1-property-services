@@ -3,28 +3,28 @@
     "originalPath": "/images/about-crew.webp",
     "altBase": "about-crew",
     "width": 1024,
-    "height": 682,
-    "aspectRatio": 1.501466275659824,
+    "height": 342,
+    "aspectRatio": 2.9941520467836256,
     "isHero": false,
-    "blurPlaceholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACwAwCdASoUAA0APzmEuVOvKKWisAgB4CcJZEwM6GrpqO8gAL9IAAD7PxkJXmrm7f/9Ll8suDqARZxWRTsDq/NVfXrkPFS4vonU7kxlZlsj9V5//DtZ+STf/GB/Eks0EG4B6/AMnmhpS+QtQ5MdowoQr5Lh12k2D7OfMQ//HHP2LSgpQd6IAA==",
+    "blurPlaceholder": "data:image/webp;base64,UklGRkgBAABXRUJQVlA4WAoAAAAQAAAAEwAABgAAQUxQSI0AAAAMAAAAcALbswAAPArtEhII//Pq0fQAAGzZJQCWL05E/hP+/v4BDRYaRwBoCgb13zHX7f4A6goABPrvBR4XAOE0vf2tUPUW/AIHA71B+/v7AgkmM/4PjjI3KB/m7yi2DQxa4+ztATHp/g1jEthZZWwG5fwboOo68sGDqdHv/PoCIWkJoi4K0BIEsu4uXiEAVlA4IJQAAAAwAwCdASoUAAcAPzmIuVOvKSWisAgB4CcJbA69QfwA4DfAAP7Jt3NNBK7CI8iqcifyiYEB9Yn+X/f/WTzHqsM3yN/1pFs4dgmnjVWW/wD6fivk3wh/9R/pT/+CM1oe9QnznQrZJrztp5yM8RwqN4ofMCYTd39/aldSgz6jdP5VmCv9yXXAjEAyelB9OfukES6DAAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/about-crew-480.avif",
-        "640": "/images/generated/about-crew-640.avif",
-        "768": "/images/generated/about-crew-768.avif",
-        "1024": "/images/generated/about-crew-1024.avif"
+        "480": "/images/generated/about-crew-480-44469cb311.avif",
+        "640": "/images/generated/about-crew-640-30c38ac742.avif",
+        "768": "/images/generated/about-crew-768-049b72ab48.avif",
+        "1024": "/images/generated/about-crew-1024-07fc34bd05.avif"
       },
       "webp": {
-        "480": "/images/generated/about-crew-480.webp",
-        "640": "/images/generated/about-crew-640.webp",
-        "768": "/images/generated/about-crew-768.webp",
-        "1024": "/images/generated/about-crew-1024.webp"
+        "480": "/images/generated/about-crew-480-9e7fd6e92e.webp",
+        "640": "/images/generated/about-crew-640-740b04c21e.webp",
+        "768": "/images/generated/about-crew-768-7dc1cae84e.webp",
+        "1024": "/images/generated/about-crew-1024-4f2446e654.webp"
       },
       "jpeg": {
-        "480": "/images/generated/about-crew-480.jpeg",
-        "640": "/images/generated/about-crew-640.jpeg",
-        "768": "/images/generated/about-crew-768.jpeg",
-        "1024": "/images/generated/about-crew-1024.jpeg"
+        "480": "/images/generated/about-crew-480-1a62e86b36.jpeg",
+        "640": "/images/generated/about-crew-640-8400582dae.jpeg",
+        "768": "/images/generated/about-crew-768-22c8a9f216.jpeg",
+        "1024": "/images/generated/about-crew-1024-524c5904e2.jpeg"
       }
     }
   },
@@ -38,24 +38,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAQCdASoUAA0ABUB8JZAABK8oAP7eVfnKJAmKJO1VH2MW0Duwc2KzqBL+tRNFO+cOA8yYUbIEF3Tcl5UDPmPH+6HbL/h4q3rg9nOpIkGJrKT65bgLQV4OE5sN5GmGcbIlHAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/about-hero-480.avif",
-        "640": "/images/generated/about-hero-640.avif",
-        "768": "/images/generated/about-hero-768.avif",
-        "1024": "/images/generated/about-hero-1024.avif",
-        "1280": "/images/generated/about-hero-1280.avif",
-        "1536": "/images/generated/about-hero-1536.avif",
-        "1920": "/images/generated/about-hero-1920.avif",
-        "2560": "/images/generated/about-hero-2560.avif"
+        "480": "/images/generated/about-hero-480-15ae76fb61.avif",
+        "640": "/images/generated/about-hero-640-ecec8e6c82.avif",
+        "768": "/images/generated/about-hero-768-911fc24467.avif",
+        "1024": "/images/generated/about-hero-1024-a6a165d5fe.avif",
+        "1280": "/images/generated/about-hero-1280-e552294b84.avif",
+        "1536": "/images/generated/about-hero-1536-c7352417ac.avif",
+        "1920": "/images/generated/about-hero-1920-4a05309f0f.avif",
+        "2560": "/images/generated/about-hero-2560-d720f2ee52.avif"
       },
       "webp": {
         "480": "/images/generated/about-hero-480.webp",
         "640": "/images/generated/about-hero-640.webp",
         "768": "/images/generated/about-hero-768.webp",
-        "1024": "/images/generated/about-hero-1024.webp",
-        "1280": "/images/generated/about-hero-1280.webp",
-        "1536": "/images/generated/about-hero-1536.webp",
-        "1920": "/images/generated/about-hero-1920.webp",
-        "2560": "/images/generated/about-hero-2560.webp"
+        "1024": "/images/generated/about-hero-1024-79ea6bc3fd.webp",
+        "1280": "/images/generated/about-hero-1280-3b8f8280c5.webp",
+        "1536": "/images/generated/about-hero-1536-68b1db7702.webp",
+        "1920": "/images/generated/about-hero-1920-39174b055c.webp",
+        "2560": "/images/generated/about-hero-2560-43616aceed.webp"
       },
       "jpeg": {
         "480": "/images/generated/about-hero-480.jpeg",
@@ -137,28 +137,28 @@
     "originalPath": "/images/about-team.webp",
     "altBase": "about-team",
     "width": 1024,
-    "height": 769,
-    "aspectRatio": 1.3315994798439532,
+    "height": 576,
+    "aspectRatio": 1.7777777777777777,
     "isHero": false,
-    "blurPlaceholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwAwCdASoUAA8APzmGulQvKSWjMAgB4CcJbDuGvlwh0AE5ACtAEzpQAP5nrfzWslEW2Olw/HsRee5WZT7us0PWKBoFUW27imOT4ZVUREakvTtacV8p8HbFv/+fj/8o77/GXff9MsCdc2Rm5d5sgVgIV3NF36t/Aq4owhebDWfmw1n5sODwuV+8sB6E8+nA1EX8hPyGxZHVNegcaqmxAARcPcmgAA==",
+    "blurPlaceholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQAwCdASoUAAsAPzmOvlOvKqcisAgB4CcJRaDNAYoRQAOOASsQAP7YlIYYJg+MHgVtBmi/44SCCLFinHxiiFPQNHGvJ2Ct4Mv9FE+ySuYBKCsneF/gzDe1xuSYVsV4klmbtYpTsSYZq2dBnW44U6KChr1DWiG5d/3I8j7RV/0mAAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/about-team-480.avif",
-        "640": "/images/generated/about-team-640.avif",
-        "768": "/images/generated/about-team-768.avif",
-        "1024": "/images/generated/about-team-1024.avif"
+        "480": "/images/generated/about-team-480-f5e9297400.avif",
+        "640": "/images/generated/about-team-640-2d49d75807.avif",
+        "768": "/images/generated/about-team-768-599a86ce0c.avif",
+        "1024": "/images/generated/about-team-1024-b89589c15b.avif"
       },
       "webp": {
-        "480": "/images/generated/about-team-480.webp",
-        "640": "/images/generated/about-team-640.webp",
-        "768": "/images/generated/about-team-768.webp",
-        "1024": "/images/generated/about-team-1024.webp"
+        "480": "/images/generated/about-team-480-7c383c9e46.webp",
+        "640": "/images/generated/about-team-640-80b572203b.webp",
+        "768": "/images/generated/about-team-768-753eba15f9.webp",
+        "1024": "/images/generated/about-team-1024-978aba2658.webp"
       },
       "jpeg": {
-        "480": "/images/generated/about-team-480.jpeg",
-        "640": "/images/generated/about-team-640.jpeg",
-        "768": "/images/generated/about-team-768.jpeg",
-        "1024": "/images/generated/about-team-1024.jpeg"
+        "480": "/images/generated/about-team-480-8fc8ce38bf.jpeg",
+        "640": "/images/generated/about-team-640-838662be7c.jpeg",
+        "768": "/images/generated/about-team-768-7bb9ae9cb8.jpeg",
+        "1024": "/images/generated/about-team-1024-0254080afb.jpeg"
       }
     }
   },
@@ -3756,24 +3756,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwAwCdASoUAAsAPzmEuVOvKKWisAgB4CcJYhxbStaggAH/5YAA/rT8DtlPRjGuh+6NmZhCyP8L5FAaQI4ChHhlG0azHTtmnxMVrKZuZvf1z/0SdYsB83v/BrFvSD//Ela7yC/CJmJMnfolL8VS/K8Md8t/uO7X0muH/Sa4f9BuZ5bmNIl28Ybn44NMVztkAAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/article-learn-questions-before-hiring-landscaper-480.avif",
-        "640": "/images/generated/article-learn-questions-before-hiring-landscaper-640.avif",
-        "768": "/images/generated/article-learn-questions-before-hiring-landscaper-768.avif",
-        "1024": "/images/generated/article-learn-questions-before-hiring-landscaper-1024.avif",
-        "1280": "/images/generated/article-learn-questions-before-hiring-landscaper-1280.avif",
-        "1536": "/images/generated/article-learn-questions-before-hiring-landscaper-1536.avif",
-        "1920": "/images/generated/article-learn-questions-before-hiring-landscaper-1920.avif",
-        "2560": "/images/generated/article-learn-questions-before-hiring-landscaper-2560.avif"
+        "480": "/images/generated/article-learn-questions-before-hiring-landscaper-480-c30b30a33c.avif",
+        "640": "/images/generated/article-learn-questions-before-hiring-landscaper-640-ebab7e654c.avif",
+        "768": "/images/generated/article-learn-questions-before-hiring-landscaper-768-a56c16cc24.avif",
+        "1024": "/images/generated/article-learn-questions-before-hiring-landscaper-1024-192a3947fe.avif",
+        "1280": "/images/generated/article-learn-questions-before-hiring-landscaper-1280-0491e42393.avif",
+        "1536": "/images/generated/article-learn-questions-before-hiring-landscaper-1536-511d1b9942.avif",
+        "1920": "/images/generated/article-learn-questions-before-hiring-landscaper-1920-1087218213.avif",
+        "2560": "/images/generated/article-learn-questions-before-hiring-landscaper-2560-5fc1537e83.avif"
       },
       "webp": {
-        "480": "/images/generated/article-learn-questions-before-hiring-landscaper-480.webp",
-        "640": "/images/generated/article-learn-questions-before-hiring-landscaper-640.webp",
-        "768": "/images/generated/article-learn-questions-before-hiring-landscaper-768.webp",
-        "1024": "/images/generated/article-learn-questions-before-hiring-landscaper-1024.webp",
-        "1280": "/images/generated/article-learn-questions-before-hiring-landscaper-1280.webp",
-        "1536": "/images/generated/article-learn-questions-before-hiring-landscaper-1536.webp",
-        "1920": "/images/generated/article-learn-questions-before-hiring-landscaper-1920.webp",
-        "2560": "/images/generated/article-learn-questions-before-hiring-landscaper-2560.webp"
+        "480": "/images/generated/article-learn-questions-before-hiring-landscaper-480-233af1e2af.webp",
+        "640": "/images/generated/article-learn-questions-before-hiring-landscaper-640-e78e0d25d5.webp",
+        "768": "/images/generated/article-learn-questions-before-hiring-landscaper-768-4539a7d6f8.webp",
+        "1024": "/images/generated/article-learn-questions-before-hiring-landscaper-1024-831b630c90.webp",
+        "1280": "/images/generated/article-learn-questions-before-hiring-landscaper-1280-b5b38b5f0a.webp",
+        "1536": "/images/generated/article-learn-questions-before-hiring-landscaper-1536-f60ea1ce8f.webp",
+        "1920": "/images/generated/article-learn-questions-before-hiring-landscaper-1920-5af72d0b85.webp",
+        "2560": "/images/generated/article-learn-questions-before-hiring-landscaper-2560-7aa2ec2cc2.webp"
       },
       "jpeg": {
         "480": "/images/generated/article-learn-questions-before-hiring-landscaper-480.jpeg",
@@ -3893,24 +3893,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoUAA0APzmIuVOvKSWisAgB4CcJSpqGb/ALsABTniAAvDYAAP6ieV+xGL/uzkIQ7WUkD1tNZuSkj/euijgogb99/TEad9H3krK3Ic1Op+cv/DBcP/9TPltF9ZFqEc9WSmTrHf4YVaz6kbPzTvPmnik3IN+YhRe45ovV3sqvRQQAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/blog-hero-480.avif",
-        "640": "/images/generated/blog-hero-640.avif",
-        "768": "/images/generated/blog-hero-768.avif",
-        "1024": "/images/generated/blog-hero-1024.avif",
-        "1280": "/images/generated/blog-hero-1280.avif",
-        "1536": "/images/generated/blog-hero-1536.avif",
-        "1920": "/images/generated/blog-hero-1920.avif",
-        "2560": "/images/generated/blog-hero-2560.avif"
+        "480": "/images/generated/blog-hero-480-2a8422713c.avif",
+        "640": "/images/generated/blog-hero-640-9bca96d2e9.avif",
+        "768": "/images/generated/blog-hero-768-2af47249db.avif",
+        "1024": "/images/generated/blog-hero-1024-a2f49ea459.avif",
+        "1280": "/images/generated/blog-hero-1280-47cbb271ab.avif",
+        "1536": "/images/generated/blog-hero-1536-7619e5f490.avif",
+        "1920": "/images/generated/blog-hero-1920-c41eb0ce4e.avif",
+        "2560": "/images/generated/blog-hero-2560-12320a81f8.avif"
       },
       "webp": {
         "480": "/images/generated/blog-hero-480.webp",
         "640": "/images/generated/blog-hero-640.webp",
         "768": "/images/generated/blog-hero-768.webp",
-        "1024": "/images/generated/blog-hero-1024.webp",
-        "1280": "/images/generated/blog-hero-1280.webp",
-        "1536": "/images/generated/blog-hero-1536.webp",
-        "1920": "/images/generated/blog-hero-1920.webp",
-        "2560": "/images/generated/blog-hero-2560.webp"
+        "1024": "/images/generated/blog-hero-1024-ed41ea929a.webp",
+        "1280": "/images/generated/blog-hero-1280-8f545f93d2.webp",
+        "1536": "/images/generated/blog-hero-1536-15a6c18e37.webp",
+        "1920": "/images/generated/blog-hero-1920-2aca607357.webp",
+        "2560": "/images/generated/blog-hero-2560-e0ead36901.webp"
       },
       "jpeg": {
         "480": "/images/generated/blog-hero-480.jpeg",
@@ -4702,24 +4702,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQAwCdASoUAA0APzmOvlOvKqcisAgB4CcJYhwBSgags7gCTAG07gAA/uut/Df/vV//ev7P/lLH7Pr+SyJPPt+DxOhrv+uTZ/m/8yU0Q8mh46hpzEf+PG0182j9HsS+Sr4/s8rj8VDYvU4t2L1KYIwfcTq5GjAYMO9VR7RismCwd5oWWuz9KU5L3/CUSonV8fSZusAkt+c1seYtVMXBs9RQAAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-cedar-falls-480.avif",
-        "640": "/images/generated/city-hero-cedar-falls-640.avif",
-        "768": "/images/generated/city-hero-cedar-falls-768.avif",
-        "1024": "/images/generated/city-hero-cedar-falls-1024.avif",
-        "1280": "/images/generated/city-hero-cedar-falls-1280.avif",
-        "1536": "/images/generated/city-hero-cedar-falls-1536.avif",
-        "1920": "/images/generated/city-hero-cedar-falls-1920.avif",
-        "2560": "/images/generated/city-hero-cedar-falls-2560.avif"
+        "480": "/images/generated/city-hero-cedar-falls-480-a6775ede93.avif",
+        "640": "/images/generated/city-hero-cedar-falls-640-e51a5b1f51.avif",
+        "768": "/images/generated/city-hero-cedar-falls-768-43bfa0eaf5.avif",
+        "1024": "/images/generated/city-hero-cedar-falls-1024-e142af565d.avif",
+        "1280": "/images/generated/city-hero-cedar-falls-1280-24ea09af72.avif",
+        "1536": "/images/generated/city-hero-cedar-falls-1536-d15167211f.avif",
+        "1920": "/images/generated/city-hero-cedar-falls-1920-a808e5e826.avif",
+        "2560": "/images/generated/city-hero-cedar-falls-2560-346f510db7.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-cedar-falls-480.webp",
         "640": "/images/generated/city-hero-cedar-falls-640.webp",
         "768": "/images/generated/city-hero-cedar-falls-768.webp",
-        "1024": "/images/generated/city-hero-cedar-falls-1024.webp",
-        "1280": "/images/generated/city-hero-cedar-falls-1280.webp",
-        "1536": "/images/generated/city-hero-cedar-falls-1536.webp",
-        "1920": "/images/generated/city-hero-cedar-falls-1920.webp",
-        "2560": "/images/generated/city-hero-cedar-falls-2560.webp"
+        "1024": "/images/generated/city-hero-cedar-falls-1024-4f987d2ace.webp",
+        "1280": "/images/generated/city-hero-cedar-falls-1280-5190fc5951.webp",
+        "1536": "/images/generated/city-hero-cedar-falls-1536-440ed7095f.webp",
+        "1920": "/images/generated/city-hero-cedar-falls-1920-7a441f3ee7.webp",
+        "2560": "/images/generated/city-hero-cedar-falls-2560-55bf336034.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-cedar-falls-480.jpeg",
@@ -4743,24 +4743,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAgCdASoUAA0ALvmczmclLy8vDwD4SgCdAG+UQAD+0mZ/+RX+WF5qJafuWNc6mXenyJRitKmu3+sbq/Aeec26QGS5y3EmSI8Px5OZ38Fjz0Vaa/UmHgrZ+0pekxrcRfx9ACPPkxSWgAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-denver-480.avif",
-        "640": "/images/generated/city-hero-denver-640.avif",
-        "768": "/images/generated/city-hero-denver-768.avif",
-        "1024": "/images/generated/city-hero-denver-1024.avif",
-        "1280": "/images/generated/city-hero-denver-1280.avif",
-        "1536": "/images/generated/city-hero-denver-1536.avif",
-        "1920": "/images/generated/city-hero-denver-1920.avif",
-        "2560": "/images/generated/city-hero-denver-2560.avif"
+        "480": "/images/generated/city-hero-denver-480-216918ad89.avif",
+        "640": "/images/generated/city-hero-denver-640-b695728b7f.avif",
+        "768": "/images/generated/city-hero-denver-768-cbedbe0f1e.avif",
+        "1024": "/images/generated/city-hero-denver-1024-8dfb670bac.avif",
+        "1280": "/images/generated/city-hero-denver-1280-4eb5d06ff2.avif",
+        "1536": "/images/generated/city-hero-denver-1536-b167b45d3d.avif",
+        "1920": "/images/generated/city-hero-denver-1920-a578edc473.avif",
+        "2560": "/images/generated/city-hero-denver-2560-554147319f.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-denver-480.webp",
         "640": "/images/generated/city-hero-denver-640.webp",
         "768": "/images/generated/city-hero-denver-768.webp",
-        "1024": "/images/generated/city-hero-denver-1024.webp",
-        "1280": "/images/generated/city-hero-denver-1280.webp",
-        "1536": "/images/generated/city-hero-denver-1536.webp",
-        "1920": "/images/generated/city-hero-denver-1920.webp",
-        "2560": "/images/generated/city-hero-denver-2560.webp"
+        "1024": "/images/generated/city-hero-denver-1024-db82e17c92.webp",
+        "1280": "/images/generated/city-hero-denver-1280-1f6fbd6329.webp",
+        "1536": "/images/generated/city-hero-denver-1536-e84c4b76fc.webp",
+        "1920": "/images/generated/city-hero-denver-1920-420e0d7de4.webp",
+        "2560": "/images/generated/city-hero-denver-2560-8e49c9c8e2.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-denver-480.jpeg",
@@ -4784,24 +4784,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQAwCdASoUAA0APzmIvlOvKScisAgB4CcJRaOHoACMgCqt0AD+zK///FZcG//1nCv2h52rHOhDJp3PRFKOVtmIE9BF6o4mcOX4QBQeOA3XMg102cKw/N/E74p0qLoRe8FV3VX9ngLOPvEbrZtAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-dike-480.avif",
-        "640": "/images/generated/city-hero-dike-640.avif",
-        "768": "/images/generated/city-hero-dike-768.avif",
-        "1024": "/images/generated/city-hero-dike-1024.avif",
-        "1280": "/images/generated/city-hero-dike-1280.avif",
-        "1536": "/images/generated/city-hero-dike-1536.avif",
-        "1920": "/images/generated/city-hero-dike-1920.avif",
-        "2560": "/images/generated/city-hero-dike-2560.avif"
+        "480": "/images/generated/city-hero-dike-480-8d439473a8.avif",
+        "640": "/images/generated/city-hero-dike-640-5a08144b4b.avif",
+        "768": "/images/generated/city-hero-dike-768-3d0fd872fb.avif",
+        "1024": "/images/generated/city-hero-dike-1024-4627bb3bb4.avif",
+        "1280": "/images/generated/city-hero-dike-1280-a221a0b9ab.avif",
+        "1536": "/images/generated/city-hero-dike-1536-f8ab1f9abd.avif",
+        "1920": "/images/generated/city-hero-dike-1920-66e5874e61.avif",
+        "2560": "/images/generated/city-hero-dike-2560-c6893771c7.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-dike-480.webp",
         "640": "/images/generated/city-hero-dike-640.webp",
         "768": "/images/generated/city-hero-dike-768.webp",
-        "1024": "/images/generated/city-hero-dike-1024.webp",
-        "1280": "/images/generated/city-hero-dike-1280.webp",
-        "1536": "/images/generated/city-hero-dike-1536.webp",
-        "1920": "/images/generated/city-hero-dike-1920.webp",
-        "2560": "/images/generated/city-hero-dike-2560.webp"
+        "1024": "/images/generated/city-hero-dike-1024-79aa5e1b09.webp",
+        "1280": "/images/generated/city-hero-dike-1280-b58a38e83d.webp",
+        "1536": "/images/generated/city-hero-dike-1536-9ab5db6f72.webp",
+        "1920": "/images/generated/city-hero-dike-1920-d48b70d9dc.webp",
+        "2560": "/images/generated/city-hero-dike-2560-96fea92bca.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-dike-480.jpeg",
@@ -4825,24 +4825,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAwCdASoUAA0APzmIvlOvKScisAgB4CcJSvZri/gARQAU+ugA/rQ6/Jv/uiE7//EPDSKq16SsyJXxOCl9Sx0N7GpaFEK///O8i3YRf/21lkHqIdw6+P4/lilWkcuWH2mMNdC/MhyovYHs2k1p3ZLRf42QAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-dunkerton-480.avif",
-        "640": "/images/generated/city-hero-dunkerton-640.avif",
-        "768": "/images/generated/city-hero-dunkerton-768.avif",
-        "1024": "/images/generated/city-hero-dunkerton-1024.avif",
-        "1280": "/images/generated/city-hero-dunkerton-1280.avif",
-        "1536": "/images/generated/city-hero-dunkerton-1536.avif",
-        "1920": "/images/generated/city-hero-dunkerton-1920.avif",
-        "2560": "/images/generated/city-hero-dunkerton-2560.avif"
+        "480": "/images/generated/city-hero-dunkerton-480-a8d8e16ae4.avif",
+        "640": "/images/generated/city-hero-dunkerton-640-561e7ac01a.avif",
+        "768": "/images/generated/city-hero-dunkerton-768-f2e6ac2822.avif",
+        "1024": "/images/generated/city-hero-dunkerton-1024-0060fb99db.avif",
+        "1280": "/images/generated/city-hero-dunkerton-1280-579d757d34.avif",
+        "1536": "/images/generated/city-hero-dunkerton-1536-55e05c1ed1.avif",
+        "1920": "/images/generated/city-hero-dunkerton-1920-a5121edc35.avif",
+        "2560": "/images/generated/city-hero-dunkerton-2560-aab27ba2b9.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-dunkerton-480.webp",
         "640": "/images/generated/city-hero-dunkerton-640.webp",
         "768": "/images/generated/city-hero-dunkerton-768.webp",
-        "1024": "/images/generated/city-hero-dunkerton-1024.webp",
-        "1280": "/images/generated/city-hero-dunkerton-1280.webp",
-        "1536": "/images/generated/city-hero-dunkerton-1536.webp",
-        "1920": "/images/generated/city-hero-dunkerton-1920.webp",
-        "2560": "/images/generated/city-hero-dunkerton-2560.webp"
+        "1024": "/images/generated/city-hero-dunkerton-1024-ac6d55ec21.webp",
+        "1280": "/images/generated/city-hero-dunkerton-1280-954b3ebb31.webp",
+        "1536": "/images/generated/city-hero-dunkerton-1536-2722eed6aa.webp",
+        "1920": "/images/generated/city-hero-dunkerton-1920-0ca8762dc6.webp",
+        "2560": "/images/generated/city-hero-dunkerton-2560-1920520588.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-dunkerton-480.jpeg",
@@ -4866,24 +4866,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQAwCdASoUAA0APzmIvlOvKScisAgB4CcJYy0gAAKh+7AA/aZ/1d/0e+r7/4BcBYJPIxc/RnPDjSSuOHxH+GzX/+/TpgP/9EEtDcd97gyXl6Ao4aMbndsHWox/CjNVXGaquQd71wgACEoP/jAAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-elk-run-heights-480.avif",
-        "640": "/images/generated/city-hero-elk-run-heights-640.avif",
-        "768": "/images/generated/city-hero-elk-run-heights-768.avif",
-        "1024": "/images/generated/city-hero-elk-run-heights-1024.avif",
-        "1280": "/images/generated/city-hero-elk-run-heights-1280.avif",
-        "1536": "/images/generated/city-hero-elk-run-heights-1536.avif",
-        "1920": "/images/generated/city-hero-elk-run-heights-1920.avif",
-        "2560": "/images/generated/city-hero-elk-run-heights-2560.avif"
+        "480": "/images/generated/city-hero-elk-run-heights-480-2782587e1d.avif",
+        "640": "/images/generated/city-hero-elk-run-heights-640-5515426b32.avif",
+        "768": "/images/generated/city-hero-elk-run-heights-768-be614438be.avif",
+        "1024": "/images/generated/city-hero-elk-run-heights-1024-5256a48096.avif",
+        "1280": "/images/generated/city-hero-elk-run-heights-1280-900988a54c.avif",
+        "1536": "/images/generated/city-hero-elk-run-heights-1536-b15904c6b5.avif",
+        "1920": "/images/generated/city-hero-elk-run-heights-1920-55349af3ea.avif",
+        "2560": "/images/generated/city-hero-elk-run-heights-2560-efa62c61d1.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-elk-run-heights-480.webp",
         "640": "/images/generated/city-hero-elk-run-heights-640.webp",
         "768": "/images/generated/city-hero-elk-run-heights-768.webp",
-        "1024": "/images/generated/city-hero-elk-run-heights-1024.webp",
-        "1280": "/images/generated/city-hero-elk-run-heights-1280.webp",
-        "1536": "/images/generated/city-hero-elk-run-heights-1536.webp",
-        "1920": "/images/generated/city-hero-elk-run-heights-1920.webp",
-        "2560": "/images/generated/city-hero-elk-run-heights-2560.webp"
+        "1024": "/images/generated/city-hero-elk-run-heights-1024-433b687971.webp",
+        "1280": "/images/generated/city-hero-elk-run-heights-1280-ccbbc07d97.webp",
+        "1536": "/images/generated/city-hero-elk-run-heights-1536-0172249612.webp",
+        "1920": "/images/generated/city-hero-elk-run-heights-1920-f7576848b8.webp",
+        "2560": "/images/generated/city-hero-elk-run-heights-2560-7cc12d310a.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-elk-run-heights-480.jpeg",
@@ -4907,24 +4907,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAgCdASoUAA0ALvmczmclLy8vDwD4ShtswALfsgAA/r9N/7h/17uyDuHyezQV/9DX9Nsf7XyZ/KiHMaurae8LIHPUCwLhvasv5X/6VuT7xtMNn5M9G2409j2Ge6lhoAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-evansdale-480.avif",
-        "640": "/images/generated/city-hero-evansdale-640.avif",
-        "768": "/images/generated/city-hero-evansdale-768.avif",
-        "1024": "/images/generated/city-hero-evansdale-1024.avif",
-        "1280": "/images/generated/city-hero-evansdale-1280.avif",
-        "1536": "/images/generated/city-hero-evansdale-1536.avif",
-        "1920": "/images/generated/city-hero-evansdale-1920.avif",
-        "2560": "/images/generated/city-hero-evansdale-2560.avif"
+        "480": "/images/generated/city-hero-evansdale-480-fde68bd1b1.avif",
+        "640": "/images/generated/city-hero-evansdale-640-b4b44e2419.avif",
+        "768": "/images/generated/city-hero-evansdale-768-7507ea13c6.avif",
+        "1024": "/images/generated/city-hero-evansdale-1024-fc27177685.avif",
+        "1280": "/images/generated/city-hero-evansdale-1280-a1bb92af03.avif",
+        "1536": "/images/generated/city-hero-evansdale-1536-e1f3f88460.avif",
+        "1920": "/images/generated/city-hero-evansdale-1920-52ec070119.avif",
+        "2560": "/images/generated/city-hero-evansdale-2560-ec973ca2bf.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-evansdale-480.webp",
         "640": "/images/generated/city-hero-evansdale-640.webp",
         "768": "/images/generated/city-hero-evansdale-768.webp",
-        "1024": "/images/generated/city-hero-evansdale-1024.webp",
-        "1280": "/images/generated/city-hero-evansdale-1280.webp",
-        "1536": "/images/generated/city-hero-evansdale-1536.webp",
-        "1920": "/images/generated/city-hero-evansdale-1920.webp",
-        "2560": "/images/generated/city-hero-evansdale-2560.webp"
+        "1024": "/images/generated/city-hero-evansdale-1024-08dcd457fe.webp",
+        "1280": "/images/generated/city-hero-evansdale-1280-9c101769db.webp",
+        "1536": "/images/generated/city-hero-evansdale-1536-b9f17580e3.webp",
+        "1920": "/images/generated/city-hero-evansdale-1920-0bf007ea8f.webp",
+        "2560": "/images/generated/city-hero-evansdale-2560-d4a89ef6a1.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-evansdale-480.jpeg",
@@ -4948,24 +4948,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoUAA0APzleyV8vI6qmGAHgJwliYP9QXxLfswYtGOAqadAAyZ/94S96M3ir+PtYUJuz6ztJcO6vlhqSf8TTzp4e7/L/nHbL9bu8niWrECNeOfRI1XDoz6NYQzEemxQdiuroe788NIAAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-hudson-480.avif",
-        "640": "/images/generated/city-hero-hudson-640.avif",
-        "768": "/images/generated/city-hero-hudson-768.avif",
-        "1024": "/images/generated/city-hero-hudson-1024.avif",
-        "1280": "/images/generated/city-hero-hudson-1280.avif",
-        "1536": "/images/generated/city-hero-hudson-1536.avif",
-        "1920": "/images/generated/city-hero-hudson-1920.avif",
-        "2560": "/images/generated/city-hero-hudson-2560.avif"
+        "480": "/images/generated/city-hero-hudson-480-a226e10f05.avif",
+        "640": "/images/generated/city-hero-hudson-640-717ab76128.avif",
+        "768": "/images/generated/city-hero-hudson-768-90e1a95475.avif",
+        "1024": "/images/generated/city-hero-hudson-1024-6a8851c30f.avif",
+        "1280": "/images/generated/city-hero-hudson-1280-49af8697ef.avif",
+        "1536": "/images/generated/city-hero-hudson-1536-8db0849e5a.avif",
+        "1920": "/images/generated/city-hero-hudson-1920-62cabb88dd.avif",
+        "2560": "/images/generated/city-hero-hudson-2560-80a37c8811.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-hudson-480.webp",
         "640": "/images/generated/city-hero-hudson-640.webp",
         "768": "/images/generated/city-hero-hudson-768.webp",
-        "1024": "/images/generated/city-hero-hudson-1024.webp",
-        "1280": "/images/generated/city-hero-hudson-1280.webp",
-        "1536": "/images/generated/city-hero-hudson-1536.webp",
-        "1920": "/images/generated/city-hero-hudson-1920.webp",
-        "2560": "/images/generated/city-hero-hudson-2560.webp"
+        "1024": "/images/generated/city-hero-hudson-1024-0015f02d57.webp",
+        "1280": "/images/generated/city-hero-hudson-1280-cd9d6707a0.webp",
+        "1536": "/images/generated/city-hero-hudson-1536-ac88c25d99.webp",
+        "1920": "/images/generated/city-hero-hudson-1920-e7cc8639d2.webp",
+        "2560": "/images/generated/city-hero-hudson-2560-5d3f120519.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-hudson-480.jpeg",
@@ -4989,24 +4989,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoUAA0APzleyV8vI6qmGAHgJwljPS3A/6SrYcJ0OH/AyAWAAP6z2/9Dz4mr7/9KmJ7upGtBclBDlYpjjJc9kz1FHvk+08X0X+4nrSfay91RLEVaFUqzhL1iQ3G7EeDCEMwqQ20iZ2PVfpQbeG/BGnNe3zzJqwTEcqTiUAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-jesup-480.avif",
-        "640": "/images/generated/city-hero-jesup-640.avif",
-        "768": "/images/generated/city-hero-jesup-768.avif",
-        "1024": "/images/generated/city-hero-jesup-1024.avif",
-        "1280": "/images/generated/city-hero-jesup-1280.avif",
-        "1536": "/images/generated/city-hero-jesup-1536.avif",
-        "1920": "/images/generated/city-hero-jesup-1920.avif",
-        "2560": "/images/generated/city-hero-jesup-2560.avif"
+        "480": "/images/generated/city-hero-jesup-480-629ea9c2d4.avif",
+        "640": "/images/generated/city-hero-jesup-640-5cc2cbdcf0.avif",
+        "768": "/images/generated/city-hero-jesup-768-04792e5a03.avif",
+        "1024": "/images/generated/city-hero-jesup-1024-ca2ef9e0bd.avif",
+        "1280": "/images/generated/city-hero-jesup-1280-422a10753f.avif",
+        "1536": "/images/generated/city-hero-jesup-1536-4032cc89f9.avif",
+        "1920": "/images/generated/city-hero-jesup-1920-43f018d709.avif",
+        "2560": "/images/generated/city-hero-jesup-2560-0676f785c0.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-jesup-480.webp",
         "640": "/images/generated/city-hero-jesup-640.webp",
         "768": "/images/generated/city-hero-jesup-768.webp",
-        "1024": "/images/generated/city-hero-jesup-1024.webp",
-        "1280": "/images/generated/city-hero-jesup-1280.webp",
-        "1536": "/images/generated/city-hero-jesup-1536.webp",
-        "1920": "/images/generated/city-hero-jesup-1920.webp",
-        "2560": "/images/generated/city-hero-jesup-2560.webp"
+        "1024": "/images/generated/city-hero-jesup-1024-554081cedb.webp",
+        "1280": "/images/generated/city-hero-jesup-1280-b75deeb348.webp",
+        "1536": "/images/generated/city-hero-jesup-1536-ed370a3b99.webp",
+        "1920": "/images/generated/city-hero-jesup-1920-eeb8214a5d.webp",
+        "2560": "/images/generated/city-hero-jesup-2560-8402c9228f.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-jesup-480.jpeg",
@@ -5030,24 +5030,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQAwCdASoUAA0APzmKulOvKaWisAgB4CcJaizgQqRXgAF3bAD+sR/+b7yb+/AP5Ni/mVXe6CGTGFQmOz6qNjiXYaL5beikLWJjE4ps8Xgj/NUH//d/9v/+974fl9bZ6yyjAMZRgGMowL829WojgIVr4C18Ba+nA1Q18cuKw0HlrJqH+lgznZxvrtqWPB2pe1X7R0AA",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-la-porte-city-480.avif",
-        "640": "/images/generated/city-hero-la-porte-city-640.avif",
-        "768": "/images/generated/city-hero-la-porte-city-768.avif",
-        "1024": "/images/generated/city-hero-la-porte-city-1024.avif",
-        "1280": "/images/generated/city-hero-la-porte-city-1280.avif",
-        "1536": "/images/generated/city-hero-la-porte-city-1536.avif",
-        "1920": "/images/generated/city-hero-la-porte-city-1920.avif",
-        "2560": "/images/generated/city-hero-la-porte-city-2560.avif"
+        "480": "/images/generated/city-hero-la-porte-city-480-ddf2a2ba91.avif",
+        "640": "/images/generated/city-hero-la-porte-city-640-134bd34dec.avif",
+        "768": "/images/generated/city-hero-la-porte-city-768-7b7fbcdff9.avif",
+        "1024": "/images/generated/city-hero-la-porte-city-1024-cd44b61404.avif",
+        "1280": "/images/generated/city-hero-la-porte-city-1280-4485f98622.avif",
+        "1536": "/images/generated/city-hero-la-porte-city-1536-a27835df03.avif",
+        "1920": "/images/generated/city-hero-la-porte-city-1920-000a32175c.avif",
+        "2560": "/images/generated/city-hero-la-porte-city-2560-1a6ed33801.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-la-porte-city-480.webp",
         "640": "/images/generated/city-hero-la-porte-city-640.webp",
         "768": "/images/generated/city-hero-la-porte-city-768.webp",
-        "1024": "/images/generated/city-hero-la-porte-city-1024.webp",
-        "1280": "/images/generated/city-hero-la-porte-city-1280.webp",
-        "1536": "/images/generated/city-hero-la-porte-city-1536.webp",
-        "1920": "/images/generated/city-hero-la-porte-city-1920.webp",
-        "2560": "/images/generated/city-hero-la-porte-city-2560.webp"
+        "1024": "/images/generated/city-hero-la-porte-city-1024-b4e91aa84f.webp",
+        "1280": "/images/generated/city-hero-la-porte-city-1280-9fb2318732.webp",
+        "1536": "/images/generated/city-hero-la-porte-city-1536-ecd3270b80.webp",
+        "1920": "/images/generated/city-hero-la-porte-city-1920-af7eefb2ca.webp",
+        "2560": "/images/generated/city-hero-la-porte-city-2560-6a106176bc.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-la-porte-city-480.jpeg",
@@ -5071,24 +5071,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoUAA0APzmEuVOvKKWisAgB4CcJY2H0VN+zfYACDQCzzEgA/aZ/7TPHX5juMcOnhSFmjRGsIXA2pU8y/bp2s+WyZ4rpDBniqzLv4opf/g8/+hvYIVf//OAlk/77285RTvvQ28Q5cBArY6V2U4s8mdqmj53MbUhRqbJqT+kn0g6t0mawAAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-parkersburg-480.avif",
-        "640": "/images/generated/city-hero-parkersburg-640.avif",
-        "768": "/images/generated/city-hero-parkersburg-768.avif",
-        "1024": "/images/generated/city-hero-parkersburg-1024.avif",
-        "1280": "/images/generated/city-hero-parkersburg-1280.avif",
-        "1536": "/images/generated/city-hero-parkersburg-1536.avif",
-        "1920": "/images/generated/city-hero-parkersburg-1920.avif",
-        "2560": "/images/generated/city-hero-parkersburg-2560.avif"
+        "480": "/images/generated/city-hero-parkersburg-480-9b37fda71a.avif",
+        "640": "/images/generated/city-hero-parkersburg-640-d520c30002.avif",
+        "768": "/images/generated/city-hero-parkersburg-768-da8251dd9f.avif",
+        "1024": "/images/generated/city-hero-parkersburg-1024-28283e8d42.avif",
+        "1280": "/images/generated/city-hero-parkersburg-1280-b7ad6e406c.avif",
+        "1536": "/images/generated/city-hero-parkersburg-1536-f7df3c07bf.avif",
+        "1920": "/images/generated/city-hero-parkersburg-1920-5261a5c91b.avif",
+        "2560": "/images/generated/city-hero-parkersburg-2560-94ab627ab8.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-parkersburg-480.webp",
         "640": "/images/generated/city-hero-parkersburg-640.webp",
         "768": "/images/generated/city-hero-parkersburg-768.webp",
-        "1024": "/images/generated/city-hero-parkersburg-1024.webp",
-        "1280": "/images/generated/city-hero-parkersburg-1280.webp",
-        "1536": "/images/generated/city-hero-parkersburg-1536.webp",
-        "1920": "/images/generated/city-hero-parkersburg-1920.webp",
-        "2560": "/images/generated/city-hero-parkersburg-2560.webp"
+        "1024": "/images/generated/city-hero-parkersburg-1024-660ceca3d3.webp",
+        "1280": "/images/generated/city-hero-parkersburg-1280-9444d7b3f0.webp",
+        "1536": "/images/generated/city-hero-parkersburg-1536-031c7faca5.webp",
+        "1920": "/images/generated/city-hero-parkersburg-1920-fd49d987c8.webp",
+        "2560": "/images/generated/city-hero-parkersburg-2560-7b1903aa41.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-parkersburg-480.jpeg",
@@ -5112,24 +5112,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoUAA0APzmYvlYvLCajsAgB4CcJZT1Rvp/gJczBti4/wMcVgAD+2Av/59/5oyP/+HfBFRQXt/Lfp2rEFMycC1GZi+NPzOzfk8la//nCvg5d7/+OyBvSYWYVgR9zHLx9hlgcB+Ki6eB+HGNGRa5spVoU2PpsnOEk/Wh8LYK4joTkCpJJqMQxuKuAAAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-waterloo-480.avif",
-        "640": "/images/generated/city-hero-waterloo-640.avif",
-        "768": "/images/generated/city-hero-waterloo-768.avif",
-        "1024": "/images/generated/city-hero-waterloo-1024.avif",
-        "1280": "/images/generated/city-hero-waterloo-1280.avif",
-        "1536": "/images/generated/city-hero-waterloo-1536.avif",
-        "1920": "/images/generated/city-hero-waterloo-1920.avif",
-        "2560": "/images/generated/city-hero-waterloo-2560.avif"
+        "480": "/images/generated/city-hero-waterloo-480-3fe2889475.avif",
+        "640": "/images/generated/city-hero-waterloo-640-3f1d7a2037.avif",
+        "768": "/images/generated/city-hero-waterloo-768-676300b5e3.avif",
+        "1024": "/images/generated/city-hero-waterloo-1024-8e05a076b6.avif",
+        "1280": "/images/generated/city-hero-waterloo-1280-067343dd17.avif",
+        "1536": "/images/generated/city-hero-waterloo-1536-384aaba833.avif",
+        "1920": "/images/generated/city-hero-waterloo-1920-d45988ef27.avif",
+        "2560": "/images/generated/city-hero-waterloo-2560-bc21cfa6d5.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-waterloo-480.webp",
         "640": "/images/generated/city-hero-waterloo-640.webp",
         "768": "/images/generated/city-hero-waterloo-768.webp",
-        "1024": "/images/generated/city-hero-waterloo-1024.webp",
-        "1280": "/images/generated/city-hero-waterloo-1280.webp",
-        "1536": "/images/generated/city-hero-waterloo-1536.webp",
-        "1920": "/images/generated/city-hero-waterloo-1920.webp",
-        "2560": "/images/generated/city-hero-waterloo-2560.webp"
+        "1024": "/images/generated/city-hero-waterloo-1024-5e2309a4ea.webp",
+        "1280": "/images/generated/city-hero-waterloo-1280-55c7f16162.webp",
+        "1536": "/images/generated/city-hero-waterloo-1536-6c8eab9935.webp",
+        "1920": "/images/generated/city-hero-waterloo-1920-45d82aaf53.webp",
+        "2560": "/images/generated/city-hero-waterloo-2560-df55c7e6a2.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-waterloo-480.jpeg",
@@ -5153,24 +5153,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoUAA0APzmIvlOvKScisAgB4CcJZi0l/46YATS7xdEOI8AAsRYAAP5Fp/8HmL1bnj56KuquxhGogm0qp2Y2OMgvyDbYk0eK4zWutDRRKnLuThyyno0f/YN4ye/lSOpbP2PQqTQimnNf4N64ecG9cPODenhviClkJV4ug/pCFRI6LxF+6PFq4tXCso1Fe7+27F18S3Gsl+p5cAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/city-hero-waverly-480.avif",
-        "640": "/images/generated/city-hero-waverly-640.avif",
-        "768": "/images/generated/city-hero-waverly-768.avif",
-        "1024": "/images/generated/city-hero-waverly-1024.avif",
-        "1280": "/images/generated/city-hero-waverly-1280.avif",
-        "1536": "/images/generated/city-hero-waverly-1536.avif",
-        "1920": "/images/generated/city-hero-waverly-1920.avif",
-        "2560": "/images/generated/city-hero-waverly-2560.avif"
+        "480": "/images/generated/city-hero-waverly-480-3b3b53e13c.avif",
+        "640": "/images/generated/city-hero-waverly-640-b6d9318ee1.avif",
+        "768": "/images/generated/city-hero-waverly-768-a1194a6a83.avif",
+        "1024": "/images/generated/city-hero-waverly-1024-929c23871b.avif",
+        "1280": "/images/generated/city-hero-waverly-1280-aaef04f397.avif",
+        "1536": "/images/generated/city-hero-waverly-1536-11dde12a69.avif",
+        "1920": "/images/generated/city-hero-waverly-1920-3af718587c.avif",
+        "2560": "/images/generated/city-hero-waverly-2560-59a133e8b7.avif"
       },
       "webp": {
         "480": "/images/generated/city-hero-waverly-480.webp",
         "640": "/images/generated/city-hero-waverly-640.webp",
         "768": "/images/generated/city-hero-waverly-768.webp",
-        "1024": "/images/generated/city-hero-waverly-1024.webp",
-        "1280": "/images/generated/city-hero-waverly-1280.webp",
-        "1536": "/images/generated/city-hero-waverly-1536.webp",
-        "1920": "/images/generated/city-hero-waverly-1920.webp",
-        "2560": "/images/generated/city-hero-waverly-2560.webp"
+        "1024": "/images/generated/city-hero-waverly-1024-fcc5de3d04.webp",
+        "1280": "/images/generated/city-hero-waverly-1280-0a70abb4cd.webp",
+        "1536": "/images/generated/city-hero-waverly-1536-c0b6381160.webp",
+        "1920": "/images/generated/city-hero-waverly-1920-537d06bd53.webp",
+        "2560": "/images/generated/city-hero-waverly-2560-f49f7e4dd7.webp"
       },
       "jpeg": {
         "480": "/images/generated/city-hero-waverly-480.jpeg",
@@ -5258,26 +5258,26 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAwCdASoUAAkAPzmIvlOvKScisAgB4CcJZSzePMAAAzPhgADkNf2uGT12/nCXnNKChHCxIFZaF0KK99eEG/g6bOFFnsmpPDSX0Q+CmP4KY/gi5wRpvaFgZ856Nv0X856Nv0X856NvzYv3AAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/contact-hero-truck-480.avif",
-        "640": "/images/generated/contact-hero-truck-640.avif",
-        "768": "/images/generated/contact-hero-truck-768.avif",
-        "1024": "/images/generated/contact-hero-truck-1024.avif",
-        "1280": "/images/generated/contact-hero-truck-1280.avif",
-        "1536": "/images/generated/contact-hero-truck-1536.avif",
-        "1920": "/images/generated/contact-hero-truck-1920.avif",
-        "2556": "/images/generated/contact-hero-truck-2556.avif",
-        "2560": "/images/generated/contact-hero-truck-2560.avif"
+        "480": "/images/generated/contact-hero-truck-480-e62696cf4b.avif",
+        "640": "/images/generated/contact-hero-truck-640-1af45f79a0.avif",
+        "768": "/images/generated/contact-hero-truck-768-f0b74dd0a2.avif",
+        "1024": "/images/generated/contact-hero-truck-1024-dcfa5116ed.avif",
+        "1280": "/images/generated/contact-hero-truck-1280-099930388e.avif",
+        "1536": "/images/generated/contact-hero-truck-1536-513ee6d656.avif",
+        "1920": "/images/generated/contact-hero-truck-1920-ec9d14bacc.avif",
+        "2556": "/images/generated/contact-hero-truck-2556-4e3fe3531f.avif",
+        "2560": "/images/generated/contact-hero-truck-2560-8f7cf8485c.avif"
       },
       "webp": {
         "480": "/images/generated/contact-hero-truck-480.webp",
         "640": "/images/generated/contact-hero-truck-640.webp",
         "768": "/images/generated/contact-hero-truck-768.webp",
-        "1024": "/images/generated/contact-hero-truck-1024.webp",
-        "1280": "/images/generated/contact-hero-truck-1280.webp",
-        "1536": "/images/generated/contact-hero-truck-1536.webp",
-        "1920": "/images/generated/contact-hero-truck-1920.webp",
-        "2556": "/images/generated/contact-hero-truck-2556.webp",
-        "2560": "/images/generated/contact-hero-truck-2560.webp"
+        "1024": "/images/generated/contact-hero-truck-1024-c03b87aefc.webp",
+        "1280": "/images/generated/contact-hero-truck-1280-9a6d3453f8.webp",
+        "1536": "/images/generated/contact-hero-truck-1536-a639292f27.webp",
+        "1920": "/images/generated/contact-hero-truck-1920-83cca5291f.webp",
+        "2556": "/images/generated/contact-hero-truck-2556-28ec08adc8.webp",
+        "2560": "/images/generated/contact-hero-truck-2560-1e949a1284.webp"
       },
       "jpeg": {
         "480": "/images/generated/contact-hero-truck-480.jpeg",
@@ -5302,26 +5302,26 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAwCdASoUAAkAPzmIvlOvKScisAgB4CcJZSzQvYAAAyRiAADkNf2uGT12/nW/oYbXftNmnGeO+e/ICT3Tvrmc/6SF+m23RDVBfPANaYbEEg5dUT9wcWhf7EqIlf7wSIlf7wSDlPYAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/contact-page-hero-480.avif",
-        "640": "/images/generated/contact-page-hero-640.avif",
-        "768": "/images/generated/contact-page-hero-768.avif",
-        "1024": "/images/generated/contact-page-hero-1024.avif",
-        "1280": "/images/generated/contact-page-hero-1280.avif",
-        "1536": "/images/generated/contact-page-hero-1536.avif",
-        "1600": "/images/generated/contact-page-hero-1600.avif",
-        "1920": "/images/generated/contact-page-hero-1920.avif",
-        "2560": "/images/generated/contact-page-hero-2560.avif"
+        "480": "/images/generated/contact-page-hero-480-1a70fcc66d.avif",
+        "640": "/images/generated/contact-page-hero-640-84c7ad9ac9.avif",
+        "768": "/images/generated/contact-page-hero-768-a3a97eed66.avif",
+        "1024": "/images/generated/contact-page-hero-1024-1fb16a7509.avif",
+        "1280": "/images/generated/contact-page-hero-1280-6c4e2447d7.avif",
+        "1536": "/images/generated/contact-page-hero-1536-7ed5fddd88.avif",
+        "1600": "/images/generated/contact-page-hero-1600-d8127c3e81.avif",
+        "1920": "/images/generated/contact-page-hero-1920-d95abb4ac0.avif",
+        "2560": "/images/generated/contact-page-hero-2560-743780d5b8.avif"
       },
       "webp": {
         "480": "/images/generated/contact-page-hero-480.webp",
         "640": "/images/generated/contact-page-hero-640.webp",
         "768": "/images/generated/contact-page-hero-768.webp",
-        "1024": "/images/generated/contact-page-hero-1024.webp",
-        "1280": "/images/generated/contact-page-hero-1280.webp",
-        "1536": "/images/generated/contact-page-hero-1536.webp",
-        "1600": "/images/generated/contact-page-hero-1600.webp",
-        "1920": "/images/generated/contact-page-hero-1920.webp",
-        "2560": "/images/generated/contact-page-hero-2560.webp"
+        "1024": "/images/generated/contact-page-hero-1024-c497ec8fb2.webp",
+        "1280": "/images/generated/contact-page-hero-1280-cd4138c1ab.webp",
+        "1536": "/images/generated/contact-page-hero-1536-9a1af70a06.webp",
+        "1600": "/images/generated/contact-page-hero-1600-1ad5e0ca24.webp",
+        "1920": "/images/generated/contact-page-hero-1920-5c9ea7851b.webp",
+        "2560": "/images/generated/contact-page-hero-2560-e3b8641b86.webp"
       },
       "jpeg": {
         "480": "/images/generated/contact-page-hero-480.jpeg",
@@ -5931,24 +5931,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwAwCdASoUAA0APzmMvlUvKaajMAgB4CcJbCzWgqQAyioAAMs2y91YfzDNkGMmxqZHy9YiPigpg30c3tTrM6bVKQQRxLnmBDiK7z9+c/0FtO4kBdK5l4KejCYN8gfv3WBtr9YBYViHST/LB+bg0DITKwBNvkCsAcQAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/faqs-hero-480.avif",
-        "640": "/images/generated/faqs-hero-640.avif",
-        "768": "/images/generated/faqs-hero-768.avif",
-        "1024": "/images/generated/faqs-hero-1024.avif",
-        "1280": "/images/generated/faqs-hero-1280.avif",
-        "1536": "/images/generated/faqs-hero-1536.avif",
-        "1920": "/images/generated/faqs-hero-1920.avif",
-        "2560": "/images/generated/faqs-hero-2560.avif"
+        "480": "/images/generated/faqs-hero-480-ced16f9067.avif",
+        "640": "/images/generated/faqs-hero-640-2828e5ba1d.avif",
+        "768": "/images/generated/faqs-hero-768-71c6fd2492.avif",
+        "1024": "/images/generated/faqs-hero-1024-cdfdfbc918.avif",
+        "1280": "/images/generated/faqs-hero-1280-fc842e1631.avif",
+        "1536": "/images/generated/faqs-hero-1536-90e76d5bd6.avif",
+        "1920": "/images/generated/faqs-hero-1920-7e265a1aef.avif",
+        "2560": "/images/generated/faqs-hero-2560-befdf108b9.avif"
       },
       "webp": {
         "480": "/images/generated/faqs-hero-480.webp",
         "640": "/images/generated/faqs-hero-640.webp",
         "768": "/images/generated/faqs-hero-768.webp",
-        "1024": "/images/generated/faqs-hero-1024.webp",
-        "1280": "/images/generated/faqs-hero-1280.webp",
-        "1536": "/images/generated/faqs-hero-1536.webp",
-        "1920": "/images/generated/faqs-hero-1920.webp",
-        "2560": "/images/generated/faqs-hero-2560.webp"
+        "1024": "/images/generated/faqs-hero-1024-909a38667a.webp",
+        "1280": "/images/generated/faqs-hero-1280-1ce54a7afb.webp",
+        "1536": "/images/generated/faqs-hero-1536-70b8fe76fa.webp",
+        "1920": "/images/generated/faqs-hero-1920-91c21dd2d7.webp",
+        "2560": "/images/generated/faqs-hero-2560-2fe00e1157.webp"
       },
       "jpeg": {
         "480": "/images/generated/faqs-hero-480.jpeg",
@@ -6116,6 +6116,35 @@
         "768": "/images/generated/hardscape-retaining-walls-768.jpeg",
         "1024": "/images/generated/hardscape-retaining-walls-1024.jpeg",
         "1200": "/images/generated/hardscape-retaining-walls-1200.jpeg"
+      }
+    }
+  },
+  "/images/hero-background-image-mobile.webp": {
+    "originalPath": "/images/hero-background-image-mobile.webp",
+    "altBase": "hero-background-image-mobile",
+    "width": 960,
+    "height": 1920,
+    "aspectRatio": 0.5,
+    "isHero": true,
+    "blurPlaceholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBACdASoUACgAPzmQulWvKqWjKqwB4CcJYzOL/zNQvw+c+LZAaWMrKnj+FEAA/rPb/0PPkhNXUf+cxXDfpxm2r0OUH/mPbCtQJH8/Oa2ZKvvJ6QpeCSy2Kj4z9vl/b3jZjvCjr/vv/Mt9/ByxLHjEKVK+s1fZG51stMnauVyBNVtS6yXkXTYp0131aU/8Z65pf8u+ipFZ6QPTvlX8ES11ZFrJnvdqWoua09czEk51QY5avXyKsE3hT6AAAA==",
+    "variants": {
+      "avif": {
+        "480": "/images/generated/hero-background-image-mobile-480-b90229ac52.avif",
+        "640": "/images/generated/hero-background-image-mobile-640-824657beb0.avif",
+        "768": "/images/generated/hero-background-image-mobile-768-ba8118195d.avif",
+        "960": "/images/generated/hero-background-image-mobile-960-4320150de2.avif"
+      },
+      "webp": {
+        "480": "/images/generated/hero-background-image-mobile-480-6e147c2f1f.webp",
+        "640": "/images/generated/hero-background-image-mobile-640-46ab30685d.webp",
+        "768": "/images/generated/hero-background-image-mobile-768-0d64dd13b5.webp",
+        "960": "/images/generated/hero-background-image-mobile-960-9d2bb29453.webp"
+      },
+      "jpeg": {
+        "480": "/images/generated/hero-background-image-mobile-480-6ab71b2e6c.jpeg",
+        "640": "/images/generated/hero-background-image-mobile-640-cfe776fc1b.jpeg",
+        "768": "/images/generated/hero-background-image-mobile-768-da4c4ba9f6.jpeg",
+        "960": "/images/generated/hero-background-image-mobile-960-ab494def3a.jpeg"
       }
     }
   },
@@ -6600,24 +6629,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAgCdASoUAA0ALvmczmclLy8vDwD4Sj467qJUAYZXAAD+LD/hD/17t/C3V7rz5H1G/+74cZc3PDK7ZKpXT41/jT/fSK0+1Wo0+oycizR95QwFZKgU1aAx/6Hn/uijhfuGb7n1C9IvpF9HMTtZNL+ISmNGmIFa6KjyGgAWEAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/learn-hero-480.avif",
-        "640": "/images/generated/learn-hero-640.avif",
-        "768": "/images/generated/learn-hero-768.avif",
-        "1024": "/images/generated/learn-hero-1024.avif",
-        "1280": "/images/generated/learn-hero-1280.avif",
-        "1536": "/images/generated/learn-hero-1536.avif",
-        "1920": "/images/generated/learn-hero-1920.avif",
-        "2560": "/images/generated/learn-hero-2560.avif"
+        "480": "/images/generated/learn-hero-480-b558b82387.avif",
+        "640": "/images/generated/learn-hero-640-b79bf1f407.avif",
+        "768": "/images/generated/learn-hero-768-b6b2bbb231.avif",
+        "1024": "/images/generated/learn-hero-1024-e14e547418.avif",
+        "1280": "/images/generated/learn-hero-1280-489915a69e.avif",
+        "1536": "/images/generated/learn-hero-1536-97b186218f.avif",
+        "1920": "/images/generated/learn-hero-1920-ef403a6ae4.avif",
+        "2560": "/images/generated/learn-hero-2560-dcac148eac.avif"
       },
       "webp": {
         "480": "/images/generated/learn-hero-480.webp",
         "640": "/images/generated/learn-hero-640.webp",
         "768": "/images/generated/learn-hero-768.webp",
-        "1024": "/images/generated/learn-hero-1024.webp",
-        "1280": "/images/generated/learn-hero-1280.webp",
-        "1536": "/images/generated/learn-hero-1536.webp",
-        "1920": "/images/generated/learn-hero-1920.webp",
-        "2560": "/images/generated/learn-hero-2560.webp"
+        "1024": "/images/generated/learn-hero-1024-db1a6ab6bf.webp",
+        "1280": "/images/generated/learn-hero-1280-d2cf1ee6d9.webp",
+        "1536": "/images/generated/learn-hero-1536-ff3474e7ec.webp",
+        "1920": "/images/generated/learn-hero-1920-845047a708.webp",
+        "2560": "/images/generated/learn-hero-2560-4345fe6962.webp"
       },
       "jpeg": {
         "480": "/images/generated/learn-hero-480.jpeg",
@@ -6717,24 +6746,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAgCdASoUAA0APzmIvlSvKSajMAgB4CcJZgAAllKAAP7mH+SlNxfUsEGb4oWk7+fDJwPn0P/2/+3/DfDrTlvrkLpC6KKZXlrye6atRw4pRX/t1PRJcNe3Mfs/DjGAAAA=",
     "variants": {
       "avif": {
-        "480": "/images/generated/mowing-after-2-480.avif",
-        "640": "/images/generated/mowing-after-2-640.avif",
-        "768": "/images/generated/mowing-after-2-768.avif",
-        "1024": "/images/generated/mowing-after-2-1024.avif",
-        "1280": "/images/generated/mowing-after-2-1280.avif",
-        "1536": "/images/generated/mowing-after-2-1536.avif",
-        "1920": "/images/generated/mowing-after-2-1920.avif",
-        "2560": "/images/generated/mowing-after-2-2560.avif"
+        "480": "/images/generated/mowing-after-2-480-992012c785.avif",
+        "640": "/images/generated/mowing-after-2-640-57b829cb54.avif",
+        "768": "/images/generated/mowing-after-2-768-d14642b57e.avif",
+        "1024": "/images/generated/mowing-after-2-1024-5a0a46e3cb.avif",
+        "1280": "/images/generated/mowing-after-2-1280-3e98bb794e.avif",
+        "1536": "/images/generated/mowing-after-2-1536-2f03e313b6.avif",
+        "1920": "/images/generated/mowing-after-2-1920-8fafd0176b.avif",
+        "2560": "/images/generated/mowing-after-2-2560-936cce1c27.avif"
       },
       "webp": {
-        "480": "/images/generated/mowing-after-2-480.webp",
-        "640": "/images/generated/mowing-after-2-640.webp",
-        "768": "/images/generated/mowing-after-2-768.webp",
-        "1024": "/images/generated/mowing-after-2-1024.webp",
-        "1280": "/images/generated/mowing-after-2-1280.webp",
-        "1536": "/images/generated/mowing-after-2-1536.webp",
-        "1920": "/images/generated/mowing-after-2-1920.webp",
-        "2560": "/images/generated/mowing-after-2-2560.webp"
+        "480": "/images/generated/mowing-after-2-480-47ae0d54d8.webp",
+        "640": "/images/generated/mowing-after-2-640-0fbe900eed.webp",
+        "768": "/images/generated/mowing-after-2-768-da19401a8b.webp",
+        "1024": "/images/generated/mowing-after-2-1024-9bff801767.webp",
+        "1280": "/images/generated/mowing-after-2-1280-808031e9b5.webp",
+        "1536": "/images/generated/mowing-after-2-1536-ce6a9cfeb2.webp",
+        "1920": "/images/generated/mowing-after-2-1920-097f9c3f82.webp",
+        "2560": "/images/generated/mowing-after-2-2560-6a6bf1ed87.webp"
       },
       "jpeg": {
         "480": "/images/generated/mowing-after-2-480.jpeg",
@@ -6799,24 +6828,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoUAA0APzmQvlWvKqajMAgB4CcJYyzSvgCP/i5r1KG/sn6ZgAD+6ZUnk/+YulMvIerB0LP3DqqtSfgX8pW/tflxOK//4WU9fXft0CH0HgeSMRSiWhT0foob7QfiuBz4gv8fp33PtII7SCO0h6cAHiABUm0AAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/mowing-after-4-480.avif",
-        "640": "/images/generated/mowing-after-4-640.avif",
-        "768": "/images/generated/mowing-after-4-768.avif",
-        "1024": "/images/generated/mowing-after-4-1024.avif",
-        "1280": "/images/generated/mowing-after-4-1280.avif",
-        "1536": "/images/generated/mowing-after-4-1536.avif",
-        "1920": "/images/generated/mowing-after-4-1920.avif",
-        "2560": "/images/generated/mowing-after-4-2560.avif"
+        "480": "/images/generated/mowing-after-4-480-88939bd7bb.avif",
+        "640": "/images/generated/mowing-after-4-640-7fc7a2985f.avif",
+        "768": "/images/generated/mowing-after-4-768-4d119b3277.avif",
+        "1024": "/images/generated/mowing-after-4-1024-76ca1e5ba1.avif",
+        "1280": "/images/generated/mowing-after-4-1280-82ee2b2ac3.avif",
+        "1536": "/images/generated/mowing-after-4-1536-e8e21d3480.avif",
+        "1920": "/images/generated/mowing-after-4-1920-ced72051bb.avif",
+        "2560": "/images/generated/mowing-after-4-2560-b3c9a90f0d.avif"
       },
       "webp": {
-        "480": "/images/generated/mowing-after-4-480.webp",
-        "640": "/images/generated/mowing-after-4-640.webp",
-        "768": "/images/generated/mowing-after-4-768.webp",
-        "1024": "/images/generated/mowing-after-4-1024.webp",
-        "1280": "/images/generated/mowing-after-4-1280.webp",
-        "1536": "/images/generated/mowing-after-4-1536.webp",
-        "1920": "/images/generated/mowing-after-4-1920.webp",
-        "2560": "/images/generated/mowing-after-4-2560.webp"
+        "480": "/images/generated/mowing-after-4-480-0101f88800.webp",
+        "640": "/images/generated/mowing-after-4-640-4edcca1eca.webp",
+        "768": "/images/generated/mowing-after-4-768-296ef30978.webp",
+        "1024": "/images/generated/mowing-after-4-1024-74f8b5b979.webp",
+        "1280": "/images/generated/mowing-after-4-1280-51bac90749.webp",
+        "1536": "/images/generated/mowing-after-4-1536-85f99a222c.webp",
+        "1920": "/images/generated/mowing-after-4-1920-df8a23ed0a.webp",
+        "2560": "/images/generated/mowing-after-4-2560-da1ba2efbb.webp"
       },
       "jpeg": {
         "480": "/images/generated/mowing-after-4-480.jpeg",
@@ -6922,24 +6951,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAgCdASoUAA0APzmIvlSvKSajMAgB4CcJZAAAl7gAAP7h6/ZLCEwl1JMA2k0h6dc6vqNH2+ASGWc4b5K6f58bPrLWXcG7g3aab+qYrE+cx+S683xutjIK2eHFmEAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/mowing-before-2-480.avif",
-        "640": "/images/generated/mowing-before-2-640.avif",
-        "768": "/images/generated/mowing-before-2-768.avif",
-        "1024": "/images/generated/mowing-before-2-1024.avif",
-        "1280": "/images/generated/mowing-before-2-1280.avif",
-        "1536": "/images/generated/mowing-before-2-1536.avif",
-        "1920": "/images/generated/mowing-before-2-1920.avif",
-        "2560": "/images/generated/mowing-before-2-2560.avif"
+        "480": "/images/generated/mowing-before-2-480-06227686b0.avif",
+        "640": "/images/generated/mowing-before-2-640-e70569725a.avif",
+        "768": "/images/generated/mowing-before-2-768-1e97885358.avif",
+        "1024": "/images/generated/mowing-before-2-1024-a00c91833b.avif",
+        "1280": "/images/generated/mowing-before-2-1280-5a5ba5fb34.avif",
+        "1536": "/images/generated/mowing-before-2-1536-51d2dcd8ad.avif",
+        "1920": "/images/generated/mowing-before-2-1920-8d66f5089e.avif",
+        "2560": "/images/generated/mowing-before-2-2560-68e63d8629.avif"
       },
       "webp": {
-        "480": "/images/generated/mowing-before-2-480.webp",
-        "640": "/images/generated/mowing-before-2-640.webp",
-        "768": "/images/generated/mowing-before-2-768.webp",
-        "1024": "/images/generated/mowing-before-2-1024.webp",
-        "1280": "/images/generated/mowing-before-2-1280.webp",
-        "1536": "/images/generated/mowing-before-2-1536.webp",
-        "1920": "/images/generated/mowing-before-2-1920.webp",
-        "2560": "/images/generated/mowing-before-2-2560.webp"
+        "480": "/images/generated/mowing-before-2-480-781173f957.webp",
+        "640": "/images/generated/mowing-before-2-640-11e3a895b8.webp",
+        "768": "/images/generated/mowing-before-2-768-e1cca1599b.webp",
+        "1024": "/images/generated/mowing-before-2-1024-61d313fc6c.webp",
+        "1280": "/images/generated/mowing-before-2-1280-125caa53ed.webp",
+        "1536": "/images/generated/mowing-before-2-1536-bf0a313e5e.webp",
+        "1920": "/images/generated/mowing-before-2-1920-59deaff089.webp",
+        "2560": "/images/generated/mowing-before-2-2560-9c2cc103e5.webp"
       },
       "jpeg": {
         "480": "/images/generated/mowing-before-2-480.jpeg",
@@ -7004,24 +7033,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoUAA0APzmKu1SvKaYjMAgB4CcJYyzg/xqO/i9bxAAAp9dAAP7SYYk8f7PHfUK6++Zaoar+YQ0piYPY3ypOBv9niBsZY/i0cvNzj5P3P0JQMIwfmDQfmDQq6t/EQABDdMWRgzRclj9+BNr8oEXJQIuSgRhP+xh8hzkIAAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/mowing-before-4-480.avif",
-        "640": "/images/generated/mowing-before-4-640.avif",
-        "768": "/images/generated/mowing-before-4-768.avif",
-        "1024": "/images/generated/mowing-before-4-1024.avif",
-        "1280": "/images/generated/mowing-before-4-1280.avif",
-        "1536": "/images/generated/mowing-before-4-1536.avif",
-        "1920": "/images/generated/mowing-before-4-1920.avif",
-        "2560": "/images/generated/mowing-before-4-2560.avif"
+        "480": "/images/generated/mowing-before-4-480-0698bb699e.avif",
+        "640": "/images/generated/mowing-before-4-640-6c56ac0075.avif",
+        "768": "/images/generated/mowing-before-4-768-49de7fec5d.avif",
+        "1024": "/images/generated/mowing-before-4-1024-390b58b89e.avif",
+        "1280": "/images/generated/mowing-before-4-1280-5712f6cbc1.avif",
+        "1536": "/images/generated/mowing-before-4-1536-0a4cd71a69.avif",
+        "1920": "/images/generated/mowing-before-4-1920-7555ab1256.avif",
+        "2560": "/images/generated/mowing-before-4-2560-783bd3707d.avif"
       },
       "webp": {
-        "480": "/images/generated/mowing-before-4-480.webp",
-        "640": "/images/generated/mowing-before-4-640.webp",
-        "768": "/images/generated/mowing-before-4-768.webp",
-        "1024": "/images/generated/mowing-before-4-1024.webp",
-        "1280": "/images/generated/mowing-before-4-1280.webp",
-        "1536": "/images/generated/mowing-before-4-1536.webp",
-        "1920": "/images/generated/mowing-before-4-1920.webp",
-        "2560": "/images/generated/mowing-before-4-2560.webp"
+        "480": "/images/generated/mowing-before-4-480-5cfd3423ea.webp",
+        "640": "/images/generated/mowing-before-4-640-a58107b5ff.webp",
+        "768": "/images/generated/mowing-before-4-768-32c8a3288b.webp",
+        "1024": "/images/generated/mowing-before-4-1024-8d6de1212a.webp",
+        "1280": "/images/generated/mowing-before-4-1280-2abdd38af6.webp",
+        "1536": "/images/generated/mowing-before-4-1536-6af599e01d.webp",
+        "1920": "/images/generated/mowing-before-4-1920-6fea120230.webp",
+        "2560": "/images/generated/mowing-before-4-2560-5592ba6c9a.webp"
       },
       "jpeg": {
         "480": "/images/generated/mowing-before-4-480.jpeg",
@@ -7537,24 +7566,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQAQCdASoUAA0ABUB8JZAABMWAAPs2eh+nLWa4Xf/0ufkPJ7e/+HyyvCGOVzga5roo7qgJ3LjRaJfIa81DL66CMTdR8vwALdg+SDHruvfMaik4f/9kegbrFyQfddCdGXlDeOhnU7LrKM69jLuieFU9sUFfnOUCSb4AAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/paver-patio-hero-480.avif",
-        "640": "/images/generated/paver-patio-hero-640.avif",
-        "768": "/images/generated/paver-patio-hero-768.avif",
-        "1024": "/images/generated/paver-patio-hero-1024.avif",
-        "1280": "/images/generated/paver-patio-hero-1280.avif",
-        "1536": "/images/generated/paver-patio-hero-1536.avif",
-        "1920": "/images/generated/paver-patio-hero-1920.avif",
-        "2560": "/images/generated/paver-patio-hero-2560.avif"
+        "480": "/images/generated/paver-patio-hero-480-61518c8e7b.avif",
+        "640": "/images/generated/paver-patio-hero-640-c5144f4a0a.avif",
+        "768": "/images/generated/paver-patio-hero-768-e0bd0fbd41.avif",
+        "1024": "/images/generated/paver-patio-hero-1024-423a2ddf39.avif",
+        "1280": "/images/generated/paver-patio-hero-1280-5ac7246180.avif",
+        "1536": "/images/generated/paver-patio-hero-1536-f2ead8989b.avif",
+        "1920": "/images/generated/paver-patio-hero-1920-b9e0c785ee.avif",
+        "2560": "/images/generated/paver-patio-hero-2560-22dec3b5db.avif"
       },
       "webp": {
         "480": "/images/generated/paver-patio-hero-480.webp",
         "640": "/images/generated/paver-patio-hero-640.webp",
         "768": "/images/generated/paver-patio-hero-768.webp",
-        "1024": "/images/generated/paver-patio-hero-1024.webp",
-        "1280": "/images/generated/paver-patio-hero-1280.webp",
-        "1536": "/images/generated/paver-patio-hero-1536.webp",
-        "1920": "/images/generated/paver-patio-hero-1920.webp",
-        "2560": "/images/generated/paver-patio-hero-2560.webp"
+        "1024": "/images/generated/paver-patio-hero-1024-523a0cda11.webp",
+        "1280": "/images/generated/paver-patio-hero-1280-3203010d0a.webp",
+        "1536": "/images/generated/paver-patio-hero-1536-fcc8d129cb.webp",
+        "1920": "/images/generated/paver-patio-hero-1920-3ed3104a6e.webp",
+        "2560": "/images/generated/paver-patio-hero-2560-96926e2ea9.webp"
       },
       "jpeg": {
         "480": "/images/generated/paver-patio-hero-480.jpeg",
@@ -7578,24 +7607,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAgCdASoUAA0APzmIulQvKSWjMAgB4CcJZADCgDbQAAD+SxP7OD9zjfgYp6YLfTGmy7orwSaS7u3s4FgCUgzpk6UZSB19rSq0rvmQcIlv/+pSVeaUVkBGwjJs/fIw6CIZgiMoVT96SSPhKADSkvKbPwiBQAAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/resources-hero-480.avif",
-        "640": "/images/generated/resources-hero-640.avif",
-        "768": "/images/generated/resources-hero-768.avif",
-        "1024": "/images/generated/resources-hero-1024.avif",
-        "1280": "/images/generated/resources-hero-1280.avif",
-        "1536": "/images/generated/resources-hero-1536.avif",
-        "1920": "/images/generated/resources-hero-1920.avif",
-        "2560": "/images/generated/resources-hero-2560.avif"
+        "480": "/images/generated/resources-hero-480-293c1a72ae.avif",
+        "640": "/images/generated/resources-hero-640-3a45192530.avif",
+        "768": "/images/generated/resources-hero-768-513800eeb1.avif",
+        "1024": "/images/generated/resources-hero-1024-c561215660.avif",
+        "1280": "/images/generated/resources-hero-1280-530705038b.avif",
+        "1536": "/images/generated/resources-hero-1536-7182756661.avif",
+        "1920": "/images/generated/resources-hero-1920-be7f2e7b6b.avif",
+        "2560": "/images/generated/resources-hero-2560-f5060c19e3.avif"
       },
       "webp": {
         "480": "/images/generated/resources-hero-480.webp",
         "640": "/images/generated/resources-hero-640.webp",
         "768": "/images/generated/resources-hero-768.webp",
-        "1024": "/images/generated/resources-hero-1024.webp",
-        "1280": "/images/generated/resources-hero-1280.webp",
-        "1536": "/images/generated/resources-hero-1536.webp",
-        "1920": "/images/generated/resources-hero-1920.webp",
-        "2560": "/images/generated/resources-hero-2560.webp"
+        "1024": "/images/generated/resources-hero-1024-8932e571e2.webp",
+        "1280": "/images/generated/resources-hero-1280-b95c16c678.webp",
+        "1536": "/images/generated/resources-hero-1536-2da22061f5.webp",
+        "1920": "/images/generated/resources-hero-1920-4f25f71d05.webp",
+        "2560": "/images/generated/resources-hero-2560-8e3b268d31.webp"
       },
       "jpeg": {
         "480": "/images/generated/resources-hero-480.jpeg",
@@ -8704,24 +8733,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwAwCdASoUAA0APzmQvlWvKqajMAgB4CcJZixAKUAjnoXsAfpmAAD+5h/+/WGHn+/tehRT/eNDn54OqeLhZi9FXwWcuHSQg5ICoTLDCrL0iJ0OP/YnIj75IDDM3k12cQVOTiCpycQXxXYfhw9gqqOEbFhNWnPTeELaC7TJWbwhoU5Troryoh+HjCNAEkAA",
     "variants": {
       "avif": {
-        "480": "/images/generated/service-outdoor-living-480.avif",
-        "640": "/images/generated/service-outdoor-living-640.avif",
-        "768": "/images/generated/service-outdoor-living-768.avif",
-        "1024": "/images/generated/service-outdoor-living-1024.avif",
-        "1280": "/images/generated/service-outdoor-living-1280.avif",
-        "1536": "/images/generated/service-outdoor-living-1536.avif",
-        "1920": "/images/generated/service-outdoor-living-1920.avif",
-        "2560": "/images/generated/service-outdoor-living-2560.avif"
+        "480": "/images/generated/service-outdoor-living-480-528d545586.avif",
+        "640": "/images/generated/service-outdoor-living-640-ba7da58eb6.avif",
+        "768": "/images/generated/service-outdoor-living-768-738b55f145.avif",
+        "1024": "/images/generated/service-outdoor-living-1024-c96453df87.avif",
+        "1280": "/images/generated/service-outdoor-living-1280-b8d992cf5e.avif",
+        "1536": "/images/generated/service-outdoor-living-1536-0343f45fd5.avif",
+        "1920": "/images/generated/service-outdoor-living-1920-04f73a0be7.avif",
+        "2560": "/images/generated/service-outdoor-living-2560-66e7edb89f.avif"
       },
       "webp": {
         "480": "/images/generated/service-outdoor-living-480.webp",
         "640": "/images/generated/service-outdoor-living-640.webp",
         "768": "/images/generated/service-outdoor-living-768.webp",
-        "1024": "/images/generated/service-outdoor-living-1024.webp",
-        "1280": "/images/generated/service-outdoor-living-1280.webp",
-        "1536": "/images/generated/service-outdoor-living-1536.webp",
-        "1920": "/images/generated/service-outdoor-living-1920.webp",
-        "2560": "/images/generated/service-outdoor-living-2560.webp"
+        "1024": "/images/generated/service-outdoor-living-1024-7969a91635.webp",
+        "1280": "/images/generated/service-outdoor-living-1280-7f264672bf.webp",
+        "1536": "/images/generated/service-outdoor-living-1536-9260f89937.webp",
+        "1920": "/images/generated/service-outdoor-living-1920-f34f34634d.webp",
+        "2560": "/images/generated/service-outdoor-living-2560-8be21fa5a5.webp"
       },
       "jpeg": {
         "480": "/images/generated/service-outdoor-living-480.jpeg",
@@ -9025,24 +9054,24 @@
     "blurPlaceholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQAwCdASoUAA0APzmMvlUvKaajMAgB4CcJZD11uBMKwZAAk/tAAP7NkfdZurN/l+nFytKEUBlB38T0k7yRhKJlpJFe1ipKcO4fGjN7Gefrll2NX/m4//XrIhoiNL7U0+2fSp66fcavqG68EobrwSlgdSYwLk3+39n9v7P7gNe1eAjFllzIq95sjVVxjqTFuVm17c9Y2gAAAA==",
     "variants": {
       "avif": {
-        "480": "/images/generated/services-hero-480.avif",
-        "640": "/images/generated/services-hero-640.avif",
-        "768": "/images/generated/services-hero-768.avif",
-        "1024": "/images/generated/services-hero-1024.avif",
-        "1280": "/images/generated/services-hero-1280.avif",
-        "1536": "/images/generated/services-hero-1536.avif",
-        "1920": "/images/generated/services-hero-1920.avif",
-        "2560": "/images/generated/services-hero-2560.avif"
+        "480": "/images/generated/services-hero-480-cef056638d.avif",
+        "640": "/images/generated/services-hero-640-cd32a203df.avif",
+        "768": "/images/generated/services-hero-768-66323e3813.avif",
+        "1024": "/images/generated/services-hero-1024-ad5bc7df05.avif",
+        "1280": "/images/generated/services-hero-1280-95dfc154cd.avif",
+        "1536": "/images/generated/services-hero-1536-c591c9c7aa.avif",
+        "1920": "/images/generated/services-hero-1920-3292d6ce1f.avif",
+        "2560": "/images/generated/services-hero-2560-8bfff7a219.avif"
       },
       "webp": {
         "480": "/images/generated/services-hero-480.webp",
         "640": "/images/generated/services-hero-640.webp",
         "768": "/images/generated/services-hero-768.webp",
-        "1024": "/images/generated/services-hero-1024.webp",
-        "1280": "/images/generated/services-hero-1280.webp",
-        "1536": "/images/generated/services-hero-1536.webp",
-        "1920": "/images/generated/services-hero-1920.webp",
-        "2560": "/images/generated/services-hero-2560.webp"
+        "1024": "/images/generated/services-hero-1024-bb97f2f9de.webp",
+        "1280": "/images/generated/services-hero-1280-d157c3549d.webp",
+        "1536": "/images/generated/services-hero-1536-6df4f8af72.webp",
+        "1920": "/images/generated/services-hero-1920-5f355c2c36.webp",
+        "2560": "/images/generated/services-hero-2560-e06f8f9dea.webp"
       },
       "jpeg": {
         "480": "/images/generated/services-hero-480.jpeg",
@@ -9785,35 +9814,6 @@
         "1536": "/images/generated/water-pond-before-1536.jpeg",
         "1920": "/images/generated/water-pond-before-1920.jpeg",
         "2560": "/images/generated/water-pond-before-2560.jpeg"
-      }
-    }
-  },
-  "/images/hero-background-image-mobile.webp": {
-    "originalPath": "/images/hero-background-image-mobile.webp",
-    "altBase": "hero-background-image-mobile",
-    "width": 960,
-    "height": 1920,
-    "aspectRatio": 0.5,
-    "isHero": true,
-    "blurPlaceholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBACdASoUACgAPzmQulWvKqWjKqwB4CcJYzOL/zNQvw+c+LZAaWMrKnj+FEAA/rPb/0PPkhNXUf+cxXDfpxm2r0OUH/mPbCtQJH8/Oa2ZKvvJ6QpeCSy2Kj4z9vl/b3jZjvCjr/vv/Mt9/ByxLHjEKVK+s1fZG51stMnauVyBNVtS6yXkXTYp0131aU/8Z65pf8u+ipFZ6QPTvlX8ES11ZFrJnvdqWoua09czEk51QY5avXyKsE3hT6AAAA==",
-    "variants": {
-      "avif": {
-        "480": "/images/generated/hero-background-image-mobile-480-b90229ac52.avif",
-        "640": "/images/generated/hero-background-image-mobile-640-824657beb0.avif",
-        "768": "/images/generated/hero-background-image-mobile-768-ba8118195d.avif",
-        "960": "/images/generated/hero-background-image-mobile-960-4320150de2.avif"
-      },
-      "webp": {
-        "480": "/images/generated/hero-background-image-mobile-480-6e147c2f1f.webp",
-        "640": "/images/generated/hero-background-image-mobile-640-46ab30685d.webp",
-        "768": "/images/generated/hero-background-image-mobile-768-0d64dd13b5.webp",
-        "960": "/images/generated/hero-background-image-mobile-960-9d2bb29453.webp"
-      },
-      "jpeg": {
-        "480": "/images/generated/hero-background-image-mobile-480-6ab71b2e6c.jpeg",
-        "640": "/images/generated/hero-background-image-mobile-640-cfe776fc1b.jpeg",
-        "768": "/images/generated/hero-background-image-mobile-768-da4c4ba9f6.jpeg",
-        "960": "/images/generated/hero-background-image-mobile-960-ab494def3a.jpeg"
       }
     }
   }

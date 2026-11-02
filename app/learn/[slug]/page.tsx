@@ -131,8 +131,8 @@ export default async function LearnArticlePage({ params }: Props) {
             <span className="text-xs text-brand-body/60">{getLearnReadingTime(article)} read</span>
           </div>
           <h1 className="section-heading mt-4">{article.title}</h1>
-          <p className="mt-5 text-lg leading-relaxed text-brand-body">{article.excerpt}</p>
-          <div className="media-frame relative mt-8 aspect-[16/9]">
+          <p className="stack-lead text-lg leading-relaxed text-brand-body">{article.excerpt}</p>
+          <div className="media-frame relative stack-cta aspect-[16/9]">
             <ResponsiveImage
               src={photo.src}
               alt={photo.alt}
@@ -142,7 +142,7 @@ export default async function LearnArticlePage({ params }: Props) {
             />
           </div>
 
-          <div className="mt-10 space-y-12">
+          <div className="stack-content space-y-12">
             {article.sections.map((section, i) => (
               <section key={i}>
                 <h2 className="font-display text-2xl font-bold text-brand-dark">{section.heading}</h2>
@@ -164,9 +164,9 @@ export default async function LearnArticlePage({ params }: Props) {
           <FadeIn className="section-inner-narrow">
             <div className="text-center">
               <p className="section-eyebrow">Common Questions</p>
-              <h2 className="section-heading mt-3">Frequently Asked Questions</h2>
+              <h2 className="section-heading mt-4">Frequently Asked Questions</h2>
             </div>
-            <div className="mt-10 space-y-4">
+            <div className="stack-content space-y-4">
               {relatedFaqs.map((faq, i) => (
                 <div key={i} className="card p-5">
                   <h3 className="font-semibold text-brand-dark">{faq.question}</h3>
@@ -180,11 +180,11 @@ export default async function LearnArticlePage({ params }: Props) {
 
       <section className="section bg-white">
         <div className="section-inner">
-          <FadeIn className="mb-10 text-center">
+          <FadeIn className="text-center">
             <p className="section-eyebrow">Guides</p>
-            <h2 className="section-heading mt-3">More to Read</h2>
+            <h2 className="section-heading mt-4">More to Read</h2>
           </FadeIn>
-          <StaggerContainer className="grid gap-8 lg:grid-cols-2">
+          <StaggerContainer className="stack-content grid gap-8 lg:grid-cols-2">
             {relatedLearn.map((a) => {
                 const relatedPhoto = getLearnArticleImage(a)
                 return (

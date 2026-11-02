@@ -66,7 +66,7 @@ export default function LearnPage() {
         subtitle="Hiring tips, material comparisons, and Iowa yard problems, written for Cedar Falls and Waterloo homeowners."
       />
 
-      <section className="section bg-white">
+      <section className="section-compact bg-white">
         <FadeIn className="section-inner-narrow">
           <p className="text-lg leading-relaxed text-brand-body">
             These are the questions people ask us on estimates. What a retaining wall actually costs. Why the lawn keeps dying in the same spot. How to read two bids that look nothing alike. We wrote them for Cedar Falls and Waterloo yards, not a generic climate chart.

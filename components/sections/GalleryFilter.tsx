@@ -43,17 +43,17 @@ export default function GalleryFilter() {
           ))}
         </div>
 
-        <FadeIn className="mt-12 text-center">
+        <FadeIn className="stack-content text-center">
           <h2 className="section-heading">
             {categoryMeta?.heading ?? 'Before & After'}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-brand-body">
+          <p className="stack-lead mx-auto max-w-xl text-lg leading-relaxed text-brand-body">
             {categoryMeta?.description ??
               'Drag the slider to compare, then click a project to preview it. Open the project overview for full details.'}
           </p>
         </FadeIn>
 
-        <div key={activeCategory} className="mt-10">
+        <div key={activeCategory} className="stack-content">
           {filtered.length > 0 ? (
             <GalleryGrid projects={filtered} />
           ) : (

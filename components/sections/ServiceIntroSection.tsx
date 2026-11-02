@@ -24,7 +24,7 @@ export default function ServiceIntroSection({
   return (
     <section className="section bg-white">
       <div className="section-inner">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <FadeIn direction="left">
             <div className="flex flex-wrap gap-6 text-sm">
               <div className="flex items-center gap-2 text-brand-body">
@@ -41,10 +41,10 @@ export default function ServiceIntroSection({
               </div>
             </div>
 
-            <p className="mt-8 text-lg leading-relaxed text-brand-body">{intro}</p>
+            <p className="stack-cta text-lg leading-relaxed text-brand-body">{intro}</p>
 
             {extendedHeading && extendedParagraphs && extendedParagraphs.length > 0 ? (
-              <div className="mt-8 space-y-4">
+              <div className="stack-cta space-y-4">
                 <h2 className="text-2xl font-bold text-brand-dark">{extendedHeading}</h2>
                 {extendedParagraphs.map((paragraph, index) => (
                   <p key={index} className="leading-relaxed text-brand-body">
@@ -54,7 +54,7 @@ export default function ServiceIntroSection({
               </div>
             ) : null}
 
-            <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap">
+            <div className="stack-content grid gap-3 sm:flex sm:flex-wrap">
               <Button href="#estimate" fullWidth className="sm:w-auto" trackLabel="Service Intro Quote">
                 {CTA_COPY.quote}
               </Button>
