@@ -55,14 +55,20 @@ function inlineStylesheets(html) {
 }
 
 function extractWebFonts(html) {
-  return html.replace(FONT_FACE_RE, (rule) => {
-    // Next may emit format("woff2") or format(\"woff2\") inside inlined CSS.
-    if (!/url\(/i.test(rule) || !/format\(\\?["']?woff2/i.test(rule)) return rule
-    // optional (not swap): if the face misses the first paint window it will not
-    // restyle later — that late restyle was a ~0.43 CLS hit on long pages (FAQs).
-    fontFaces.add(rule.replace(/font-display:\s*swap/gi, 'font-display:optional'))
-    return ''
-  })
+  // Only rewrite real <style> blocks. Running this on the full HTML also matches
+  // @font-face text embedded in RSC __next_f payloads; removing those bytes without
+  // updating Flight `T<hex>,` length prefixes desyncs the stream and hydration
+  // throws React #412 ("Connection closed") — before/after sliders go dead.
+  return html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, (block) =>
+    block.replace(FONT_FACE_RE, (rule) => {
+      // Next may emit format("woff2") or format(\"woff2\") inside inlined CSS.
+      if (!/url\(/i.test(rule) || !/format\(\\?["']?woff2/i.test(rule)) return rule
+      // optional (not swap): if the face misses the first paint window it will not
+      // restyle later — that late restyle was a ~0.43 CLS hit on long pages (FAQs).
+      fontFaces.add(rule.replace(/font-display:\s*swap/gi, 'font-display:optional'))
+      return ''
+    }),
+  )
 }
 
 function flattenRscFiles() {
