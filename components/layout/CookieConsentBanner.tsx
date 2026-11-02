@@ -42,7 +42,11 @@ export default function CookieConsentBanner() {
           <p id="cookie-consent-desc" className="mt-1 text-sm leading-relaxed text-brand-body">
             We use essential cookies to run this site and, with your consent, analytics cookies to
             understand how visitors use a1pslandscape.com.{' '}
-            <Link href="/privacy" className="font-semibold text-brand-gold underline-offset-2 hover:underline">
+            <Link
+              href="/privacy"
+              prefetch={false}
+              className="font-semibold text-brand-gold underline-offset-2 hover:underline"
+            >
               See our Privacy Policy
             </Link>
           </p>

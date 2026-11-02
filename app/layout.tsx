@@ -96,10 +96,15 @@ export default function RootLayout({
 }) {
   const localBusinessJsonLd = buildLocalBusinessJsonLd()
 
+  // Apply next/font CSS variables on first paint so size-adjusted fallbacks match
+  // from frame 1. @font-face files still load deferred via SitePreloaderHead
+  // (preload: false + rocket-fonts.css) so they do not compete with LCP.
+  const fontVariables = `${playfair.variable} ${inter.variable}`
+
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <SitePreloaderHead fontClassNames={[playfair.variable, inter.variable]} />
+        <SitePreloaderHead />
         <link rel="icon" href="/images/icon.webp" type="image/webp" />
         <link rel="apple-touch-icon" href="/images/icon.webp" />
         <link rel="alternate" type="application/rss+xml" title="A1 Property Services Blog" href="/feed.xml" />

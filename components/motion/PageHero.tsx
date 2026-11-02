@@ -5,10 +5,13 @@ import HeroOverlay from '@/components/ui/HeroOverlay'
 import HeroTitle from '@/components/ui/HeroTitle'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 
-const PAGE_HERO_MAX_WIDTH = 1920
+/** Cap srcset at 1536 — page heroes are ~50vh, not full-bleed 2560 masters. */
+const PAGE_HERO_MAX_WIDTH = 1536
 
 const heroSizeClasses = {
-  default: 'min-h-[max(50svh,360px)] md:min-h-[max(55svh,420px)]',
+  // Use vh (not svh/dvh): dynamic viewport units can resize when browser chrome
+  // toggles and shove the whole page — a classic long-page CLS footgun.
+  default: 'min-h-[max(50vh,360px)] md:min-h-[max(55vh,420px)]',
   compact: 'min-h-[22rem] md:min-h-[26rem]',
 } as const
 

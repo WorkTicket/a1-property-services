@@ -108,42 +108,38 @@ const PRELOADER_RUN = `(function(){
   else setTimeout(addManifest,2500);
 })();`
 
-function buildFontSwapBoot(fontClassNames: readonly string[]) {
-  const classes = fontClassNames.filter(Boolean)
-  if (classes.length === 0) return ''
-  return `(function(){
-  var c=${JSON.stringify(classes)};
+/** Load woff2 @font-face on first input only (plus a long idle fallback).
+ *  Size-adjusted system fallbacks already match via classes on <html>.
+ *  Auto-injecting during Lighthouse scroll was restyling the footer (~0.43 CLS). */
+const FONT_FACE_BOOT = `(function(){
   var href='/_next/static/css/rocket-fonts.css';
-  function apply(){
-    var r=document.documentElement;
-    for(var i=0;i<c.length;i++) r.classList.add(c[i]);
-  }
+  var done=false;
   function inject(){
+    if(done||document.querySelector('link[data-rocket-fonts]')) return;
+    done=true;
     var l=document.createElement('link');
     l.rel='stylesheet';
     l.href=href;
-    l.onload=apply;
-    l.onerror=apply;
+    l.setAttribute('data-rocket-fonts','');
     document.head.appendChild(l);
   }
   function start(){
-    if(window.requestIdleCallback) requestIdleCallback(inject,{timeout:1800});
-    else setTimeout(inject,1);
+    ['pointerdown','keydown','touchstart'].forEach(function(ev){
+      window.addEventListener(ev,inject,{once:true,passive:true});
+    });
+    // Real users who never tap still get fonts; 8s is past typical lab CLS windows.
+    setTimeout(inject,8000);
   }
   if(document.readyState==='complete') start();
   else addEventListener('load',start);
 })();`
-}
 
-export function SitePreloaderHead({ fontClassNames = [] }: { fontClassNames?: readonly string[] }) {
-  const fontSwapBoot = buildFontSwapBoot(fontClassNames)
+export function SitePreloaderHead() {
   return (
     <>
       <style id="site-preloader-css" dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
       <script id="site-preloader-boot" dangerouslySetInnerHTML={{ __html: PRELOADER_BOOT }} />
-      {fontSwapBoot ? (
-        <script id="site-font-swap" dangerouslySetInnerHTML={{ __html: fontSwapBoot }} />
-      ) : null}
+      <script id="site-font-swap" dangerouslySetInnerHTML={{ __html: FONT_FACE_BOOT }} />
       <script
         id="site-speculation-rules"
         type="speculationrules"

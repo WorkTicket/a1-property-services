@@ -22,8 +22,10 @@ export default function DeferredAppClient() {
       })
     }
 
+    // Do not load on scroll — on long pages (FAQs) that races with Lighthouse’s
+    // scroll pass and was implicated in a large footer layout shift.
     const onInput = () => load()
-    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'scroll']
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart']
     for (const event of events) {
       window.addEventListener(event, onInput, { once: true, passive: true })
     }

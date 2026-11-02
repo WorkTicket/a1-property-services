@@ -18,8 +18,10 @@
 
   html {
     scroll-padding-top: var(--header-offset);
-    overflow-x: hidden;
+    /* clip (not hidden) so scrollbar-gutter still reserves vertical scrollbar space */
+    overflow-x: clip;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   @media (max-width: 767px) {
@@ -31,7 +33,6 @@
   #estimate {
     scroll-margin-top: calc(var(--header-offset) + 0.75rem);
     scroll-margin-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
-    content-visibility: visible;
   }
 
   body {
@@ -212,18 +213,6 @@
 
   .section {
     @apply py-24 md:py-32;
-  }
-
-  @media (min-width: 768px) {
-    .section {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 900px;
-    }
-
-    #estimate {
-      content-visibility: visible;
-      contain-intrinsic-size: none;
-    }
   }
 
   .stats-marquee {
@@ -438,6 +427,7 @@
     --hero-title-size: clamp(2.35rem, 8vw, 4.65rem);
     --hero-italic-size: clamp(1.12rem, 2.3vw, 1.9rem);
     --hero-sub-size: clamp(0.95rem, 1.6vw, 1.125rem);
+    /* Prefer stable vh over dvh to avoid chrome show/hide CLS on the hero. */
     --hero-title-gap: 0.9rem;
     --hero-stack-gap: 0.5rem;
     --hero-sub-gap: 0.9rem;
@@ -450,7 +440,6 @@
     background: #0a0808;
     height: auto;
     min-height: 100vh;
-    min-height: 100svh;
   }
 
   .home-hero-media {
@@ -588,7 +577,6 @@
     .home-hero {
       height: auto;
       min-height: 100vh;
-      min-height: 100dvh;
     }
 
     .home-hero-content {

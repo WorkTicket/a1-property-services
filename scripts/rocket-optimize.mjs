@@ -56,8 +56,11 @@ function inlineStylesheets(html) {
 
 function extractWebFonts(html) {
   return html.replace(FONT_FACE_RE, (rule) => {
-    if (!/url\(/i.test(rule) || !/format\(["']?woff2/i.test(rule)) return rule
-    fontFaces.add(rule)
+    // Next may emit format("woff2") or format(\"woff2\") inside inlined CSS.
+    if (!/url\(/i.test(rule) || !/format\(\\?["']?woff2/i.test(rule)) return rule
+    // optional (not swap): if the face misses the first paint window it will not
+    // restyle later — that late restyle was a ~0.43 CLS hit on long pages (FAQs).
+    fontFaces.add(rule.replace(/font-display:\s*swap/gi, 'font-display:optional'))
     return ''
   })
 }

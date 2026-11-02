@@ -70,7 +70,13 @@ export default function LazyQuoteForm({ eager = false, ...props }: LazyQuoteForm
   return (
     <div
       ref={ref}
-      className={props.compact && !props.lockService ? 'min-h-[32.5rem] sm:min-h-[23.75rem]' : undefined}
+      className={
+        props.compact && !props.lockService
+          ? 'min-h-[36rem] sm:min-h-[26rem]'
+          : props.compact
+            ? 'min-h-[22rem]'
+            : 'min-h-[40rem] sm:min-h-[28rem]'
+      }
     >
       {Form ? <Form {...props} /> : <QuoteFormSkeleton compact={props.compact} />}
     </div>

@@ -9,7 +9,6 @@ import FaqSectionCta from '@/components/sections/FaqSectionCta'
 import EstimateSection from '@/components/sections/EstimateSection'
 import PageHero from '@/components/motion/PageHero'
 import FaqAccordion from '@/components/ui/FaqAccordion'
-import FadeIn from '@/components/motion/FadeIn'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Landscaping FAQs',
@@ -56,7 +55,7 @@ export default function FaqsPage() {
       />
 
       <section className="section bg-white">
-        <FadeIn className="section-inner-narrow">
+        <div className="section-inner-narrow">
           <p className="text-lg leading-relaxed text-brand-body">
             Jump to a service for the nitty-gritty, or start with the general questions people ask before they hire us in Cedar Falls, Waterloo, and Black Hawk County.
           </p>
@@ -77,11 +76,11 @@ export default function FaqsPage() {
               Ask a Question
             </Link>
           </div>
-        </FadeIn>
+        </div>
       </section>
 
       <section className="section bg-brand-stone">
-        <FadeIn className="section-inner-narrow">
+        <div className="section-inner-narrow">
           <h2 className="section-heading">General Landscaping FAQs</h2>
           <div className="mt-10">
             <FaqAccordion items={servicesHubFaqs.map((faq) => ({ q: faq.question, a: faq.answer }))} />
@@ -90,12 +89,12 @@ export default function FaqsPage() {
             learnMoreHref="/services"
             learnMoreLabel="Learn More About Our Services"
           />
-        </FadeIn>
+        </div>
       </section>
 
       {faqPageServices.map((service) => (
         <section key={service.slug} id={service.slug} className="section bg-white even:bg-brand-stone">
-          <FadeIn className="section-inner-narrow">
+          <div className="section-inner-narrow">
             <h2 className="section-heading">{service.name} FAQs</h2>
             <p className="mt-3 text-brand-body">
               What people ask about {service.name.toLowerCase()} around Cedar Falls, Waterloo, and Black Hawk County.
@@ -112,7 +111,7 @@ export default function FaqsPage() {
               learnMoreHref={getServicePageHref(service.slug)}
               learnMoreLabel={`Learn More About ${service.name}`}
             />
-          </FadeIn>
+          </div>
         </section>
       ))}
 

@@ -34,8 +34,10 @@ export default function LazyGoogleReviews() {
       {Reviews ? (
         <Reviews />
       ) : (
+        // Reserve roughly the final section height (eyebrow + heading + 3 cards + CTAs)
+        // so swapping in the real reviews does not shove the footer (CLS).
         <section className="section bg-white" aria-hidden>
-          <div className="section-inner min-h-[22rem]" />
+          <div className="section-inner min-h-[36rem] md:min-h-[28rem]" />
         </section>
       )}
     </div>

@@ -31,7 +31,7 @@ import ServiceIcon from '@/components/ui/ServiceIcon'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
-import ProjectPreviewGrid from '@/components/gallery/ProjectPreviewGrid'
+import LazyProjectPreviewGrid from '@/components/gallery/LazyProjectPreviewGrid'
 import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
 import QuoteFormCard from '@/components/cta/QuoteFormCard'
 
@@ -167,7 +167,7 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
               </Button>
             </FadeIn>
             <div className="mt-10">
-              <ProjectPreviewGrid projects={proofProjects} columns={3} />
+              <LazyProjectPreviewGrid projects={proofProjects} columns={3} />
             </div>
             <div className="mt-10 flex justify-center">
               <Button href="#estimate">

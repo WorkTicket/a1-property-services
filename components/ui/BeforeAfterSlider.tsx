@@ -115,6 +115,12 @@ export default function BeforeAfterSlider({
   const hasMoved = useRef(false)
   const suppressActivate = useRef(false)
   const [hintVisible, setHintVisible] = useState(Boolean(hint))
+  /** Load the "before" layer only after the user engages — halves image requests until then. */
+  const [beforeReady, setBeforeReady] = useState(Boolean(before.priority || after.priority))
+
+  const ensureBeforeReady = useCallback(() => {
+    setBeforeReady(true)
+  }, [])
 
   const applyPosition = useCallback((pct: number) => {
     positionRef.current = pct
@@ -156,13 +162,14 @@ export default function BeforeAfterSlider({
 
   const beginDrag = useCallback(
     (e: React.PointerEvent) => {
+      ensureBeforeReady()
       isDragging.current = true
       setHintVisible(false)
       containerRef.current?.setPointerCapture(e.pointerId)
       containerRef.current?.classList.add('ba-slider-active')
       updatePosition(e.clientX)
     },
-    [updatePosition],
+    [ensureBeforeReady, updatePosition],
   )
 
   const resetPointerState = useCallback(() => {
@@ -173,6 +180,7 @@ export default function BeforeAfterSlider({
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
 
+    ensureBeforeReady()
     hasMoved.current = false
     suppressActivate.current = false
     pointerStart.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
@@ -248,6 +256,7 @@ export default function BeforeAfterSlider({
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
+      ensureBeforeReady()
       setHintVisible(false)
       const next = positionRef.current + (e.key === 'ArrowRight' ? 5 : -5)
       applyPosition(Math.max(0, Math.min(100, next)))
@@ -273,6 +282,7 @@ export default function BeforeAfterSlider({
           onPointerMove={handlePointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
+          onFocus={ensureBeforeReady}
           onKeyDown={handleKeyDown}
         >
           <SliderPicture
@@ -289,15 +299,19 @@ export default function BeforeAfterSlider({
             className="ba-slider-before absolute inset-0 [transform:translateZ(0)]"
             style={{ clipPath: 'inset(0 50% 0 0)' }}
           >
-            <SliderPicture
-              src={before.src}
-              alt={before.alt}
-              className="saturate-[0.75]"
-              objectPosition={before.objectPosition}
-              priority={before.priority}
-              sizes={resolvedSizes}
-              fallbackWidth={resolvedFallback}
-            />
+            {beforeReady ? (
+              <SliderPicture
+                src={before.src}
+                alt={before.alt}
+                className="saturate-[0.75]"
+                objectPosition={before.objectPosition}
+                priority={before.priority}
+                sizes={resolvedSizes}
+                fallbackWidth={resolvedFallback}
+              />
+            ) : (
+              <div className="absolute inset-0 bg-neutral-300/40" aria-hidden />
+            )}
           </div>
 
           <div

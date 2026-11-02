@@ -16,7 +16,8 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run build
+      # Include image variants + rocket font extract so LHCI image assertions match production.
+      - run: npm run build:deploy:fast
 
       - name: Start preview server
         run: npx serve out -l 3000 &

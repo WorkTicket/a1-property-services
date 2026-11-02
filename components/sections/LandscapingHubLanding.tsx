@@ -24,7 +24,7 @@ import ResponsiveImage from '@/components/ui/ResponsiveImage'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
-import ProjectPreviewGrid from '@/components/gallery/ProjectPreviewGrid'
+import LazyProjectPreviewGrid from '@/components/gallery/LazyProjectPreviewGrid'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
 import QuoteFormCard from '@/components/cta/QuoteFormCard'
@@ -170,7 +170,7 @@ export default function LandscapingHubLanding() {
           </FadeIn>
 
           <div className="mt-10">
-            <ProjectPreviewGrid projects={hubGalleryPreview} columns={3} />
+            <LazyProjectPreviewGrid projects={hubGalleryPreview} columns={3} />
           </div>
         </div>
       </section>

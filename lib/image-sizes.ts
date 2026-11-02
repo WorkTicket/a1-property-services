@@ -9,8 +9,8 @@ export const IMAGE_SIZES = {
    * describe that width or the browser downloads a small file and upscales it.
    */
   homeHero: '(max-aspect-ratio: 3/2) max(100vw, 150vh), 100vw',
-  /** Inner-page heroes are ~50vh; 1280 CSS px keeps 2x displays on the 1920 variant. */
-  pageHero: '(max-width: 768px) 100vw, 1280px',
+  /** Inner-page heroes are ~50svh; keep mobile at 100vw and desktop off the 2560 master. */
+  pageHero: '(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1280px',
   /** Two-column grids inside section-inner (~592px max display width). */
   halfCol: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 56px), 592px',
   /** Three-column service cards (~400px max display width). */
