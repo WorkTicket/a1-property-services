@@ -14,7 +14,7 @@ import HomeServices from '@/components/sections/HomeServices'
 import EstimateSection from '@/components/sections/EstimateSection'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 import LazyGoogleMap from '@/components/ui/LazyGoogleMap'
-import { sinceYearPhrase, startedInYearPhrase } from '@/lib/years-in-business'
+import { startedInYearPhrase } from '@/lib/years-in-business'
 import StatsBar from '@/components/sections/StatsBar'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import FaqAccordion from '@/components/ui/FaqAccordion'
@@ -141,10 +141,9 @@ export default function HomePage() {
                 A Local Landscaping Crew in Cedar Falls &amp; Waterloo
               </h2>
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
-                A1 Property Services {startedInYearPhrase()} with one goal: do good work and keep showing up. Retaining walls, paver patios, full yard installs, seasonal maintenance. Big jobs and small ones.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-brand-body">
-                We&rsquo;ve served Cedar Falls, Waterloo, and Black Hawk County {sinceYearPhrase()}. When you hire us, you&rsquo;re hiring neighbors who care how your yard looks when we drive past it.
+                A1 Property Services {startedInYearPhrase()} to do good work and keep showing up — retaining walls,
+                paver patios, full yard installs, and seasonal maintenance for Cedar Falls, Waterloo, and Black Hawk
+                County. When you hire us, you&rsquo;re hiring neighbors who care how your yard looks when we drive past it.
               </p>
               <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href={QUOTE_HREF}>

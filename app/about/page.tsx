@@ -15,7 +15,6 @@ import {
   getYearsInBusiness,
   yearsInBusinessOverPhrase,
   yearsInBusinessPhrase,
-  sinceYearPhrase,
   startedInYearPhrase,
 } from '@/lib/years-in-business'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
@@ -103,13 +102,11 @@ export default function AboutPage() {
               <p className="section-eyebrow">Who We Are</p>
               <h2 className="section-heading mt-4">Same Crew. Same Town.</h2>
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
-                A1 Property Services {startedInYearPhrase()} because Cedar Falls and Waterloo homeowners needed a crew they could count on. We&apos;re still here, still doing the work.
-              </p>
-              <p className="mt-4 leading-relaxed text-brand-body">
-                Retaining walls, paver patios, full yard installs, seasonal maintenance. We have the equipment and the experience to get it done right the first time.
-              </p>
-              <p className="mt-4 leading-relaxed text-brand-body">
-                We have served Cedar Falls, Waterloo, and Black Hawk County {sinceYearPhrase()}. When you hire us, you are hiring neighbors who care how your yard looks when we drive past it.
+                A1 Property Services {startedInYearPhrase()} because Cedar Falls and Waterloo homeowners needed a crew
+                they could count on. We&apos;re still here, still doing the work — retaining walls, paver patios, full
+                yard installs, and seasonal maintenance, with the equipment and experience to get it done right the
+                first time. Across Cedar Falls, Waterloo, and Black Hawk County, you&apos;re hiring neighbors who care
+                how your yard looks when we drive past it.
               </p>
               <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href="#estimate" trackLabel="About Quote">

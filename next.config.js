@@ -14,6 +14,9 @@ const withBundleAnalyzer = process.env.ANALYZE === 'true'
 
 const nextConfig = {
   output: 'export',
+  // Next 16 blocks /_next assets when the page is opened via 127.0.0.1
+  // while the server hostname is localhost (breaks hydration, forms, sliders).
+  allowedDevOrigins: ['127.0.0.1', 'localhost'],
   images: {
     unoptimized: true,
     deviceSizes: [480, 640, 768, 1024, 1280, 1536, 1920, 2560],
