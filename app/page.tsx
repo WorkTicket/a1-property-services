@@ -155,12 +155,12 @@ export default function HomePage() {
               </div>
             </FadeIn>
             <FadeIn direction="right" delay={0.1}>
-              <div className="relative aspect-[3/1] overflow-hidden">
+              <div className="relative mx-auto aspect-square w-full max-w-[16rem] overflow-hidden sm:max-w-[18rem] lg:max-w-[20rem]">
                 <img
-                  src={siteImages.aboutCrew}
-                  alt="A1 Property Services — proud to serve the Cedar Valley"
-                  width={1024}
-                  height={342}
+                  src={siteImages.uniPanthers}
+                  alt="University of Northern Iowa Panthers — proud to serve Cedar Falls and the Cedar Valley"
+                  width={600}
+                  height={600}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-contain object-center"
