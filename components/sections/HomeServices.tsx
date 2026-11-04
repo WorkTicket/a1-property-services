@@ -116,11 +116,11 @@ export default function HomeServices() {
                     className="max-h-full w-auto max-w-[5.5rem] object-contain drop-shadow-[0_8px_12px_rgba(13,13,13,0.12)] transition-transform duration-500 ease-premium group-hover:scale-[1.05] sm:max-w-[6.5rem] lg:max-w-[7.5rem]"
                   />
                 </span>
-                <h3 className="mt-3 flex min-h-[2.5em] flex-col justify-center font-display text-[0.8125rem] font-bold leading-tight text-brand-dark transition-colors group-hover:text-brand-green-800 sm:min-h-[2.6em] sm:text-base lg:text-lg">
-                  <span className="block">{service.titleLines[0]}</span>
-                  <span className="block">{service.titleLines[1]}</span>
+                <h3 className="mt-3 flex h-[2.6em] w-full flex-col justify-center font-display text-[clamp(0.7rem,2.15vw,1rem)] font-bold leading-[1.3] tracking-tight text-brand-dark transition-colors group-hover:text-brand-green-800 sm:h-[2.7em]">
+                  <span className="block whitespace-nowrap">{service.titleLines[0]}</span>
+                  <span className="block whitespace-nowrap">{service.titleLines[1]}</span>
                 </h3>
-                <p className="mt-1.5 hidden min-h-[2.75rem] text-sm leading-relaxed text-brand-muted sm:mt-2 sm:line-clamp-2 sm:block">
+                <p className="mt-1.5 hidden h-[2.75rem] text-sm leading-relaxed text-brand-muted sm:mt-2 sm:line-clamp-2 sm:block">
                   {service.shortDesc}
                 </p>
                 <span className="link-cta-sm mt-auto hidden pt-4 sm:inline-flex">
