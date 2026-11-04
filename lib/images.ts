@@ -84,6 +84,7 @@ const img = (name: string) => `/images/${name}`
 const siteImages = {
   // Logo & icons
   logo: img('full-logo.webp'),
+  logoLockup: img('a1-logo-lockup.webp'),
   icon: img('icon.webp'),
 
   // Page heroes: unique per page

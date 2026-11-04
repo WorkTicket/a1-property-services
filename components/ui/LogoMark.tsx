@@ -6,20 +6,22 @@ type LogoMarkProps = {
   className?: string
 }
 
+/** Circle diameter + intrinsic img size (2x for retina sharpness). */
 const sizeMap = {
-  sm: { box: 'h-9 w-9', img: 28 },
-  md: { box: 'h-11 w-11', img: 34 },
-  lg: { box: 'h-14 w-14', img: 44 },
+  sm: { box: 'h-11 w-11', img: 44, pad: 'p-1' },
+  md: { box: 'h-14 w-14', img: 56, pad: 'p-1.5' },
+  lg: { box: 'h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]', img: 80, pad: 'p-1.5 sm:p-2' },
 } as const
 
 export default function LogoMark({ size = 'md', className }: LogoMarkProps) {
-  const { box, img } = sizeMap[size]
+  const { box, img, pad } = sizeMap[size]
 
   return (
     <div
       className={cn(
         'flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-black/[0.08]',
         box,
+        pad,
         className,
       )}
     >
@@ -30,7 +32,7 @@ export default function LogoMark({ size = 'md', className }: LogoMarkProps) {
         height={img}
         decoding="async"
         fetchPriority="low"
-        className="rounded-full object-cover"
+        className="h-full w-full object-contain object-center"
       />
     </div>
   )

@@ -258,7 +258,7 @@ export default function Navbar() {
     () => true,
     () => false,
   )
-  const [headerHeight, setHeaderHeight] = useState(84)
+  const [headerHeight, setHeaderHeight] = useState(105)
   const [desktopMenusReady, setDesktopMenusReady] = useState(false)
 
   if (menuPath !== pathname) {
@@ -941,15 +941,17 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50 overflow-visible border-b border-white/10 bg-brand-dark shadow-[0_8px_30px_-18px_rgba(13,13,13,0.45)] [transform:translateZ(0)]"
     >
       <nav
-        className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:items-stretch lg:gap-6 lg:px-8 lg:py-0"
+        className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:items-stretch lg:gap-6 lg:px-8 lg:py-0"
       >
-        <NavLink prefetch={false} href="/" className="flex min-w-0 items-center gap-2.5 lg:col-start-1 lg:row-start-1 lg:py-3" aria-label="A1 Property Services home">
-          <LogoMark size="md" />
-          <span
-            className="truncate text-[0.9375rem] font-bold leading-tight tracking-[-0.02em] text-white sm:text-base lg:text-lg"
-            style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
-          >
-            A1 Property Services
+        <NavLink prefetch={false} href="/" className="flex min-w-0 items-center gap-3 lg:col-start-1 lg:row-start-1 lg:py-4" aria-label="A1 Property Services home">
+          <LogoMark size="lg" />
+          <span className="flex min-w-0 flex-col justify-center leading-none">
+            <span className="truncate text-[0.9375rem] font-bold tracking-[-0.02em] text-white sm:text-[1.0625rem] lg:text-lg">
+              A1 Property
+            </span>
+            <span className="mt-1 truncate text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-brand-gold-light sm:text-[0.6875rem]">
+              Services
+            </span>
           </span>
         </NavLink>
 
@@ -1101,7 +1103,7 @@ export default function Navbar() {
           </li>
         </ul>
 
-        <div className="hidden shrink-0 items-center gap-4 lg:flex lg:self-stretch lg:py-3 xl:gap-5">
+        <div className="hidden shrink-0 items-center gap-4 lg:flex lg:self-stretch lg:py-4 xl:gap-5">
           <span className="hidden h-4 w-px bg-white/20 lg:block" aria-hidden />
           <a
             href={`tel:${siteConfig.phone}`}

@@ -93,7 +93,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.35fr_repeat(4,0.85fr)_1.25fr] lg:gap-x-10">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <div className="flex items-center gap-2.5">
-              <LogoMark size="md" />
+              <LogoMark size="lg" />
               <div>
                 <p className="font-display text-base font-bold leading-tight text-white">
                   A1 Property Services

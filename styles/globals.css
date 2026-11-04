@@ -6,13 +6,14 @@
   :root {
     --font-display: Georgia, 'Times New Roman', serif;
     --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
-    /* Matches the fixed header before ResizeObserver runs: 48px touch row below 640px, 44px from there up, plus py-3 and the border. */
-    --header-offset: 4.5625rem;
+    /* Matches the fixed header before ResizeObserver runs: 64px logo + py-4 + border on small screens. */
+    --header-offset: 6rem;
   }
 
   @media (min-width: 640px) {
     :root {
-      --header-offset: 4.3125rem;
+      /* 72px logo + py-4 + border */
+      --header-offset: 6.5rem;
     }
   }
 
