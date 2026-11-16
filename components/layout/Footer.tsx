@@ -71,7 +71,7 @@ function FooterNav({
             <Link
               href={link.href}
               prefetch={false}
-              className="text-sm text-neutral-400 transition-colors hover:text-white"
+              className="inline-flex min-h-11 items-center text-sm text-neutral-400 transition-colors hover:text-white"
             >
               {link.label}
             </Link>
@@ -221,7 +221,11 @@ export default function Footer() {
                 <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-neutral-400">
                   {group.cities.map((city) => (
                     <li key={city.slug}>
-                      <Link href={`/${city.slug}`} prefetch={false} className="transition-colors hover:text-white">
+                      <Link
+                        href={`/${city.slug}`}
+                        prefetch={false}
+                        className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+                      >
                         {city.name}
                       </Link>
                     </li>

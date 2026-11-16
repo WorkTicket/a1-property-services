@@ -31,6 +31,8 @@ export default function GalleryFilter() {
           {galleryFilterCategories.map((cat) => (
             <button
               key={cat.key}
+              type="button"
+              aria-pressed={activeCategory === cat.key}
               onClick={() => { setActiveCategory(cat.key); trackGalleryFilter(cat.label) }}
               className={
                 activeCategory === cat.key
