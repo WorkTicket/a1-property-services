@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import '../styles/globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -25,22 +25,28 @@ const adsId = isValidAdsId(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
 const googleTagId = adsId || gaId
 const googleTagsBootstrap = buildGoogleTagsBootstrap(gaId, adsId)
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
+/**
+ * Self-hosted fonts (Phase 7): builds must not call fonts.google.com.
+ * CI Lighthouse previously failed when next/font/google could not fetch Inter.
+ */
+const playfair = localFont({
+  src: [{ path: './fonts/PlayfairDisplay-Bold.woff2', weight: '700', style: 'normal' }],
   variable: '--font-display',
   display: 'swap',
-  weight: ['700'],
   preload: false,
-  adjustFontFallback: true,
+  adjustFontFallback: 'Times New Roman',
 })
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: [
+    { path: './fonts/Inter-Regular.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/Inter-Medium.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/Inter-SemiBold.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-body',
   display: 'swap',
-  weight: ['400', '500', '600'],
   preload: false,
-  adjustFontFallback: true,
+  adjustFontFallback: 'Arial',
 })
 
 export const metadata: Metadata = {
