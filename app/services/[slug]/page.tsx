@@ -12,6 +12,7 @@ import {
   serviceFaqs,
 } from '@/lib/services'
 import { generatePageMetadata, serviceSeoOverrides, siteConfig, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, howToJsonLd, webPageJsonLd, organizationRef } from '@/lib/metadata'
+import { buildServicePageSeoFields } from '@/lib/location-service-registry'
 import { getGalleryProjectsForService, getServiceHeroImage, getServiceHeroImageAlt, getServiceContentImage, getServiceContentImageAlt } from '@/lib/images'
 import { getComplementaryServices, getServiceRelatedContentGroups, getContentSegments } from '@/lib/internal-linking'
 import { primaryAreaServedSchema } from '@/lib/service-area'
@@ -41,24 +42,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) return {}
+  if (getLegacyLandingPageHref(service.slug)) return {}
 
+  const bound = buildServicePageSeoFields(service.slug)
   const seo = serviceSeoOverrides[service.slug]
-  if (seo) {
-    return generatePageMetadata({
-      title: seo.title,
-      description: seo.description,
-      path: `/services/${service.slug}`,
-      keywords: seo.keywords,
-      ogImage: seo.ogImage,
-      ogImageAlt: seo.ogImageAlt,
-      absoluteTitle: true,
-    })
-  }
-
+  // Prefer curated overrides when present, but keep path/canonical on /services/{slug}.
   return generatePageMetadata({
-    title: service.name,
-    description: `${service.name} in Cedar Falls, Iowa. ${service.shortDesc} A1 Property Services, licensed and insured, with free estimates.`,
-    path: `/services/${service.slug}`,
+    title: seo?.title ?? bound.title,
+    description: seo?.description ?? bound.description,
+    path: bound.path,
+    keywords: seo?.keywords,
+    ogImage: seo?.ogImage,
+    ogImageAlt: seo?.ogImageAlt,
+    absoluteTitle: true,
   })
 }
 
