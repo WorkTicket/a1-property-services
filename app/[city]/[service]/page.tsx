@@ -9,7 +9,11 @@ import { buildCityServiceSeoFields } from '@/lib/location-service-registry'
 import { buildCityServicePageContent } from '@/lib/city-service-content'
 // serviceSeoOverrides supply keywords only — never descriptions (avoids /services vs /city meta clones).
 import { CTA_COPY } from '@/lib/cta'
-import { getComplementaryServices, getServiceRelatedContentGroups, getNearbyCitiesForPage } from '@/lib/internal-linking'
+import {
+  getComplementaryServicesForCity,
+  getServiceRelatedContentGroups,
+  getNearbyCitiesForPage,
+} from '@/lib/internal-linking'
 import RelatedContent from '@/components/sections/RelatedContent'
 import Button from '@/components/ui/Button'
 import CtaBanner from '@/components/sections/CtaBanner'
@@ -65,12 +69,10 @@ export default async function CityServicePage({ params }: Props) {
   const { problems, processSteps, benefits, equipment, materials, comparisonMeta } = getServiceDetailContent(service.slug)
   const serviceFaqItems = serviceFaqs[service.slug] ?? []
   const cityFaqs = city.faqs ?? []
-  const complementaryServices = getComplementaryServices(service.slug, 4)
+  const complementaryServices = getComplementaryServicesForCity(city.slug, service.slug, 4)
   const relatedContentGroups = getServiceRelatedContentGroups(service.slug)
   const nearbyCities = getNearbyCitiesForPage(city.slug, 4)
   const bound = buildCityServiceSeoFields(city.slug, service.slug)
-  // Every other city gets a dofollow same-service link (clears thin inbound notices).
-  const allOtherCities = cities.filter((c) => c.slug !== city.slug)
 
   const pageTitle = bound.h1
   const pageUrl = `${siteConfig.url}${bound.path}`
@@ -292,18 +294,11 @@ export default async function CityServicePage({ params }: Props) {
               </StaggerItem>
             ))}
           </StaggerContainer>
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
-            {allOtherCities.map((nearby) => (
-              <li key={`all-${nearby.slug}`}>
-                <Link
-                  href={getCityServicePageHref(nearby.slug, service.slug)}
-                  className="text-brand-green-800 underline-offset-2 transition-colors hover:underline"
-                >
-                  {nearby.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-6 text-center">
+            <Button href={`/${city.slug}`} variant="outline" size="sm">
+              All services in {city.name}
+            </Button>
+          </div>
         </div>
       </section>
 

@@ -4,6 +4,18 @@ import { siteConfig } from '@/lib/metadata'
 import { allServices, getLegacyLandingPageHref } from '@/lib/services'
 import { cities } from '@/lib/cities'
 import { projectCaseStudies } from '@/lib/project-case-studies'
+import { getCityMarket } from '@/lib/location-service-registry'
+import { getCitiesByMarketTier } from '@/lib/internal-linking'
+
+/** Paths that must never appear in sitemap.xml (noindex / utility / consolidated). */
+export const SITEMAP_EXCLUDED_PATHS = [
+  '/thank-you',
+  '/404',
+  '/services/retaining-walls',
+  '/services/paver-patio',
+  '/services/paver-driveway',
+  '/services/ponds-water-features',
+] as const
 
 /** URLs that should appear in sitemap.xml (excludes non-canonical duplicates). */
 export function getSitemapUrls(): string[] {
@@ -48,7 +60,19 @@ export function getAllSiteUrls(): string[] {
     }
   }
 
-  return [...staticUrls, ...serviceUrls, ...blogUrls, ...learnUrls, ...projectUrls, ...cityUrls, ...programmaticUrls]
+  const urls = [
+    ...staticUrls,
+    ...serviceUrls,
+    ...blogUrls,
+    ...learnUrls,
+    ...projectUrls,
+    ...cityUrls,
+    ...programmaticUrls,
+  ]
+
+  // Defense in depth: never emit excluded / noindex utility paths.
+  const excluded = new Set(SITEMAP_EXCLUDED_PATHS.map((p) => `${base}${p}`))
+  return urls.filter((url) => !excluded.has(url) && !url.includes('www.'))
 }
 
 export type SiteMapGroup = {
@@ -65,7 +89,7 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
       { name: 'About', href: '/about' },
       { name: 'Services', href: '/services' },
       { name: 'Gallery', href: '/gallery' },
-      { name: 'Contact', href: '/contact' },
+      { name: 'Contact / Free Quote', href: '/contact' },
       { name: 'Blog', href: '/blog' },
       { name: 'Guides', href: '/learn' },
       { name: 'Resources', href: '/resources' },
@@ -94,9 +118,20 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
     })),
   }
 
-  const cityHubs: SiteMapGroup = {
-    heading: 'Service Areas',
-    links: cities.map((city) => ({
+  const coreCities = getCitiesByMarketTier(['primary', 'secondary'])
+  const exploratoryCities = getCitiesByMarketTier(['exploratory'])
+
+  const cityHubsCore: SiteMapGroup = {
+    heading: 'Core Service Areas',
+    links: coreCities.map((city) => ({
+      name: `${city.name}, IA`,
+      href: `/${city.slug}`,
+    })),
+  }
+
+  const cityHubsExploratory: SiteMapGroup = {
+    heading: 'Additional Towns (Case-by-Case)',
+    links: exploratoryCities.map((city) => ({
       name: `${city.name}, IA`,
       href: `/${city.slug}`,
     })),
@@ -126,15 +161,33 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
     })),
   }
 
-  const cityServices: SiteMapGroup[] = cities.map((city) => ({
-    heading: `Services in ${city.name}`,
-    links: allServices
-      .filter((service) => !getLegacyLandingPageHref(service.slug))
-      .map((service) => ({
-        name: `${service.name} in ${city.name}`,
-        href: `/${city.slug}/${service.slug}`,
-      })),
-  }))
+  // Prefer listing city×service for core markets first in the HTML map.
+  const orderedCities = [...coreCities, ...exploratoryCities]
+  const cityServices: SiteMapGroup[] = orderedCities.map((city) => {
+    const tier = getCityMarket(city.slug)?.marketTier
+    return {
+      heading:
+        tier === 'exploratory'
+          ? `Services in ${city.name} (case-by-case market)`
+          : `Services in ${city.name}`,
+      links: allServices
+        .filter((service) => !getLegacyLandingPageHref(service.slug))
+        .map((service) => ({
+          name: `${service.name} in ${city.name}`,
+          href: `/${city.slug}/${service.slug}`,
+        })),
+    }
+  })
 
-  return [core, featured, services, cityHubs, learn, projects, blog, ...cityServices]
+  return [
+    core,
+    featured,
+    services,
+    cityHubsCore,
+    ...(cityHubsExploratory.links.length ? [cityHubsExploratory] : []),
+    learn,
+    projects,
+    blog,
+    ...cityServices,
+  ]
 }
