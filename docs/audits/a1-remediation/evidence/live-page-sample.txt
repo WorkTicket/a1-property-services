@@ -1,0 +1,46 @@
+Live Production Page Verification - A1 Property Services
+Test Date: Monday Nov 16, 2026 8:58 PM
+Browser: Google Chrome (real browser, bypassed Cloudflare)
+
+===================================================================
+RESULTS:
+===================================================================
+
+1. https://a1pslandscape.com/ (Homepage)
+   Status: ✓ LOADED SUCCESSFULLY
+   Title: "A1 Landscaping Cedar Falls"
+   H1: "A1 Landscaping Cedar Falls"
+   Tagline: "A yard you're proud to come home to"
+   Description visible: Paver patios, retaining walls, full outdoor installs
+   Notes: Page loaded completely, no Cloudflare challenge, all content visible
+
+2. https://a1pslandscape.com/cedar-falls
+   Status: ✓ LOADED SUCCESSFULLY
+   Title: "Cedar Falls, IA Landscaping"
+   H1: "Services in Cedar Falls"
+   Subheading: "Walls, Patios & Lawns"
+   Location marker: "CEDAR FALLS, IOWA • 50613"
+   Notes: Page loaded fully, H2 "What We Offer Cedar Falls Homeowners" visible
+
+3. https://a1pslandscape.com/waterloo/lawn-care
+   Status: ✓ LOADED SUCCESSFULLY
+   Title: "Lawn Care & Mowing in Waterloo"
+   H1: "Lawn Care & Mowing in Waterloo"
+   Subtext: "Mowing, aeration, fertilization, and weed control all season"
+   Secondary H2: "Lawn Care & Mowing in Waterloo, IA"
+   Notes: Full page rendered, service details visible
+
+4. https://www.a1pslandscape.com/ (WWW Subdomain Test)
+   Status: ✓ REDIRECTED TO APEX DOMAIN
+   Final URL: https://a1pslandscape.com/ (no www)
+   Title: "A1 Landscaping Cedar Falls"
+   H1: "A1 Landscaping Cedar Falls"
+   Notes: WWW subdomain correctly redirects to apex domain, homepage loaded
+
+===================================================================
+SUMMARY:
+===================================================================
+All 4 URLs verified successfully. No Cloudflare challenges encountered.
+All pages loaded with visible titles, H1 headings, and content.
+WWW subdomain redirects properly to apex domain.
+Site is fully accessible via real browser.

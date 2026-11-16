@@ -1,0 +1,39 @@
+# Keep AI search and training crawlers on the same allow policy.
+# Cloudflare managed robots.txt (if still prepended) is also disabled via
+# npm run cf:sync-ai-crawlers when a token with Bot Management Write is available.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /?s=
+
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Cohere-ai
+User-agent: Diffbot
+User-agent: AI2Bot
+User-agent: Bingbot
+User-agent: Google-CloudVertexBot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /?s=
+
+Sitemap: https://a1pslandscape.com/sitemap.xml
