@@ -1,8 +1,9 @@
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
+import {
+  assertContentLengthWithin,
+  checkRateLimit,
+  clientIp,
+  corsHeadersFor,
+} from './security.js'
 
 const SERVICE_LABELS = {
   'retaining-walls': 'Retaining Walls',
@@ -35,6 +36,14 @@ const SERVICE_LABELS = {
 
 const DEFAULT_TO_EMAIL = 'a1propertyservices0219@gmail.com'
 const DEFAULT_FROM_EMAIL = 'quotes@a1pslandscape.com'
+
+/** Hard caps to keep email payloads bounded (DoS / spam). */
+const MAX_BODY_BYTES = 8 * 1024
+const MAX_NAME = 120
+const MAX_PHONE = 40
+const MAX_CITY = 80
+const MAX_EMAIL = 254
+const MAX_DETAILS = 4000
 
 function getRecipientEmails(env) {
   const raw = env.CONTACT_TO_EMAIL || DEFAULT_TO_EMAIL
@@ -72,15 +81,15 @@ function validatePayload(body) {
   const email = typeof body.email === 'string' ? body.email.trim() : ''
   const details = typeof body.details === 'string' ? body.details.trim() : ''
 
-  if (name.length < 2) {
+  if (name.length < 2 || name.length > MAX_NAME) {
     return { ok: false, message: 'Please enter your full name.' }
   }
 
-  if (normalizePhone(phone).length < 10) {
+  if (normalizePhone(phone).length < 10 || phone.length > MAX_PHONE) {
     return { ok: false, message: 'Please enter a valid phone number.' }
   }
 
-  if (city.length < 2) {
+  if (city.length < 2 || city.length > MAX_CITY) {
     return { ok: false, message: 'Please enter your city.' }
   }
 
@@ -88,8 +97,12 @@ function validatePayload(body) {
     return { ok: false, message: 'Please select a service.' }
   }
 
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > MAX_EMAIL || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
     return { ok: false, message: 'Please enter a valid email address.' }
+  }
+
+  if (details.length > MAX_DETAILS) {
+    return { ok: false, message: 'Project details are too long.' }
   }
 
   return {
@@ -174,14 +187,36 @@ async function sendViaCloudflareEmail(env, data) {
 }
 
 export async function handleContact(request, env) {
+  const cors = corsHeadersFor(request, 'POST, OPTIONS')
+
   if (request.method === 'OPTIONS') {
-    return new Response(null, { headers: CORS_HEADERS })
+    return new Response(null, { headers: cors })
   }
 
   if (request.method !== 'POST') {
     return Response.json(
       { success: false, message: 'Method not allowed.' },
-      { status: 405, headers: CORS_HEADERS },
+      { status: 405, headers: cors },
+    )
+  }
+
+  const sizeCheck = assertContentLengthWithin(request, MAX_BODY_BYTES)
+  if (!sizeCheck.ok) {
+    return Response.json(
+      { success: false, message: sizeCheck.message },
+      { status: 413, headers: cors },
+    )
+  }
+
+  const ip = clientIp(request)
+  const rate = checkRateLimit(`contact:${ip}`, { limit: 8, windowMs: 60 * 60 * 1000 })
+  if (!rate.ok) {
+    return Response.json(
+      { success: false, message: 'Too many requests. Please try again later or call us.' },
+      {
+        status: 429,
+        headers: { ...cors, 'Retry-After': String(rate.retryAfterSec) },
+      },
     )
   }
 
@@ -191,7 +226,7 @@ export async function handleContact(request, env) {
   } catch {
     return Response.json(
       { success: false, message: 'Invalid request body.' },
-      { status: 400, headers: CORS_HEADERS },
+      { status: 400, headers: cors },
     )
   }
 
@@ -199,21 +234,21 @@ export async function handleContact(request, env) {
   if (!validation.ok) {
     return Response.json(
       { success: false, message: validation.message },
-      { status: 400, headers: CORS_HEADERS },
+      { status: 400, headers: cors },
     )
   }
 
   if (validation.honeypot) {
-    return Response.json({ success: true }, { headers: CORS_HEADERS })
+    return Response.json({ success: true }, { headers: cors })
   }
 
   const delivery = await sendViaCloudflareEmail(env, validation.data)
   if (!delivery.ok) {
     return Response.json(
       { success: false, message: delivery.message },
-      { status: delivery.status ?? 502, headers: CORS_HEADERS },
+      { status: delivery.status ?? 502, headers: cors },
     )
   }
 
-  return Response.json({ success: true }, { headers: CORS_HEADERS })
+  return Response.json({ success: true }, { headers: cors })
 }

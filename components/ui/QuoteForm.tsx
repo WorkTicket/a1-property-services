@@ -12,12 +12,17 @@ import { allServices } from '@/lib/services'
 import Button from '@/components/ui/Button'
 
 const quoteSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required'),
-  phone: z.string().trim().min(1, 'Phone is required'),
-  city: z.string().trim().min(1, 'City is required'),
-  email: z.string().trim().toLowerCase(),
-  service: z.string().trim().min(1, 'Select a service'),
-  details: z.string().trim(),
+  name: z.string().trim().min(1, 'Name is required').max(120, 'Name is too long'),
+  phone: z.string().trim().min(1, 'Phone is required').max(40, 'Phone is too long'),
+  city: z.string().trim().min(1, 'City is required').max(80, 'City is too long'),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(254, 'Email is too long')
+    .refine((v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email'),
+  service: z.string().trim().min(1, 'Select a service').max(80),
+  details: z.string().trim().max(4000, 'Project details are too long'),
   _honey: z.string().max(0),
 })
 
