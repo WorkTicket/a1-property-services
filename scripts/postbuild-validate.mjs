@@ -378,6 +378,30 @@ async function main() {
     if (sitemap.includes('https://www.a1pslandscape.com')) {
       error('sitemap.xml must use apex host, not www')
     }
+    for (const banned of [
+      '/services/retaining-walls',
+      '/services/paver-patio',
+      '/services/paver-driveway',
+      '/services/ponds-water-features',
+    ]) {
+      if (sitemap.includes(`<loc>https://a1pslandscape.com${banned}</loc>`)) {
+        error(`sitemap.xml must not include consolidated path ${banned}`)
+      }
+    }
+  }
+
+  const robotsPath = path.join(OUT_DIR, 'robots.txt')
+  if (existsSync(robotsPath)) {
+    const robots = readFileSync(robotsPath, 'utf-8')
+    if (!robots.includes('Sitemap: https://a1pslandscape.com/sitemap.xml')) {
+      error('robots.txt must reference apex sitemap.xml')
+    }
+    if (!robots.includes('Disallow: /thank-you')) {
+      error('robots.txt must disallow /thank-you')
+    }
+    if (!robots.includes('Disallow: /api/')) {
+      error('robots.txt must disallow /api/')
+    }
   }
 
   console.log(`\n--- Validation Complete ---`)

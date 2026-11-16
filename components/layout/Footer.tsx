@@ -5,9 +5,9 @@ import { CTA_COPY } from '@/lib/cta'
 import FooterSignature from '@/components/FooterSignature'
 import LogoMark from '@/components/ui/LogoMark'
 import Button from '@/components/ui/Button'
-import { cities } from '@/lib/cities'
 import { servingSinceLabel } from '@/lib/years-in-business'
 import { getSortedPosts } from '@/lib/blog'
+import { getServiceAreaNavGroups } from '@/lib/internal-linking'
 
 const companyLinks = [
   { label: 'Home', href: '/' },
@@ -209,18 +209,27 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6">
-          <p className="text-center text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/90">
-            Service Area
-          </p>
-          <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-neutral-400">
-            {cities.map((city) => (
-              <li key={city.slug}>
-                <Link href={`/${city.slug}`} prefetch={false} className="transition-colors hover:text-white">
-                  {city.name}
-                </Link>
-              </li>
+          <nav aria-label="Service areas" className="mx-auto max-w-4xl space-y-5">
+            {getServiceAreaNavGroups().map((group) => (
+              <div key={group.heading}>
+                <p className="text-center text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-white/90">
+                  {group.heading}
+                </p>
+                {group.note ? (
+                  <p className="mx-auto mt-2 max-w-2xl text-center text-xs text-neutral-500">{group.note}</p>
+                ) : null}
+                <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-neutral-400">
+                  {group.cities.map((city) => (
+                    <li key={city.slug}>
+                      <Link href={`/${city.slug}`} prefetch={false} className="transition-colors hover:text-white">
+                        {city.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </nav>
         </div>
       </div>
 

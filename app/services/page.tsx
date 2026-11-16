@@ -4,8 +4,8 @@ import { ChevronRight } from 'lucide-react'
 import { generatePageMetadata, servicesHubKeywords, siteConfig, webPageJsonLd, organizationRef } from '@/lib/metadata'
 import { allServices, serviceNavGroups, getServicesForNavGroup, servicesHubFaqs, getServicePageHref } from '@/lib/services'
 import { primaryAreaServedSchema } from '@/lib/service-area'
-import { cities } from '@/lib/cities'
 import { siteImages } from '@/lib/images'
+import { getServiceAreaNavGroups } from '@/lib/internal-linking'
 import ServiceCard from '@/components/ui/ServiceCard'
 import PageBreadcrumbs from '@/components/ui/PageBreadcrumbs'
 import CtaBanner from '@/components/sections/CtaBanner'
@@ -173,22 +173,32 @@ export default function ServicesPage() {
           <FadeIn className="mb-8 text-center">
             <h2 className="section-heading">Service Areas</h2>
             <p className="mx-auto mt-4 max-w-2xl text-brand-body">
-              Based in Cedar Falls. Select a city to see local landscaping pages.
+              Based in Cedar Falls. Core Black Hawk County towns first; other nearby towns are reviewed case by case.
             </p>
           </FadeIn>
-          <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {cities.map((city) => (
-              <li key={city.slug}>
-                <Link
-                  href={`/${city.slug}`}
-                  className="flex items-center justify-between rounded-xl border border-black/[0.06] bg-white px-4 py-3.5 text-sm font-medium text-brand-dark transition-all hover:border-brand-gold/30 hover:shadow-sm"
-                >
-                  <span>{city.name}, IA</span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-brand-muted" aria-hidden />
-                </Link>
-              </li>
+          <div className="space-y-10">
+            {getServiceAreaNavGroups().map((group) => (
+              <div key={group.heading}>
+                <FadeIn>
+                  <h3 className="text-lg font-bold text-brand-dark">{group.heading}</h3>
+                  {group.note ? <p className="mt-2 max-w-2xl text-sm text-brand-body">{group.note}</p> : null}
+                </FadeIn>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                  {group.cities.map((city) => (
+                    <li key={city.slug}>
+                      <Link
+                        href={`/${city.slug}`}
+                        className="flex items-center justify-between rounded-xl border border-black/[0.06] bg-white px-4 py-3.5 text-sm font-medium text-brand-dark transition-all hover:border-brand-gold/30 hover:shadow-sm"
+                      >
+                        <span>{city.name}, IA</span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-brand-muted" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

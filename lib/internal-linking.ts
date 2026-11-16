@@ -1,9 +1,14 @@
 import { allServices, getFaqPageServices, type Service, serviceFaqs, getServicePageHref, getCityServicePageHref, getLegacyLandingPageHref } from '@/lib/services'
 import { blogPosts, getSortedPosts, type BlogPost } from '@/lib/blog'
-import { cities } from '@/lib/cities'
+import { cities, type City } from '@/lib/cities'
 import { learnArticles } from '@/lib/learn'
 import { galleryProjects, type GalleryProject } from '@/lib/images'
 import { getCaseStudyHref, projectCaseStudies } from '@/lib/project-case-studies'
+import {
+  getCityMarket,
+  projectsForCity,
+  type CityMarketTier,
+} from '@/lib/location-service-registry'
 
 export const landscapingHubPath = '/landscaping-services-in-cedar-falls'
 export const landscapingHubAnchor = 'landscaping services'
@@ -67,6 +72,127 @@ const galleryCategoryByService: Partial<Record<string, Exclude<GalleryProject['c
   'outdoor-living': 'paver-patios',
   'lawn-care': 'lawn-mowing',
   'landscape-installation': 'landscape-installation',
+  'landscape-design': 'landscape-installation',
+  'residential-landscaping': 'landscape-installation',
+  'rock-landscaping': 'hardscape',
+  'drainage': 'hardscape',
+  'grading': 'hardscape',
+  'excavation': 'hardscape',
+  'mulching': 'landscape-installation',
+  'shrub-installation': 'landscape-installation',
+  'tree-planting': 'landscape-installation',
+  'tree-service': 'landscape-installation',
+}
+
+const TIER_RANK: Record<CityMarketTier, number> = {
+  primary: 0,
+  secondary: 1,
+  exploratory: 2,
+}
+
+/** Cities ordered for navigation / related links: core markets first. */
+export function getCitiesByMarketTier(tiers?: CityMarketTier[]): City[] {
+  const allowed = tiers ? new Set(tiers) : null
+  return [...cities]
+    .filter((city) => {
+      const market = getCityMarket(city.slug)
+      if (!market) return false
+      if (allowed && !allowed.has(market.marketTier)) return false
+      return true
+    })
+    .sort((a, b) => {
+      const tierA = getCityMarket(a.slug)?.marketTier ?? 'exploratory'
+      const tierB = getCityMarket(b.slug)?.marketTier ?? 'exploratory'
+      const rank = TIER_RANK[tierA] - TIER_RANK[tierB]
+      if (rank !== 0) return rank
+      return a.name.localeCompare(b.name)
+    })
+}
+
+export type ServiceAreaNavGroup = {
+  heading: string
+  note?: string
+  cities: City[]
+}
+
+/** Footer / services-hub location navigation — organized, honest availability. */
+export function getServiceAreaNavGroups(): ServiceAreaNavGroup[] {
+  const core = getCitiesByMarketTier(['primary', 'secondary'])
+  const exploratory = getCitiesByMarketTier(['exploratory'])
+  return [
+    {
+      heading: 'Core service area',
+      note: 'Cedar Falls / Waterloo focus plus nearby Black Hawk County towns we regularly serve.',
+      cities: core,
+    },
+    {
+      heading: 'Additional towns we review',
+      note: 'Jobs outside our primary focus are reviewed case by case from Cedar Falls.',
+      cities: exploratory,
+    },
+  ].filter((group) => group.cities.length > 0)
+}
+
+/** Prefer nearby cities in the same/higher-confidence market tiers. */
+export function getNearbyCitiesForPage(citySlug: string, limit = 4): City[] {
+  const currentTier = getCityMarket(citySlug)?.marketTier
+  const others = cities.filter((c) => c.slug !== citySlug)
+  if (others.length === 0) return []
+
+  // Build preference buckets in order (do not re-sort exploratory behind primary).
+  const buckets: CityMarketTier[] =
+    currentTier === 'exploratory'
+      ? ['exploratory', 'secondary', 'primary']
+      : ['primary', 'secondary']
+
+  const preferred: City[] = []
+  for (const tier of buckets) {
+    preferred.push(...getCitiesByMarketTier([tier]).filter((c) => c.slug !== citySlug))
+  }
+  const preferredSet = new Set(preferred.map((c) => c.slug))
+  const remainder = others.filter((c) => !preferredSet.has(c.slug))
+
+  // Rotate within the first bucket so inbound links still distribute.
+  const firstBucket = getCitiesByMarketTier([buckets[0]]).filter((c) => c.slug !== citySlug)
+  const start = Math.max(0, cities.findIndex((c) => c.slug === citySlug))
+  const rotatedFirst =
+    firstBucket.length === 0
+      ? []
+      : [
+          ...firstBucket.slice(start % firstBucket.length),
+          ...firstBucket.slice(0, start % firstBucket.length),
+        ]
+  const restPreferred = preferred.filter((c) => !rotatedFirst.some((r) => r.slug === c.slug))
+
+  return [...rotatedFirst, ...restPreferred, ...remainder].slice(0, limit)
+}
+
+/** Complementary services that resolve to a real local city×service URL (not CF ranking dupes). */
+export function getComplementaryServicesForCity(
+  citySlug: string,
+  serviceSlug: string,
+  limit = 4,
+): Service[] {
+  const candidates = getComplementaryServices(serviceSlug, limit + 4)
+  const local: Service[] = []
+  for (const service of candidates) {
+    if (getLegacyLandingPageHref(service.slug) && citySlug !== 'cedar-falls') {
+      // Ranking-consolidated hardscape: do not imply a local city×service page exists.
+      continue
+    }
+    local.push(service)
+    if (local.length >= limit) break
+  }
+  if (local.length >= limit) return local
+
+  for (const service of allServices) {
+    if (service.slug === serviceSlug) continue
+    if (local.some((s) => s.slug === service.slug)) continue
+    if (getLegacyLandingPageHref(service.slug) && citySlug !== 'cedar-falls') continue
+    local.push(service)
+    if (local.length >= limit) break
+  }
+  return local
 }
 
 function toLinked(item: LinkedContent): LinkedContent {
@@ -119,15 +245,6 @@ export function getComplementaryServices(serviceSlug: string, limit = 3): Servic
   return [...sameCategory, ...others].slice(0, limit)
 }
 
-/** Rotate nearby cities so every city receives inbound city×service links. */
-export function getNearbyCitiesForPage(citySlug: string, limit = 4) {
-  const others = cities.filter((c) => c.slug !== citySlug)
-  if (others.length === 0) return []
-  const start = Math.max(0, cities.findIndex((c) => c.slug === citySlug))
-  const rotated = [...others.slice(start % others.length), ...others.slice(0, start % others.length)]
-  return rotated.slice(0, limit)
-}
-
 export function getRelatedServices(serviceSlug: string, limit = 4): LinkedContent[] {
   return getComplementaryServices(serviceSlug, limit).map(s => toLinked({
     type: 'service',
@@ -169,21 +286,33 @@ export function getBlogsForService(serviceSlug: string, limit = 3): LinkedConten
     }))
 }
 
-export function getCitiesForService(serviceSlug: string): LinkedContent[] {
+export function getCitiesForService(serviceSlug: string, limit = 8): LinkedContent[] {
   const service = allServices.find(s => s.slug === serviceSlug)
   const serviceLabel = service?.name ?? serviceSlug.replace(/-/g, ' ')
   const ranking = getLegacyLandingPageHref(serviceSlug)
 
-  return cities.map(c => toLinked({
-    type: 'city',
-    slug: c.slug,
-    title: ranking ? `${c.name}, IA` : `${serviceLabel} in ${c.name}`,
-    excerpt: ranking
-      ? `${serviceLabel} and other landscaping in ${c.name}, Iowa`
-      : `${serviceLabel} for homes and businesses in ${c.name}, Iowa`,
-    url: ranking ? cityUrl(c.slug) : cityServiceUrl(c.slug, serviceSlug),
-    relevance: 5,
-  }))
+  // Core markets first; exploratory capped so related blocks don't imply equal coverage.
+  const ordered = [
+    ...getCitiesByMarketTier(['primary', 'secondary']),
+    ...getCitiesByMarketTier(['exploratory']),
+  ]
+
+  return ordered.slice(0, limit).map((c) => {
+    const tier = getCityMarket(c.slug)?.marketTier
+    const exploratory = tier === 'exploratory'
+    return toLinked({
+      type: 'city',
+      slug: c.slug,
+      title: ranking ? `${c.name}, IA` : `${serviceLabel} in ${c.name}`,
+      excerpt: ranking
+        ? `${serviceLabel} details use our Cedar Falls hardscape landing; we still serve ${c.name}.`
+        : exploratory
+          ? `${serviceLabel} requests in ${c.name} reviewed case by case from Cedar Falls.`
+          : `${serviceLabel} for homes and businesses in ${c.name}, Iowa`,
+      url: ranking ? cityUrl(c.slug) : cityServiceUrl(c.slug, serviceSlug),
+      relevance: exploratory ? 3 : tier === 'primary' ? 8 : 5,
+    })
+  })
 }
 
 export function getProjectsForService(serviceSlug: string, limit = 8): LinkedContent[] {
@@ -415,10 +544,47 @@ export function getLearnForCity(citySlug: string, limit = 3): LinkedContent[] {
 }
 
 export function getServicesForCity(citySlug: string): LinkedContent[] {
-  return allServices.map(s => toLinked({
-    type: 'service', slug: s.slug, title: s.name, excerpt: `${s.name} in ${citySlug.replace(/-/g, ' ')}`,
-    url: cityServiceUrl(citySlug, s.slug), relevance: 6,
-  }))
+  const city = cities.find((c) => c.slug === citySlug)
+  const cityName = city?.name ?? citySlug.replace(/-/g, ' ')
+
+  return allServices.map((s) => {
+    const ranking = getLegacyLandingPageHref(s.slug)
+    if (ranking && citySlug !== 'cedar-falls') {
+      // Honest destination: city hub (hardscape landing noted elsewhere), not “{service} in {city}” → CF URL.
+      return toLinked({
+        type: 'service',
+        slug: s.slug,
+        title: s.name,
+        excerpt: `${s.name} for ${cityName} — detailed hardscape landing is our Cedar Falls page.`,
+        url: cityUrl(citySlug),
+        relevance: 4,
+      })
+    }
+    return toLinked({
+      type: 'service',
+      slug: s.slug,
+      title: s.name,
+      excerpt: `${s.name} in ${cityName}`,
+      url: cityServiceUrl(citySlug, s.slug),
+      relevance: 6,
+    })
+  })
+}
+
+/** Verified project case studies for a city hub (inbound to /gallery/{slug}). */
+export function getProjectsForCityPage(citySlug: string, limit = 4): LinkedContent[] {
+  return projectsForCity(citySlug)
+    .slice(0, limit)
+    .map((study) =>
+      toLinked({
+        type: 'project',
+        slug: study.slug,
+        title: study.title,
+        excerpt: study.h1,
+        url: `/gallery/${study.slug}`,
+        relevance: 9,
+      }),
+    )
 }
 
 export function getBlogsForCity(citySlug: string, limit = 3): LinkedContent[] {
@@ -469,7 +635,10 @@ export function getRelatedContent(serviceSlug: string): {
     return keywords.some(kw => kw && postText.includes(kw))
   }).slice(0, 3)
 
-  const relatedCities = cities.map(c => ({ slug: c.slug, name: c.name }))
+  const relatedCities = getCitiesByMarketTier(['primary', 'secondary']).map((c) => ({
+    slug: c.slug,
+    name: c.name,
+  }))
 
   const galleryCount = galleryProjects.filter((p) => {
     const category = galleryCategoryByService[serviceSlug]
