@@ -305,7 +305,99 @@ async function main() {
   }
 
   // ---------------------------------------------------------------
-  // 8. SITEMAP VALIDATION
+  // 8. BREADCRUMB JSON-LD DESTINATIONS (Phase 9)
+  // ---------------------------------------------------------------
+  console.log('\n── Breadcrumb destinations ──')
+
+  let breadcrumbBroken = 0
+  let breadcrumbChecked = 0
+  for (const { url: urlPath, filePath } of htmlFiles) {
+    const content = readFileSync(filePath, 'utf-8')
+    const blocks = content.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) || []
+    for (const block of blocks) {
+      const jsonText = block.replace(/^[\s\S]*?>/, '').replace(/<\/script>$/i, '')
+      let data
+      try {
+        data = JSON.parse(jsonText)
+      } catch {
+        continue
+      }
+      const nodes = Array.isArray(data) ? data : data['@graph'] ? data['@graph'] : [data]
+      for (const node of nodes) {
+        if (!node || node['@type'] !== 'BreadcrumbList' || !Array.isArray(node.itemListElement)) continue
+        for (const el of node.itemListElement) {
+          const item = el?.item
+          const href = typeof item === 'string' ? item : item?.['@id'] || item?.id
+          if (!href || typeof href !== 'string') continue
+          breadcrumbChecked++
+          let pathname
+          try {
+            pathname = normalizePagePath(new URL(href).pathname)
+          } catch {
+            error(`Invalid breadcrumb URL on ${urlPath}: ${href}`)
+            breadcrumbBroken++
+            continue
+          }
+          const resolved = redirectMap[pathname] ?? pathname
+          if (!allPagePaths.has(resolved) && pathname !== '/') {
+            error(`Broken breadcrumb on ${urlPath}: ${href}`)
+            breadcrumbBroken++
+          }
+        }
+      }
+    }
+  }
+  if (breadcrumbBroken === 0) {
+    ok(`Breadcrumb destinations OK (${breadcrumbChecked} items checked)`)
+  }
+
+  // ---------------------------------------------------------------
+  // 9. LOCATION-LINK MISMATCHES (Phase 9)
+  // City hub pages must not deep-link city×service pairs for a different city.
+  // ---------------------------------------------------------------
+  console.log('\n── Location-link mismatches ──')
+
+  const citySlugs = new Set(
+    Array.from(allPages)
+      .map((p) => p.replace(/\/$/, '') || '/')
+      .filter((p) => /^\/[a-z0-9-]+$/.test(p) && !['/about', '/services', '/gallery', '/contact', '/blog', '/faqs', '/resources', '/learn', '/privacy', '/terms', '/site-map', '/404', '/thank-you'].includes(p))
+      .map((p) => p.slice(1)),
+  )
+
+  let locationMismatches = 0
+  for (const city of citySlugs) {
+    const hub = `/${city}`
+    const links = allInternalLinks[hub] || allInternalLinks[`${hub}/`] || []
+    for (const link of links) {
+      const normalized = link.split('#')[0].replace(/\/$/, '') || '/'
+      const m = normalized.match(/^\/([a-z0-9-]+)\/([a-z0-9-]+)$/)
+      if (!m) continue
+      const linkedCity = m[1]
+      if (citySlugs.has(linkedCity) && linkedCity !== city) {
+        // Allow shared /services/* and ranking landings; flag city×service cross-links from hubs
+        error(`Location mismatch: /${city} links to /${linkedCity}/${m[2]}`)
+        locationMismatches++
+      }
+    }
+  }
+  if (locationMismatches === 0) {
+    ok('No city-hub → other-city×service mismatches')
+  }
+
+  // Important orphans: core conversion pages must have inbound links
+  console.log('\n── Important page inbound links ──')
+  const important = ['/contact', '/services', '/gallery', '/cedar-falls', '/waterloo', '/faqs']
+  for (const p of important) {
+    const inbound = (backlinks[p] || []).length
+    if (inbound === 0 && !linkedPages.has(p)) {
+      error(`Important page has no inbound internal links: ${p}`)
+    } else {
+      ok(`${p} inbound links: ${inbound}`)
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // 10. SITEMAP VALIDATION
   // ---------------------------------------------------------------
   console.log('\n── Sitemap Validation ──')
 
