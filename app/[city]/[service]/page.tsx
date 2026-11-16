@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Phone, MapPin } from 'lucide-react'
-import { cities, getCityBySlug, getCityServicePageCopy } from '@/lib/cities'
+import { Phone, MapPin, Images } from 'lucide-react'
+import { cities, getCityBySlug } from '@/lib/cities'
 import { allServices, getCityServicePageHref, getLegacyLandingPageHref, getServiceBySlug, getServiceDetailContent, serviceFaqs } from '@/lib/services'
 import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, siteConfig, serviceSeoOverrides, webPageJsonLd, organizationRef, howToJsonLd } from '@/lib/metadata'
 import { buildCityServiceSeoFields } from '@/lib/location-service-registry'
+import { buildCityServicePageContent } from '@/lib/city-service-content'
 // serviceSeoOverrides supply keywords only — never descriptions (avoids /services vs /city meta clones).
 import { CTA_COPY } from '@/lib/cta'
-import { sinceYearPhrase } from '@/lib/years-in-business'
 import { getComplementaryServices, getServiceRelatedContentGroups, getNearbyCitiesForPage } from '@/lib/internal-linking'
 import RelatedContent from '@/components/sections/RelatedContent'
 import Button from '@/components/ui/Button'
@@ -61,19 +61,24 @@ export default async function CityServicePage({ params }: Props) {
   const service = getServiceBySlug(serviceSlug)
   if (!city || !service) notFound()
 
+  const content = buildCityServicePageContent(city, service)
   const { problems, processSteps, benefits, equipment, materials, comparisonMeta } = getServiceDetailContent(service.slug)
-  const faqs = serviceFaqs[service.slug] ?? []
+  const serviceFaqItems = serviceFaqs[service.slug] ?? []
   const cityFaqs = city.faqs ?? []
   const complementaryServices = getComplementaryServices(service.slug, 4)
   const relatedContentGroups = getServiceRelatedContentGroups(service.slug)
   const nearbyCities = getNearbyCitiesForPage(city.slug, 4)
-  const pageCopy = getCityServicePageCopy(city.slug, service.slug)
   const bound = buildCityServiceSeoFields(city.slug, service.slug)
   // Every other city gets a dofollow same-service link (clears thin inbound notices).
   const allOtherCities = cities.filter((c) => c.slug !== city.slug)
 
   const pageTitle = bound.h1
   const pageUrl = `${siteConfig.url}${bound.path}`
+
+  const heroSubtitle =
+    content.market.verificationStatus === 'investigate'
+      ? `${service.shortDesc} Requests in ${city.name} reviewed case by case from Cedar Falls. Licensed and insured.`
+      : `${service.shortDesc} Serving ${city.name} and ${city.county} County from Cedar Falls. Licensed and insured.`
 
   const cityServiceJsonLd = {
     '@context': 'https://schema.org',
@@ -94,14 +99,21 @@ export default async function CityServicePage({ params }: Props) {
     url: pageUrl,
   }
 
-  const mergedFaqs = [
-    ...cityFaqs.map((faq) => ({ question: faq.q, answer: faq.a })),
-    ...faqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
-  ].filter(
+  // Prefer service FAQs on templated pages; city-hub FAQs stay on the city hub.
+  // Authored city×service pages may include city FAQs when they add local Q&A.
+  const faqSource =
+    content.faqMode === 'authored_and_service'
+      ? [
+          ...cityFaqs.map((faq) => ({ question: faq.q, answer: faq.a })),
+          ...serviceFaqItems.map((faq) => ({ question: faq.question, answer: faq.answer })),
+        ]
+      : serviceFaqItems.map((faq) => ({ question: faq.question, answer: faq.answer }))
+
+  const pageFaqs = faqSource.filter(
     (faq, index, list) =>
       list.findIndex((other) => other.question.toLowerCase() === faq.question.toLowerCase()) === index,
   )
-  const faqJsonLd = mergedFaqs.length > 0 ? faqPageJsonLd(mergedFaqs) : null
+  const faqJsonLd = pageFaqs.length > 0 ? faqPageJsonLd(pageFaqs) : null
 
   const pageSchema = webPageJsonLd({
     name: pageTitle,
@@ -123,8 +135,8 @@ export default async function CityServicePage({ params }: Props) {
               ...(processSteps.length > 0
                 ? [
                     howToJsonLd(processSteps, {
-                      name: `How We Deliver ${service.name} in ${city.name}`,
-                      description: `Our step-by-step process for ${service.name.toLowerCase()} projects in ${city.name} and ${city.county} County.`,
+                      name: `How We Deliver ${service.name}`,
+                      description: `Our step-by-step process for ${service.name.toLowerCase()} projects for Iowa properties we serve.`,
                     }),
                   ]
                 : []),
@@ -141,43 +153,34 @@ export default async function CityServicePage({ params }: Props) {
       <PageHero
         eyebrow={`${service.name} · ${city.county} County, IA`}
         title={`${service.name}|in ${city.name}`}
-        subtitle={`${service.shortDesc} Serving ${city.name} and ${city.county} County. Licensed and insured.`}
+        subtitle={heroSubtitle}
       />
 
       <section className="section bg-white">
         <FadeIn className="section-inner-narrow">
-          <h2 className="section-heading">{pageCopy?.heading ?? pageTitle}</h2>
-          {pageCopy ? (
-            <>
-              {pageCopy.paragraphs.map((paragraph, index) => (
-                <p
-                  key={paragraph.slice(0, 48)}
-                  className={`${index === 0 ? 'mt-6' : 'mt-4'} text-lg leading-relaxed text-brand-body`}
-                >
-                  {paragraph}
-                </p>
-              ))}
-              {pageCopy.relatedHref && pageCopy.relatedLabel ? (
-                <p className="mt-4 leading-relaxed text-brand-body">
-                  See the{' '}
-                  <Link href={pageCopy.relatedHref} className="text-brand-green-800 underline underline-offset-2">
-                    {pageCopy.relatedLabel}
-                  </Link>{' '}
-                  for aeration, fertilization, and season-long weed control.
-                </p>
-              ) : null}
-            </>
-          ) : (
-            <>
-              <p className="stack-lead text-lg leading-relaxed text-brand-body">{service.longDesc}</p>
-              <p className="mt-4 leading-relaxed text-brand-body">
-                {city.name} sits in {city.county} County ({city.population} people). We do {service.name.toLowerCase()} for homes and businesses in town and the surrounding county.
-              </p>
-              <p className="mt-4 leading-relaxed text-brand-body">
-                We&apos;re based in Cedar Falls, a short drive from {city.name}. The clay, the drainage, and what actually grows in {city.county} County are what we build around. Every {service.name.toLowerCase()} job is specced for Iowa freeze-thaw, not a catalog picture.
-              </p>
-            </>
-          )}
+          <h2 className="section-heading">{content.introHeading}</h2>
+          {content.introParagraphs.map((paragraph, index) => (
+            <p
+              key={`${index}-${paragraph.slice(0, 40)}`}
+              className={`${index === 0 ? 'mt-6' : 'mt-4'} text-lg leading-relaxed text-brand-body`}
+            >
+              {paragraph}
+            </p>
+          ))}
+          {content.relatedServiceLink ? (
+            <p className="mt-4 leading-relaxed text-brand-body">
+              See the{' '}
+              <Link
+                href={content.relatedServiceLink.href}
+                className="text-brand-green-800 underline underline-offset-2"
+              >
+                {content.relatedServiceLink.label}
+              </Link>
+              {content.provenance === 'authored_local'
+                ? ' for related lawn and landscape care details.'
+                : ' for company-wide service scope, process, and materials.'}
+            </p>
+          ) : null}
           <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap">
             <Button href="#estimate" fullWidth className="sm:w-auto" trackLabel={`${city.name} ${service.name} Quote`}>
               Free Estimate in {city.name}
@@ -198,14 +201,11 @@ export default async function CityServicePage({ params }: Props) {
 
       <section className="section bg-brand-stone">
         <FadeIn className="section-inner-narrow">
-          <h2 className="section-heading">Why {city.name} Homeowners Choose A1 {service.name}</h2>
+          <h2 className="section-heading">{content.companyPromise.heading}</h2>
           <div className="mt-6 space-y-4 leading-relaxed text-brand-body">
-            <p>
-              We have been doing {service.name.toLowerCase()} in {city.name}, Iowa {sinceYearPhrase()}. Materials and methods that hold up through Iowa winters, a free on-site estimate, and a timeline we can actually keep.
-            </p>
-            <p>
-              Small repair or a full install, we treat your {city.name} lot like it&apos;s next door. Licensed, insured, and we stay until the job is done right.
-            </p>
+            {content.companyPromise.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
           </div>
         </FadeIn>
       </section>
@@ -218,21 +218,20 @@ export default async function CityServicePage({ params }: Props) {
         equipment={equipment}
         materials={materials}
         comparisonMeta={comparisonMeta}
-        locationPhrase={city.name}
+        locationPhrase={content.detailLocationPhrase}
       />
 
       <section className="section bg-white">
         <FadeIn className="section-inner-narrow">
-          <h2 className="section-heading">Areas We Serve in {city.name}</h2>
+          <h2 className="section-heading">{content.serviceArea.heading}</h2>
           <div className="mt-6 flex items-start gap-4 rounded-xl border border-black/5 bg-brand-stone p-6">
             <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-brand-gold" />
             <div>
-              <p className="leading-relaxed text-brand-body">
-                We do {service.name.toLowerCase()} throughout {city.name}, {city.county} County, Iowa: homes, businesses, and the neighborhoods in between.
-              </p>
-              <p className="mt-3 leading-relaxed text-brand-body">
-                Contact us to check availability for your specific location. We typically respond within 24 hours.
-              </p>
+              {content.serviceArea.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 48)} className="mt-3 leading-relaxed text-brand-body first:mt-0">
+                  {paragraph}
+                </p>
+              ))}
               <div className="mt-4">
                 <Button href="#estimate" size="sm" trackLabel={`${city.name} Areas Quote`}>
                   {CTA_COPY.quote}
@@ -244,6 +243,37 @@ export default async function CityServicePage({ params }: Props) {
       </section>
 
       <section className="section bg-brand-stone">
+        <FadeIn className="section-inner-narrow">
+          <h2 className="section-heading">{content.evidence.heading}</h2>
+          {content.evidence.items.length > 0 ? (
+            <ul className="mt-6 space-y-3">
+              {content.evidence.items.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={item.href}
+                    className="flex items-start gap-3 rounded-xl border border-black/5 bg-white p-4 transition-colors hover:border-brand-gold/40"
+                  >
+                    <Images className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" aria-hidden />
+                    <span>
+                      <span className="font-semibold text-brand-dark">{item.title}</span>
+                      <span className="mt-1 block text-sm text-brand-body">{item.h1}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-6 leading-relaxed text-brand-body">{content.evidence.gapNote}</p>
+          )}
+          <div className="mt-6">
+            <Button href="/gallery" variant="outline" size="sm" trackLabel={`${city.name} ${service.name} Gallery`}>
+              Browse project gallery
+            </Button>
+          </div>
+        </FadeIn>
+      </section>
+
+      <section className="section bg-white">
         <div className="section-inner">
           <FadeIn className="text-center">
             <p className="section-eyebrow">Also Serving</p>
@@ -277,18 +307,20 @@ export default async function CityServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section bg-white">
-        <FadeIn className="section-inner-narrow">
-          <h2 className="section-heading">{service.name} in {city.name}: FAQ</h2>
-          <div className="mt-8">
-            <FaqAccordion
-              items={mergedFaqs.map((faq) => ({ q: faq.question, a: faq.answer }))}
-            />
-          </div>
-        </FadeIn>
-      </section>
+      {pageFaqs.length > 0 ? (
+        <section className="section bg-brand-stone">
+          <FadeIn className="section-inner-narrow">
+            <h2 className="section-heading">{service.name} FAQ</h2>
+            <div className="mt-8">
+              <FaqAccordion
+                items={pageFaqs.map((faq) => ({ q: faq.question, a: faq.answer }))}
+              />
+            </div>
+          </FadeIn>
+        </section>
+      ) : null}
 
-      <section className="section bg-brand-stone">
+      <section className="section bg-white">
         <div className="section-inner">
           <FadeIn className="text-center">
             <h2 className="section-heading">More Services in {city.name}</h2>
@@ -324,7 +356,7 @@ export default async function CityServicePage({ params }: Props) {
         defaultService={service.slug}
         defaultCity={city.name}
         bulletPoints={[
-          `Free on-site estimates in ${city.name}`,
+          `Free on-site estimates for ${city.name} addresses we can schedule`,
           'Licensed & insured Iowa contractor',
           'Response within one business day',
         ]}
