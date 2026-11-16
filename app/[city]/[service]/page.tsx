@@ -6,6 +6,7 @@ import { cities, getCityBySlug, getCityServicePageCopy } from '@/lib/cities'
 import { allServices, getCityServicePageHref, getLegacyLandingPageHref, getServiceBySlug, getServiceDetailContent, serviceFaqs } from '@/lib/services'
 import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, siteConfig, serviceSeoOverrides, webPageJsonLd, organizationRef, howToJsonLd } from '@/lib/metadata'
 import { buildCityServiceSeoFields } from '@/lib/location-service-registry'
+// serviceSeoOverrides supply keywords only — never descriptions (avoids /services vs /city meta clones).
 import { CTA_COPY } from '@/lib/cta'
 import { sinceYearPhrase } from '@/lib/years-in-business'
 import { getComplementaryServices, getServiceRelatedContentGroups, getNearbyCitiesForPage } from '@/lib/internal-linking'
@@ -41,18 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Ranking-consolidated services should not generate this route (generateStaticParams skips them).
   if (getLegacyLandingPageHref(service.slug)) return {}
 
-  // Keep city×service titles distinct from /services/[slug] and legacy landings (avoid SERP cannibalization).
-  // Metadata is always bound to the route's city+service via the registry helper.
+  // Metadata bound to route city+service; never clone /services/{slug} override descriptions.
   const seo = serviceSeoOverrides[service.slug]
   const bound = buildCityServiceSeoFields(city.slug, service.slug)
-  const description =
-    city.slug === 'cedar-falls' && !getCityServicePageCopy(city.slug, service.slug) && seo?.description
-      ? seo.description
-      : bound.description
 
   return generatePageMetadata({
     title: bound.title,
-    description,
+    description: bound.description,
     path: bound.path,
     absoluteTitle: true,
     keywords: seo?.keywords,
@@ -72,11 +68,12 @@ export default async function CityServicePage({ params }: Props) {
   const relatedContentGroups = getServiceRelatedContentGroups(service.slug)
   const nearbyCities = getNearbyCitiesForPage(city.slug, 4)
   const pageCopy = getCityServicePageCopy(city.slug, service.slug)
+  const bound = buildCityServiceSeoFields(city.slug, service.slug)
   // Every other city gets a dofollow same-service link (clears thin inbound notices).
   const allOtherCities = cities.filter((c) => c.slug !== city.slug)
 
-  const pageTitle = `${service.name} in ${city.name}, IA`
-  const pageUrl = `${siteConfig.url}/${city.slug}/${service.slug}`
+  const pageTitle = bound.h1
+  const pageUrl = `${siteConfig.url}${bound.path}`
 
   const cityServiceJsonLd = {
     '@context': 'https://schema.org',
@@ -142,9 +139,9 @@ export default async function CityServicePage({ params }: Props) {
       />
 
       <PageHero
-        eyebrow={`${service.name} in ${city.name}, IA`}
+        eyebrow={`${service.name} · ${city.county} County, IA`}
         title={`${service.name}|in ${city.name}`}
-        subtitle={`${service.shortDesc} Serving ${city.name} and all of ${city.county} County. Licensed and insured.`}
+        subtitle={`${service.shortDesc} Serving ${city.name} and ${city.county} County. Licensed and insured.`}
       />
 
       <section className="section bg-white">

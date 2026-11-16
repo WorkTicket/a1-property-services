@@ -273,7 +273,8 @@ export function expectedLocationLabels(citySlug: string): { name: string; county
 
 /**
  * Canonical SEO fields for a city×service route. Always binds metadata to the route's city+service.
- * Callers may still apply authored overrides (getCityServicePageCopy) on top.
+ * Never reuses `/services/{slug}` override copy (prevents exact meta duplicates).
+ * Titles include county so they are not bare city-name substitutions.
  */
 export function buildCityServiceSeoFields(
   citySlug: string,
@@ -284,6 +285,7 @@ export function buildCityServiceSeoFields(
   path: string
   title: string
   description: string
+  h1: string
   provenance: ContentProvenance
   availability: ServiceAvailability
 } {
@@ -299,16 +301,57 @@ export function buildCityServiceSeoFields(
     )
   }
   const authored = getCityServicePageCopy(citySlug, serviceSlug)
+  const market = getCityMarket(citySlug)
+  const title =
+    authored?.title ?? `${service.name} in ${city.name}, ${city.county} County, IA`
+  const lead = `${service.name} in ${city.name}, ${city.county} County, IA.`
+  const suffix =
+    market?.verificationStatus === 'investigate'
+      ? ' Served from Cedar Falls. Call (319) 464-1889.'
+      : ' Call (319) 464-1889.'
+  const budget = Math.max(24, 160 - lead.length - suffix.length - 1)
+  const shortClip =
+    service.shortDesc.length > budget
+      ? `${service.shortDesc.slice(0, budget - 3).trimEnd()}...`
+      : service.shortDesc
+  let description = authored?.description ?? `${lead} ${shortClip}${suffix}`
+  if (!authored && description.length > 160) {
+    description = `${description.slice(0, 157).trimEnd()}...`
+  }
+
   return {
     city,
     service,
     path: `/${city.slug}/${service.slug}`,
-    title: authored?.title ?? `${service.name} in ${city.name}, IA | Free Quote`,
-    description:
-      authored?.description ??
-      `${service.name} in ${city.name}, IA. ${service.shortDesc} Free estimates. Licensed and insured.`,
+    title,
+    description,
+    h1: authored?.heading ?? `${service.name} in ${city.name}`,
     provenance: getCityServiceContentProvenance(citySlug, serviceSlug),
     availability,
+  }
+}
+
+/**
+ * SEO fields for `/services/{slug}` hub pages — framed for the primary service area,
+ * intentionally distinct from any `/{city}/{slug}` city×service metadata.
+ */
+export function buildServicePageSeoFields(serviceSlug: string): {
+  service: Service
+  path: string
+  title: string
+  description: string
+  h1: string
+} {
+  const service = requireService(serviceSlug)
+  if (getLegacyLandingPageHref(serviceSlug)) {
+    throw new Error(`Service "${serviceSlug}" uses a ranking landing — no /services/{slug} SEO fields`)
+  }
+  return {
+    service,
+    path: `/services/${service.slug}`,
+    title: `${service.name} | Cedar Falls & Waterloo, IA`,
+    description: `${service.name} for Cedar Falls, Waterloo, and Black Hawk County. ${service.shortDesc} Free estimate: (319) 464-1889.`,
+    h1: `${service.name} in Cedar Falls`,
   }
 }
 
@@ -561,6 +604,61 @@ export function validateLocationServiceArchitecture(): ArchitectureIssue[] {
           severity: 'error',
           code: 'unexpected_unavailable',
           message: `${city.slug}/${service.slug} marked unavailable`,
+          path: `/${city.slug}/${service.slug}`,
+        })
+      }
+    }
+  }
+
+  // 8) Phase 3 — metadata distinctness: /services/{slug} vs /{city}/{slug} must not share title/description
+  for (const service of allServices) {
+    if (getLegacyLandingPageHref(service.slug)) continue
+    let serviceFields: ReturnType<typeof buildServicePageSeoFields>
+    try {
+      serviceFields = buildServicePageSeoFields(service.slug)
+    } catch {
+      continue
+    }
+    for (const city of cities) {
+      if (!isDynamicCityServiceRoute(service.slug)) continue
+      const cityFields = buildCityServiceSeoFields(city.slug, service.slug)
+      if (cityFields.description === serviceFields.description) {
+        issues.push({
+          severity: 'error',
+          code: 'duplicate_meta_description',
+          message: `Identical meta description for /services/${service.slug} and /${city.slug}/${service.slug}`,
+          path: `/${city.slug}/${service.slug}`,
+        })
+      }
+      if (cityFields.title === serviceFields.title) {
+        issues.push({
+          severity: 'error',
+          code: 'duplicate_meta_title',
+          message: `Identical meta title for /services/${service.slug} and /${city.slug}/${service.slug}`,
+          path: `/${city.slug}/${service.slug}`,
+        })
+      }
+      if (!cityFields.title.includes(city.name)) {
+        issues.push({
+          severity: 'error',
+          code: 'title_missing_city',
+          message: `City×service title missing "${city.name}"`,
+          path: `/${city.slug}/${service.slug}`,
+        })
+      }
+      if (!cityFields.description.includes(city.name)) {
+        issues.push({
+          severity: 'error',
+          code: 'description_missing_city',
+          message: `City×service description missing "${city.name}"`,
+          path: `/${city.slug}/${service.slug}`,
+        })
+      }
+      if (!cityFields.h1.includes(city.name)) {
+        issues.push({
+          severity: 'error',
+          code: 'h1_missing_city',
+          message: `City×service H1 missing "${city.name}"`,
           path: `/${city.slug}/${service.slug}`,
         })
       }

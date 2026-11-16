@@ -19,7 +19,7 @@ export const landscapingHubPage = {
   path: '/landscaping-services-in-cedar-falls',
   title: 'Landscaping Cedar Falls, IA | Local Crew · Free Estimate',
   description:
-    'Cedar Falls landscaping & hardscaping: retaining walls, custom patios, lawn care. Local crew in Cedar Falls & Waterloo, IA. Free estimate: (319) 464-1889.',
+    'Cedar Falls landscaping and hardscaping: retaining walls, custom patios, lawn care. Local crew for Cedar Falls and Waterloo, IA. Free estimate: (319) 464-1889.',
   keywords: [
     'landscaping cedar falls',
     'cedar falls landscaping',

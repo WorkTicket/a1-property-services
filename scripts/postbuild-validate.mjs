@@ -312,6 +312,74 @@ async function main() {
     }
   }
 
+  // Phase 3 — technical SEO: duplicate meta across /services/{slug} vs /{city}/{slug},
+  // thank-you robots, sitemap indexability, no self-serving AggregateRating, HTTPS apex canonicals
+  console.log('\nTechnical SEO metadata checks...')
+  const serviceDescBySlug = {}
+  const serviceTitleBySlug = {}
+  for (const { url: urlPath, filePath } of htmlFiles) {
+    const parts = urlPath.split('/').filter(Boolean)
+    if (parts[0] === 'services' && parts.length === 2) {
+      const content = readFileSync(filePath, 'utf-8')
+      serviceDescBySlug[parts[1]] = extractMetaDescription(content)
+      serviceTitleBySlug[parts[1]] = extractTitle(content)
+    }
+  }
+  for (const { url: urlPath, filePath } of htmlFiles) {
+    const parts = urlPath.split('/').filter(Boolean)
+    if (parts.length === 2 && CITY_NAMES[parts[0]] && parts[1] !== undefined) {
+      const serviceSlug = parts[1]
+      const content = readFileSync(filePath, 'utf-8')
+      const desc = extractMetaDescription(content)
+      const title = extractTitle(content)
+      if (serviceDescBySlug[serviceSlug] && desc && desc === serviceDescBySlug[serviceSlug]) {
+        error(`${urlPath}: Exact meta description duplicate of /services/${serviceSlug}`)
+      }
+      if (serviceTitleBySlug[serviceSlug] && title && title === serviceTitleBySlug[serviceSlug]) {
+        error(`${urlPath}: Exact meta title duplicate of /services/${serviceSlug}`)
+      }
+    }
+
+    const content = readFileSync(filePath, 'utf-8')
+    const canonical = extractCanonical(content)
+    if (canonical) {
+      if (!canonical.startsWith('https://a1pslandscape.com')) {
+        error(`${urlPath}: Canonical must use HTTPS apex host, got ${canonical}`)
+      }
+      if (canonical.startsWith('https://www.')) {
+        error(`${urlPath}: Canonical must not use www host: ${canonical}`)
+      }
+    }
+    if (/AggregateRating/i.test(content) && /application\/ld\+json/i.test(content)) {
+      // Allow mentions in comments/scripts only if not in JSON-LD — flag JSON-LD blocks
+      const ldBlocks = content.match(/<script[^>]+application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) || []
+      for (const block of ldBlocks) {
+        if (/AggregateRating/i.test(block) || /"@type"\s*:\s*"Review"/i.test(block)) {
+          error(`${urlPath}: Self-serving Review/AggregateRating JSON-LD is not allowed`)
+        }
+      }
+    }
+  }
+
+  const thankYouPath = path.join(OUT_DIR, 'thank-you.html')
+  if (existsSync(thankYouPath)) {
+    const thankYouHtml = readFileSync(thankYouPath, 'utf-8')
+    if (!/noindex/i.test(thankYouHtml)) {
+      error('/thank-you: Missing noindex robots directive')
+    }
+  }
+
+  const sitemapPath = path.join(OUT_DIR, 'sitemap.xml')
+  if (existsSync(sitemapPath)) {
+    const sitemap = readFileSync(sitemapPath, 'utf-8')
+    if (sitemap.includes('/thank-you')) {
+      error('sitemap.xml must not include noindex /thank-you')
+    }
+    if (sitemap.includes('https://www.a1pslandscape.com')) {
+      error('sitemap.xml must use apex host, not www')
+    }
+  }
+
   console.log(`\n--- Validation Complete ---`)
   console.log(`  Pages checked: ${htmlFiles.length}`)
   console.log(`  Errors: ${errors}`)
