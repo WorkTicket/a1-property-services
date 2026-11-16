@@ -209,10 +209,20 @@ export type CityTrustPoint = {
  * HQ fact stays true; reputation line uses the page city + its county.
  */
 export function getCityTrustPoints(city: City): CityTrustPoint[] {
+  const market = getCityMarket(city.slug)
+  const localFamiliarity =
+    market?.verificationStatus === 'investigate'
+      ? `Based in ${SHARED_COMPANY_FACTS.hqCity}, Iowa. We review ${city.name} (${city.county} County) jobs case by case from our shop.`
+      : `Based in ${SHARED_COMPANY_FACTS.hqCity}, Iowa. We know ${city.name} and ${city.county} County soil, seasons, and what lasts here.`
+  const reputation =
+    market?.verificationStatus === 'investigate'
+      ? `Built on quality work and reliable service across our Iowa service area, including requests from ${city.name}.`
+      : `Built on quality work and reliable service for ${city.name} and ${city.county} County homeowners.`
+
   return [
     {
       title: 'Locally Owned & Operated',
-      desc: `Based in ${SHARED_COMPANY_FACTS.hqCity}, Iowa. We know ${city.name} and ${city.county} County soil, seasons, and what lasts here.`,
+      desc: localFamiliarity,
       kind: 'hq',
     },
     {
@@ -222,7 +232,7 @@ export function getCityTrustPoints(city: City): CityTrustPoint[] {
     },
     {
       title: '5-Star Rated',
-      desc: `Built on quality work and reliable service for ${city.name} and ${city.county} County homeowners.`,
+      desc: reputation,
       kind: 'reputation',
     },
   ]

@@ -230,6 +230,37 @@ Waverly, Denver, Jesup, Parkersburg, Dike marked INVESTIGATE — confirm demand 
   - `/thank-you` — Thank-you utility page; already noindex candidate / robots disallow.
 
 ## Non-goals for this document
-- No mass rewrites executed
+- No mass rewrites executed as consolidations
 - No redirects shipped
 - No robots/noindex changes shipped
+
+---
+
+## Phase 4 implementation findings (recommendations only)
+
+Phase 4 remodeled city×service **generation** so live URLs no longer fake uniqueness via city-name substitution (`lib/city-service-content.ts` + `app/[city]/[service]/page.tsx`). That improves honesty for IMPROVE and CONSOLIDATE URLs alike — it does **not** by itself retire the 189 CONSOLIDATE candidates.
+
+### Updated recommendation stance
+
+| Family | Prior stance | Phase 4 finding | Recommended next decision (approval) |
+| ------ | ------------ | --------------- | ------------------------------------ |
+| Thin programmatic grid (189) | Consolidate or noindex or invest | Template is now honest thin (shared service + factual slots). Cross-city bodies will still normalize similarly **unless** A1 adds real evidence/authored copy. | Prefer **Option 1** (shrink `generateStaticParams` to primary/secondary confirmed markets; 301 retired URLs to city hub or `/services/{slug}`) over inventing 189 essays. Option 2 (`noindex,follow`) acceptable interim. Option 3 only with real projects. |
+| CF + Waterloo IMPROVE (38) | Enrich in place | Structure fixed; evidence exists for 2 CF pairs only. Waterloo still has **zero** verified city-tagged projects. | Keep URLs. Prioritize Waterloo project tagging + selective authored overrides. Do not consolidate CF/Waterloo pairs without search-impact review. |
+| `/services/{slug}` vs `/cedar-falls/{slug}` | Meta duplicates | Phase 3 differentiated metadata; Phase 4 keeps content roles distinct (hub vs city). | No sitewide canonical flip required now. Optional: canonical thin CF pairs to service hub **only** if A1 accepts traffic risk (approval). |
+| Out-of-county hubs (INVESTIGATE) | Confirm demand | Exploratory trust copy softened; city×service uses case-by-case language. | Confirm keep vs consolidate/redirect hubs + their 19 service children as one decision package. |
+| Hardscape ranking landings | Keep vs local URLs | Unchanged URLs; honesty notes remain. | No change without approval. |
+
+### Do **not** apply without approval
+
+- Reducing `generateStaticParams` / deleting city×service HTML
+- 301 maps for the 189 CONSOLIDATE paths
+- Broad `noindex` on city×service
+- Sitewide canonical from city×service → `/services/{slug}`
+
+### Suggested approval package (Phase 5+ planning)
+
+1. **Keep indexed:** Cedar Falls + Waterloo city hubs + their city×service matrix; all `/services/{slug}`; ranking landings; authored `/cedar-falls/lawn-care`.
+2. **Candidate retire (301 → city hub or service hub):** Denver, Dike, Dunkerton, Elk Run Heights, Evansdale, Hudson, Jesup, La Porte City, Parkersburg, Waverly × dynamic services (subset or all — A1 chooses). Secondary Black Hawk towns may instead keep **hub only** and drop service children.
+3. **Content investment queue:** Waterloo project `citySlug`s; then CF gaps for high-intent services; ignore exploratory essays until market confirmed.
+
+Inventory classification counts are **unchanged** until A1 approves a reclassification pass after consolidations ship.
