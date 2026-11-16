@@ -5,6 +5,7 @@ import { Phone, MapPin } from 'lucide-react'
 import { cities, getCityBySlug, getCityServicePageCopy } from '@/lib/cities'
 import { allServices, getCityServicePageHref, getLegacyLandingPageHref, getServiceBySlug, getServiceDetailContent, serviceFaqs } from '@/lib/services'
 import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, siteConfig, serviceSeoOverrides, webPageJsonLd, organizationRef, howToJsonLd } from '@/lib/metadata'
+import { buildCityServiceSeoFields } from '@/lib/location-service-registry'
 import { CTA_COPY } from '@/lib/cta'
 import { sinceYearPhrase } from '@/lib/years-in-business'
 import { getComplementaryServices, getServiceRelatedContentGroups, getNearbyCitiesForPage } from '@/lib/internal-linking'
@@ -37,21 +38,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = getCityBySlug(citySlug)
   const service = getServiceBySlug(serviceSlug)
   if (!city || !service) return {}
+  // Ranking-consolidated services should not generate this route (generateStaticParams skips them).
+  if (getLegacyLandingPageHref(service.slug)) return {}
 
   // Keep city×service titles distinct from /services/[slug] and legacy landings (avoid SERP cannibalization).
+  // Metadata is always bound to the route's city+service via the registry helper.
   const seo = serviceSeoOverrides[service.slug]
-  const pageCopy = getCityServicePageCopy(city.slug, service.slug)
-  const title = pageCopy?.title ?? `${service.name} in ${city.name}, IA | Free Quote`
+  const bound = buildCityServiceSeoFields(city.slug, service.slug)
   const description =
-    pageCopy?.description ??
-    (city.slug === 'cedar-falls' && seo?.description
+    city.slug === 'cedar-falls' && !getCityServicePageCopy(city.slug, service.slug) && seo?.description
       ? seo.description
-      : `${service.name} in ${city.name}, IA. ${service.shortDesc} Free estimates. Licensed and insured.`)
+      : bound.description
 
   return generatePageMetadata({
-    title,
+    title: bound.title,
     description,
-    path: `/${city.slug}/${service.slug}`,
+    path: bound.path,
     absoluteTitle: true,
     keywords: seo?.keywords,
   })

@@ -232,6 +232,86 @@ async function main() {
     }
   }
 
+  // Phase 2 — location leakage / route↔metadata association (city hubs + city×service)
+  const CITY_NAMES = {
+    'cedar-falls': 'Cedar Falls',
+    waterloo: 'Waterloo',
+    hudson: 'Hudson',
+    evansdale: 'Evansdale',
+    'la-porte-city': 'La Porte City',
+    'elk-run-heights': 'Elk Run Heights',
+    dunkerton: 'Dunkerton',
+    waverly: 'Waverly',
+    denver: 'Denver',
+    jesup: 'Jesup',
+    parkersburg: 'Parkersburg',
+    dike: 'Dike',
+  }
+  const citySlugs = Object.keys(CITY_NAMES)
+
+  console.log('\nLocation association checks...')
+  for (const { url: urlPath, filePath } of htmlFiles) {
+    const parts = urlPath.split('/').filter(Boolean)
+    if (parts.length === 0) continue
+
+    let intendedCitySlug = null
+    let pageKind = null
+    if (parts.length === 1 && citySlugs.includes(parts[0])) {
+      intendedCitySlug = parts[0]
+      pageKind = 'city_hub'
+    } else if (parts.length === 2 && citySlugs.includes(parts[0])) {
+      intendedCitySlug = parts[0]
+      pageKind = 'city_service'
+    } else {
+      continue
+    }
+
+    const intendedName = CITY_NAMES[intendedCitySlug]
+    const content = readFileSync(filePath, 'utf-8')
+    const title = extractTitle(content) || ''
+    const h1s = extractH1s(content)
+    const h1 = h1s[0] || ''
+    const desc = extractMetaDescription(content) || ''
+    const canonical = extractCanonical(content) || ''
+
+    // Title / H1 must name the intended city (primary location signal)
+    if (!title.includes(intendedName)) {
+      error(`${urlPath}: Title missing intended city "${intendedName}": "${title}"`)
+    }
+    if (h1 && !h1.includes(intendedName)) {
+      error(`${urlPath}: H1 missing intended city "${intendedName}": "${h1}"`)
+    }
+    if (desc && !desc.includes(intendedName) && intendedCitySlug !== 'cedar-falls') {
+      // CF-framed shared descriptions are a known IMPROVE item; still flag non-CF misses as errors
+      error(`${urlPath}: Meta description missing intended city "${intendedName}"`)
+    }
+
+    // Canonical must match route path (host may be apex)
+    if (canonical) {
+      try {
+        const canonPath = new URL(canonical).pathname.replace(/\/$/, '') || '/'
+        const routePath = urlPath.replace(/\/$/, '') || '/'
+        if (canonPath !== routePath) {
+          error(`${urlPath}: Canonical path "${canonPath}" does not match route "${routePath}"`)
+        }
+      } catch {
+        warn(`${urlPath}: Canonical is not a valid URL: ${canonical}`)
+      }
+    }
+
+    // City hubs must not regenerate the old shared BHC-only trust blurb as primary local proof
+    if (pageKind === 'city_hub' && intendedCitySlug !== 'cedar-falls') {
+      const trustLeak =
+        /Based in Cedar Falls, Iowa\.\s*We know Black Hawk County soil/i.test(content) ||
+        /reliable service in Cedar Falls, Waterloo, and Black Hawk County/i.test(content)
+      if (trustLeak) {
+        error(
+          `${urlPath}: Location leakage — shared CF/BHC trust copy on non-CF city hub (use getCityTrustPoints)`,
+        )
+      }
+    }
+  }
+
   console.log(`\n--- Validation Complete ---`)
   console.log(`  Pages checked: ${htmlFiles.length}`)
   console.log(`  Errors: ${errors}`)
