@@ -257,7 +257,11 @@ Phase 4 remodeled city×service **generation** so live URLs no longer fake uniqu
 - Broad `noindex` on city×service
 - Sitewide canonical from city×service → `/services/{slug}`
 
-### Suggested approval package (Phase 5+ planning)
+### Phase 5 sitemap note (no removals)
+
+Phase 5 kept all live city×service locs in `sitemap.xml` (still **418** URLs) and only lowered exploratory priorities. Removing CONSOLIDATE paths from the sitemap without retiring the HTML routes would create indexable orphans — treat sitemap shrink and `generateStaticParams` shrink as **one approval package**.
+
+### Suggested approval package (Phase 6+ planning)
 
 1. **Keep indexed:** Cedar Falls + Waterloo city hubs + their city×service matrix; all `/services/{slug}`; ranking landings; authored `/cedar-falls/lawn-care`.
 2. **Candidate retire (301 → city hub or service hub):** Denver, Dike, Dunkerton, Elk Run Heights, Evansdale, Hudson, Jesup, La Porte City, Parkersburg, Waverly × dynamic services (subset or all — A1 chooses). Secondary Black Hawk towns may instead keep **hub only** and drop service children.

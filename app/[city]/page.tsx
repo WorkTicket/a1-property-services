@@ -8,7 +8,7 @@ import { CTA_COPY } from '@/lib/cta'
 import { siteImages, getCityHeroImage, getCityIntroImage, getCityWhyImage } from '@/lib/images'
 import { services, hardscapeFeatures, hardscapeServices, getCityServicePageHref, getHardscapeFeatureHref, allServices, getLegacyLandingPageHref } from '@/lib/services'
 import { getCityTrustPoints } from '@/lib/location-service-registry'
-import { getAllRelatedGroups } from '@/lib/internal-linking'
+import { getAllRelatedGroups, getProjectsForCityPage } from '@/lib/internal-linking'
 import RelatedContent from '@/components/sections/RelatedContent'
 import Button from '@/components/ui/Button'
 import ResponsiveImage from '@/components/ui/ResponsiveImage'
@@ -76,6 +76,7 @@ export default async function CityPage({ params }: Props) {
 
   const introImage = getCityIntroImage(city.slug)
   const whyImage = getCityWhyImage(city.slug)
+  const cityProjects = getProjectsForCityPage(city.slug, 4)
 
   const cityJsonLd = {
     '@context': 'https://schema.org',
@@ -366,20 +367,39 @@ export default async function CityPage({ params }: Props) {
       {/* Google Reviews */}
       <LazyGoogleReviews />
 
-      {/* Gallery CTA */}
+      {/* Gallery / verified local projects */}
       <section className="section bg-white">
         <FadeIn className="section-inner text-center">
           <p className="section-eyebrow">See Our Work</p>
           <h2 className="section-heading mt-4">
-            {city.isCedarValley
-              ? 'Completed Projects in Cedar Falls & Waterloo'
-              : 'View Our Completed Projects'}
+            {cityProjects.length > 0
+              ? `Verified projects in ${city.name}`
+              : city.isCedarValley
+                ? 'Completed Projects in Cedar Falls & Waterloo'
+                : 'View Our Completed Projects'}
           </h2>
           <p className="stack-lead mx-auto max-w-2xl text-brand-body">
-            {city.isCedarValley
-              ? `Browse before and after photos of real projects in ${city.name} and across Black Hawk County.`
-              : 'Browse before and after photos of our landscaping and hardscaping projects.'}
+            {cityProjects.length > 0
+              ? `Case studies tagged to ${city.name}. We only list verified local work here.`
+              : city.isCedarValley
+                ? `Browse before and after photos of real projects in ${city.name} and across Black Hawk County.`
+                : 'Browse before and after photos of our landscaping and hardscaping projects. Local case studies appear here when verified for this city.'}
           </p>
+          {cityProjects.length > 0 ? (
+            <ul className="mx-auto mt-8 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+              {cityProjects.map((project) => (
+                <li key={project.slug}>
+                  <Link
+                    href={project.url}
+                    className="block rounded-xl border border-black/[0.06] bg-brand-stone px-4 py-3.5 transition-colors hover:border-brand-gold/40"
+                  >
+                    <span className="font-semibold text-brand-dark">{project.title}</span>
+                    <span className="mt-1 block text-sm text-brand-body">{project.excerpt}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <Button href="/gallery" className="stack-cta">
             {CTA_COPY.viewGallery}
             <ChevronRight className="h-4 w-4" aria-hidden />
