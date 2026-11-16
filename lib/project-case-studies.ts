@@ -12,6 +12,11 @@ export type ProjectCaseStudy = {
   result: string[]
   relatedLearn: string[]
   serviceSlug: string
+  /**
+   * Verified city where this project occurred.
+   * Required for local-evidence claims; must resolve via cities[] / CITY_MARKET_REGISTRY.
+   */
+  citySlug: string
 }
 
 export const projectCaseStudies: ProjectCaseStudy[] = [
@@ -28,6 +33,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'cedar falls retaining wall case study',
     ],
     serviceSlug: 'retaining-walls',
+    citySlug: 'cedar-falls',
     problem: [
       'The backyard sat on a cut hillside that kept washing after spring thaws. Mulch, soil, and anything planted on the slope ended up at the bottom of the lot. There was no flat ground for a patio, and mowing the bank was unsafe.',
       'Water from the hill also had no controlled path. It sheeted toward the house side of the yard instead of into a drained outlet. The homeowner needed usable space and a wall that would hold Iowa clay through freeze-thaw, not a decorative stack.',
@@ -60,6 +66,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'failing timber wall iowa',
     ],
     serviceSlug: 'retaining-walls',
+    citySlug: 'cedar-falls',
     problem: [
       'An aged timber wall had bowed, rot was showing at the buried line, and the yard behind it was dropping. Timber is a common budget wall in Iowa. It does not last like a drained block wall once the wood stays wet against clay.',
       'The homeowner needed the grade held, not another 10-year timber rebuild.',
@@ -91,6 +98,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'level front yard retaining wall',
     ],
     serviceSlug: 'retaining-walls',
+    citySlug: 'cedar-falls',
     problem: [
       'The front yard fell toward the walk and street, so the lawn was hard to mow and the entry felt unfinished. The owner wanted a level approach without a tall fortress wall on the curb.',
     ],
@@ -121,6 +129,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'paver patio steps iowa',
     ],
     serviceSlug: 'paver-patio',
+    citySlug: 'cedar-falls',
     problem: [
       'The backyard sloped enough that furniture would not sit level and water ran across the space after storms. The owner wanted a real outdoor room, not a slab on a hill.',
     ],
@@ -151,6 +160,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'new paver patio project',
     ],
     serviceSlug: 'paver-patio',
+    citySlug: 'cedar-falls',
     problem: [
       'The existing patio was cracked, uneven, and collecting water. Patching a failed surface on a bad base does not survive Iowa winters. The owner wanted a patio that stayed flat.',
     ],
@@ -181,6 +191,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'front of house landscaping project',
     ],
     serviceSlug: 'landscape-installation',
+    citySlug: 'cedar-falls',
     problem: [
       'The strip along the house was bare dirt and grass that never looked finished. No definition, no plants suited to the foundation exposure, and no mulch to hold moisture or suppress weeds.',
     ],
@@ -211,6 +222,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'rebuild block retaining wall cedar falls',
     ],
     serviceSlug: 'retaining-walls',
+    citySlug: 'cedar-falls',
     problem: [
       'The existing block wall had started to lean. Once a segmental wall rotates, more courses and extra gravel in front of it will not save it. Water was loading the face, the base had settled, and the cap line was no longer true.',
       'The homeowner needed the failed wall out and a drained rebuild, not a cosmetic restack on the same bad footing.',
@@ -243,6 +255,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'replace damaged retaining wall cedar falls',
     ],
     serviceSlug: 'retaining-walls',
+    citySlug: 'cedar-falls',
     problem: [
       'The wall along the garage had failed. Soil and water were working the face, the cap was shot, and the grade next to the building needed to be held without trapping moisture against the foundation.',
       'A garage-side wall has to drain. If water sits against the building, you have a wet slab problem as well as a leaning wall.',
@@ -274,6 +287,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'pondless waterfall cedar falls',
     ],
     serviceSlug: 'ponds-water-features',
+    citySlug: 'cedar-falls',
     problem: [
       'The hillside yard had no centerpiece and the slope was hard to use. The owner wanted moving water built into the grade, not a kit dropped on flat lawn.',
       'A waterfall on a hill only works if the stonework, liner, and retaining edge are planned as one build. Otherwise the feature leaks, the bank washes, and the steps do not line up.',
@@ -305,6 +319,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'backyard koi pond cedar falls',
     ],
     serviceSlug: 'ponds-water-features',
+    citySlug: 'cedar-falls',
     problem: [
       'The lawn next to the house was unused. The owner wanted a pond they could stock and a waterfall for sound, close enough to the house to enjoy from inside.',
       'A pond against a home has to be lined, edged, and plumbed so water stays in the feature and off the foundation.',
@@ -336,6 +351,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'pond stream installation cedar falls',
     ],
     serviceSlug: 'ponds-water-features',
+    citySlug: 'cedar-falls',
     problem: [
       'The backyard needed more than a single basin. The owner wanted a pond with a stream you could cross, gardens around the water, and a feature large enough to organize the whole yard.',
       'A stream only works if the grade, liner, and weirs are continuous. Skip that and you get dry sections, leaks, and a bridge sitting on mud.',
@@ -367,6 +383,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'backyard paver patio cedar falls',
     ],
     serviceSlug: 'paver-patio',
+    citySlug: 'cedar-falls',
     problem: [
       'The backyard was worn grass that would not support furniture or a fire. The owner wanted a patio they could actually sit on at night, with a fire pit as the gathering spot.',
       'A fire pit on a patio needs a non-combustible surround, a level field, and a pitch that drains. Dropping a kit on lawn does not last in Iowa clay.',
@@ -398,6 +415,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'backyard fire pit patio cedar falls',
     ],
     serviceSlug: 'paver-patio',
+    citySlug: 'cedar-falls',
     problem: [
       'The backyard was bare. No defined living space, nowhere to put chairs, and nothing that looked like a finished yard. The owner wanted a patio with a stone fire pit as the center of the space.',
     ],
@@ -428,6 +446,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'shaded paver patio cedar falls',
     ],
     serviceSlug: 'paver-patio',
+    citySlug: 'cedar-falls',
     problem: [
       'Open lawn had no shade and no finished floor for furniture. The owner wanted a patio they could use in afternoon sun, with a pergola for cover and lounge seating on a real surface.',
       'A pergola on pavers only lasts if the posts are set to the patio structure, not lagged into dirt next to a floating slab.',
@@ -459,6 +478,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'paver driveway with border cedar falls',
     ],
     serviceSlug: 'paver-driveway',
+    citySlug: 'cedar-falls',
     problem: [
       'The concrete driveway was cracked and tired. Patching a failed slab on Iowa clay does not last. The owner wanted a driveway that could take vehicles and freeze-thaw without another round of saw-cuts and mudjacking.',
     ],
@@ -489,6 +509,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'replace asphalt driveway with pavers cedar falls',
     ],
     serviceSlug: 'paver-driveway',
+    citySlug: 'cedar-falls',
     problem: [
       'The asphalt drive was worn out. Alligator cracks, a tired surface, and a look that no longer matched the house. The owner wanted brick pavers in herringbone: a pattern that locks under vehicle traffic.',
     ],
@@ -519,6 +540,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'farmhouse paver driveway cedar falls',
     ],
     serviceSlug: 'paver-driveway',
+    citySlug: 'cedar-falls',
     problem: [
       'The concrete drive was plain and starting to show age. The house had a modern farmhouse look that the slab did not match. The owner wanted gray pavers with clean lines to the garage and walk.',
     ],
@@ -549,6 +571,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'upgrade concrete driveway to pavers cedar falls',
     ],
     serviceSlug: 'paver-driveway',
+    citySlug: 'cedar-falls',
     problem: [
       'The concrete was worn and the edges had started to break. The owner wanted pavers with a decorative border: a defined edge that also keeps the field from creeping.',
     ],
@@ -579,6 +602,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'garage apron paver driveway iowa',
     ],
     serviceSlug: 'paver-driveway',
+    citySlug: 'cedar-falls',
     problem: [
       'Cracked asphalt led to an attached garage. The surface was failing at the apron, water was not shedding cleanly, and the owner wanted a paver drive that met the garage the right way.',
     ],
@@ -609,6 +633,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'first cut overgrown lawn iowa',
     ],
     serviceSlug: 'lawn-care',
+    citySlug: 'cedar-falls',
     problem: [
       'The front lawn at the garage and driveway had gotten away from the owner. Tall grass, weeds, and no edge along the concrete. A one-time hack-down with a dull mower would scalp it. They needed a proper first cut, trim, and cleanup.',
     ],
@@ -639,6 +664,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'property mowing around trees cedar falls',
     ],
     serviceSlug: 'lawn-care',
+    citySlug: 'cedar-falls',
     problem: [
       'The acreage lawn around mature trees had grown out. A residential walk-behind was not going to keep up. The owner needed a large-area cut with even height and clean trimming at the trunks.',
     ],
@@ -669,6 +695,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'professional front lawn mowing cedar falls',
     ],
     serviceSlug: 'lawn-care',
+    citySlug: 'cedar-falls',
     problem: [
       'The corner-lot front yard was weedy. Curb appeal was gone from both sidewalks. The owner needed a sharp cut along the walks and house, not just a pass down the middle of the lawn.',
     ],
@@ -699,6 +726,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'landscape island bed installation cedar falls',
     ],
     serviceSlug: 'landscape-installation',
+    citySlug: 'cedar-falls',
     problem: [
       'The front lawn was a blank slab of grass. Nothing pulled the eye, no tree for scale, and no planting that made the yard feel designed. The owner wanted an island bed that read as a finished feature.',
     ],
@@ -729,6 +757,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'boulder and river rock landscaping cedar falls',
     ],
     serviceSlug: 'landscape-installation',
+    citySlug: 'cedar-falls',
     problem: [
       'The house corner was bare grass. No screening, no definition, and a blank corner that made the foundation look unfinished. The owner wanted evergreens, boulder accents, and rock mulch for a lower-maintenance corner.',
     ],
@@ -759,6 +788,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'hosta walkway landscaping cedar falls',
     ],
     serviceSlug: 'landscape-installation',
+    citySlug: 'cedar-falls',
     problem: [
       'The front walk sat in plain lawn. No planting to frame the entry, nothing to soften the concrete, and a path that felt like it cut through a yard instead of leading to the door.',
     ],
@@ -789,6 +819,7 @@ export const projectCaseStudies: ProjectCaseStudy[] = [
       'privacy fence landscaping cedar falls',
     ],
     serviceSlug: 'landscape-installation',
+    citySlug: 'cedar-falls',
     problem: [
       'Grass ran to the privacy fence and never looked finished. Weeds collected at the fence line, and there was no planting to give the property edge any depth.',
       'The owner wanted a border bed with hydrangeas and perennials that would read as a garden along the fence, not leftover lawn.',

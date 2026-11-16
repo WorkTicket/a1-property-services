@@ -6,7 +6,8 @@ import { cities, getCityBySlug } from '@/lib/cities'
 import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, siteConfig, webPageJsonLd, organizationRef } from '@/lib/metadata'
 import { CTA_COPY } from '@/lib/cta'
 import { siteImages, getCityHeroImage, getCityIntroImage, getCityWhyImage } from '@/lib/images'
-import { services, hardscapeFeatures, hardscapeServices, getCityServicePageHref, getHardscapeFeatureHref, allServices } from '@/lib/services'
+import { services, hardscapeFeatures, hardscapeServices, getCityServicePageHref, getHardscapeFeatureHref, allServices, getLegacyLandingPageHref } from '@/lib/services'
+import { getCityTrustPoints } from '@/lib/location-service-registry'
 import { getAllRelatedGroups } from '@/lib/internal-linking'
 import RelatedContent from '@/components/sections/RelatedContent'
 import Button from '@/components/ui/Button'
@@ -57,28 +58,21 @@ const hardscapeImages: Record<string, string> = {
   'ponds-water-features': siteImages.hardscapePondsWaterFeatures,
 }
 
-const trustPoints = [
-  {
-    icon: <MapPin className="h-6 w-6" />,
-    title: 'Locally Owned & Operated',
-    desc: 'Based in Cedar Falls, Iowa. We know Black Hawk County soil, seasons, and what lasts here.',
-  },
-  {
-    icon: <Check className="h-6 w-6" />,
-    title: 'Licensed & Insured',
-    desc: 'Fully licensed Iowa contractor with liability insurance on every job.',
-  },
-  {
-    icon: <Star className="h-6 w-6" />,
-    title: '5-Star Rated',
-    desc: 'Built on quality work and reliable service in Cedar Falls, Waterloo, and Black Hawk County.',
-  },
-]
+const trustPointIcons = {
+  hq: <MapPin className="h-6 w-6" />,
+  license: <Check className="h-6 w-6" />,
+  reputation: <Star className="h-6 w-6" />,
+} as const
 
 export default async function CityPage({ params }: Props) {
   const { city: citySlug } = await params
   const city = getCityBySlug(citySlug)
   if (!city) notFound()
+
+  const trustPoints = getCityTrustPoints(city).map((point) => ({
+    ...point,
+    icon: trustPointIcons[point.kind],
+  }))
 
   const introImage = getCityIntroImage(city.slug)
   const whyImage = getCityWhyImage(city.slug)
@@ -265,6 +259,11 @@ export default async function CityPage({ params }: Props) {
                     <p className="mt-2 text-sm leading-relaxed text-brand-body">
                       {service.longDesc.slice(0, 180)}&hellip;
                     </p>
+                    {getLegacyLandingPageHref(service.slug) && city.slug !== 'cedar-falls' ? (
+                      <p className="mt-2 text-xs leading-relaxed text-brand-muted">
+                        Serving {city.name} — detailed landing is our Cedar Falls hardscape page (URL unchanged).
+                      </p>
+                    ) : null}
                     <div className="mt-6 grid gap-2 sm:flex sm:gap-3">
                       <Button
                         href={getCityServicePageHref(city.slug, service.slug)}
