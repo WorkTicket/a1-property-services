@@ -3,14 +3,13 @@ export const IMAGE_SIZES = {
   /** Full-viewport heroes that are width-constrained. */
   hero: '100vw',
   /**
-   * Home hero is a 3:2 photo with object-fit: cover. On any screen narrower than
-   * that (phones, and most tablets), the bitmap is scaled to the viewport height,
-   * so the displayed width is about 1.5× the viewport height. `sizes` has to
-   * describe that width or the browser downloads a small file and upscales it.
+   * Home hero uses a dedicated mobileSrc below 768px, so desktop sources only
+   * need 100vw. The previous max(100vw, 150vh) over-fetched on cover-crop
+   * aspect ratios and competed with LCP under LH mobile throttling.
    */
-  homeHero: '(max-aspect-ratio: 3/2) max(100vw, 150vh), 100vw',
-  /** Inner-page heroes are ~50svh; keep mobile at 100vw and desktop off the 2560 master. */
-  pageHero: '(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1280px',
+  homeHero: '100vw',
+  /** Inner-page heroes are ~50vh; cap desktop candidate width to match PAGE_HERO_MAX_WIDTH. */
+  pageHero: '(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 1024px',
   /** Two-column grids inside section-inner (~592px max display width). */
   halfCol: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 56px), 592px',
   /** Three-column service cards (~400px max display width). */

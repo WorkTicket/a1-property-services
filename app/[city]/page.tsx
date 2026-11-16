@@ -273,7 +273,7 @@ export default async function CityPage({ params }: Props) {
                         fullWidth
                         className="sm:w-auto"
                       >
-                        {CTA_COPY.learnMore}
+                        {service.name} details
                       </Button>
                       <Button href="#estimate" size="xs" fullWidth className="sm:w-auto" trackLabel={`${city.name} Hardscape Quote`}>
                         {CTA_COPY.quote}

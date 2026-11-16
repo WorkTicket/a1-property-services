@@ -93,7 +93,7 @@ export default function BlogList({ posts }: { posts: BlogIndexPost[] }) {
               </h2>
               <p className="mt-4 max-w-3xl text-lg leading-relaxed text-brand-body">{featured.excerpt}</p>
               <Link href={`/blog/${featured.slug}`} prefetch={false} className="link-cta-md group mt-6">
-                {CTA_COPY.readMore}
+                Read “{featured.title}”
                 <ChevronRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </article>
@@ -147,7 +147,7 @@ export default function BlogList({ posts }: { posts: BlogIndexPost[] }) {
                           prefetch={false}
                           className="link-cta-sm group/link inline-flex items-center gap-1"
                         >
-                          {CTA_COPY.readMore}
+                          Read “{post.title}”
                           <ChevronRight
                             size={12}
                             className="transition-transform duration-300 group-hover/link:translate-x-0.5"
