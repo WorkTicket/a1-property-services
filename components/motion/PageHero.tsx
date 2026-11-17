@@ -6,7 +6,8 @@ import HeroTitle from '@/components/ui/HeroTitle'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 
 /** Cap srcset at 1024 — page heroes are ~50vh; keeps gallery/service LCP under LH budget. */
-const PAGE_HERO_MAX_WIDTH = 1024
+/** Allow 1920w variants so retina desktops are not stuck upscaling 1024w. */
+const PAGE_HERO_MAX_WIDTH = 1920
 
 const heroSizeClasses = {
   // Use vh (not svh/dvh): dynamic viewport units can resize when browser chrome
