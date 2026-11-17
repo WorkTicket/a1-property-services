@@ -8,8 +8,8 @@ export const IMAGE_SIZES = {
    * aspect ratios and competed with LCP under LH mobile throttling.
    */
   homeHero: '100vw',
-  /** Inner-page heroes are full-bleed; desktop candidates up to 1920 CSS px (2x → pick from srcset). */
-  pageHero: '(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1920px',
+  /** Inner-page heroes: full-bleed mobile; desktop layout slot matches PAGE_HERO_MAX_WIDTH (1280). */
+  pageHero: '(max-width: 768px) 100vw, 1280px',
   /** Two-column grids inside section-inner (~592px max display width). */
   halfCol: '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 56px), 592px',
   /** Three-column service cards (~400px max display width). */

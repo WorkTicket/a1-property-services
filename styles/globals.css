@@ -836,10 +836,12 @@
     }
   }
 
-  /* Skip layout/paint for off-screen FAQ blocks (148 items) while keeping HTML for SEO. */
+  /*
+   * FAQ sections keep a reserved min-height for scroll stability without
+   * content-visibility (LH flags cv:auto as unavailable to AT → a11y ~0.93).
+   */
   .faq-section-deferred {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
+    min-height: 24rem;
   }
 
   .link-touch {
