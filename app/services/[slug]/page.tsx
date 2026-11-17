@@ -260,7 +260,7 @@ export default async function ServicePage({ params }: Props) {
             <StaggerContainer className="grid gap-6 sm:grid-cols-3">
               {complementaryServices.map((s) => (
                 <StaggerItem key={s.slug}>
-                  <Link href={getServicePageHref(s.slug)} className="card block h-full p-6">
+                  <Link href={getServicePageHref(s.slug)} prefetch={false} className="card block h-full p-6">
                     <ServiceIcon name={s.icon} size={22} />
                     <h3 className="mt-3 font-bold text-brand-dark">{s.name}</h3>
                     <p className="mt-1 text-sm text-brand-body">{s.shortDesc}</p>

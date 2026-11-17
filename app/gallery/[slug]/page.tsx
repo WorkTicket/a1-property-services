@@ -132,7 +132,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       <article className="pt-24">
         <section className="section bg-white pb-8">
           <FadeIn className="section-inner-narrow">
-            <Link href="/gallery" className="text-sm font-semibold text-brand-green-800 transition-colors hover:text-brand-gold">
+            <Link href="/gallery" prefetch={false} className="text-sm font-semibold text-brand-green-800 transition-colors hover:text-brand-gold">
               &larr; Back to gallery
             </Link>
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">{categoryLabel}</p>

@@ -836,10 +836,13 @@
     }
   }
 
-  /* Skip layout/paint for off-screen FAQ blocks (148 items) while keeping HTML for SEO. */
+  /*
+   * FAQ sections: reserve space for scroll stability. Avoid content-visibility
+   * (LH flags cv:auto as unavailable to AT → a11y ~0.93). Hero CLS on GHA is
+   * fixed via early critical min-height in SitePreloaderHead, not contain here.
+   */
   .faq-section-deferred {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
+    min-height: 24rem;
   }
 
   .link-touch {

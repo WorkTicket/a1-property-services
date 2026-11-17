@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Phone, Shield, MapPin, Star } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import FadeIn from '@/components/motion/FadeIn'
-import ResponsiveImage from '@/components/ui/ResponsiveImage'
+import DeferredResponsiveImage from '@/components/ui/DeferredResponsiveImage'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 import { CTA_COPY } from '@/lib/cta'
 import { siteConfig } from '@/lib/metadata'
@@ -73,12 +73,14 @@ export default function ServiceIntroSection({
 
           <FadeIn direction="right" delay={0.1}>
             <div className="media-frame relative aspect-[4/3]">
-              <ResponsiveImage
+              <DeferredResponsiveImage
                 src={imageSrc}
                 alt={imageAlt}
-                fill
                 className="transition-transform duration-700 hover:scale-105"
                 sizes={IMAGE_SIZES.halfCol}
+                // Cap ladder: half-col ≤~592 CSS px (2x → ~1184). 1024 is enough
+                // for sharpness without a 100KB+ 768w racing hero LCP on mobile.
+                maxWidth={1024}
               />
             </div>
           </FadeIn>

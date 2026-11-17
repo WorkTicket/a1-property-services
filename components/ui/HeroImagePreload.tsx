@@ -7,6 +7,8 @@ type HeroImagePreloadProps = {
   mobileSrc?: string
   sizes?: string
   maxWidth?: number
+  /** Cap mobileSrc preload ladder (default 768 — avoids 960w on LH mobile DPR). */
+  mobileMaxWidth?: number
 }
 
 /** One AVIF preload hint. A second raw <link> duplicates the request. */
@@ -15,6 +17,7 @@ export default function HeroImagePreload({
   mobileSrc,
   sizes = IMAGE_SIZES.hero,
   maxWidth,
+  mobileMaxWidth = 768,
 }: HeroImagePreloadProps) {
   const hrefWidth = Math.min(768, maxWidth ?? 768)
   preload(getLcpPreloadHref(src, hrefWidth), {
@@ -26,10 +29,11 @@ export default function HeroImagePreload({
     ...(mobileSrc ? { media: '(min-width: 768px)' } : {}),
   })
   if (mobileSrc) {
-    preload(getLcpPreloadHref(mobileSrc), {
+    const mobileHrefWidth = Math.min(768, mobileMaxWidth)
+    preload(getLcpPreloadHref(mobileSrc, mobileHrefWidth), {
       as: 'image',
       type: 'image/avif',
-      imageSrcSet: getLcpPreloadSrcset(mobileSrc),
+      imageSrcSet: getLcpPreloadSrcset(mobileSrc, mobileMaxWidth),
       imageSizes: '100vw',
       media: '(max-width: 767px)',
       fetchPriority: 'high',

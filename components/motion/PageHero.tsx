@@ -5,9 +5,12 @@ import HeroOverlay from '@/components/ui/HeroOverlay'
 import HeroTitle from '@/components/ui/HeroTitle'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 
-/** Cap srcset at 1024 — page heroes are ~50vh; keeps gallery/service LCP under LH budget. */
-/** Allow 1920w variants so retina desktops are not stuck upscaling 1024w. */
-const PAGE_HERO_MAX_WIDTH = 1920
+/**
+ * Cap page-hero srcset at 1280w: sharp enough for desktop page heroes,
+ * without pulling 1920w+ LCP candidates on mobile lab runs.
+ * Home hero keeps its own 2560w ladder.
+ */
+const PAGE_HERO_MAX_WIDTH = 1280
 
 const heroSizeClasses = {
   // Use vh (not svh/dvh): dynamic viewport units can resize when browser chrome
@@ -59,6 +62,12 @@ export default function PageHero({
       ) : null}
       <section
         data-page-hero
+        // Inline min-height survives until Tailwind arrives (see SitePreloaderHead).
+        style={
+          size === 'compact'
+            ? { minHeight: '22rem' }
+            : { minHeight: 'max(50vh, 360px)' }
+        }
         className={`relative overflow-hidden flex ${heroLayoutClasses[size]} ${heroSizeClasses[size]} text-white ${usePhoto ? '' : 'bg-hero-gradient'}`}
       >
         {usePhoto && imageSrc && (

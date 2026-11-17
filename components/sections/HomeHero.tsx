@@ -20,9 +20,10 @@ export default function HomeHero() {
         mobileSrc={siteImages.homeHeroMobile}
         sizes={IMAGE_SIZES.homeHero}
         maxWidth={2560}
+        mobileMaxWidth={768}
       />
 
-      <section className="home-hero" data-page-hero>
+      <section className="home-hero" data-page-hero style={{ minHeight: '100vh' }}>
         <div className="home-hero-media">
           <div className="home-hero-media-zoom">
             <LcpHeroImage
@@ -31,6 +32,7 @@ export default function HomeHero() {
               alt="Aerial view of Cedar Falls, Iowa"
               sizes={IMAGE_SIZES.homeHero}
               maxWidth={2560}
+              mobileMaxWidth={768}
             />
           </div>
           <HeroOverlay imageSrc={siteImages.homeHero} />

@@ -4,73 +4,74 @@ import { getServicePageHref, hardscapeServices, services } from '@/lib/services'
 import Button from '@/components/ui/Button'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
+import NearViewportReveal from '@/components/ui/NearViewportReveal'
 
 const catalog = [...services, ...hardscapeServices]
 
 /** Nine cards so every breakpoint stays a clean 3×3. Titles are forced to two lines. */
-/** Intrinsic sizes match compressed 240px-wide service-icon assets (Phase 7). */
+/** Intrinsic sizes match 128px-wide service-icon assets (LH mobile display ≤88–120 CSS px). */
 const featured = [
   {
     slug: 'landscape-installation',
     image: '/service-icons/landscape-installation.webp',
-    width: 240,
-    height: 201,
+    width: 128,
+    height: 107,
     titleLines: ['Landscape', 'Installation'] as const,
   },
   {
     slug: 'lawn-care',
     image: '/service-icons/lawn-care.webp',
-    width: 240,
-    height: 229,
+    width: 128,
+    height: 122,
     titleLines: ['Lawn Care', '& Mowing'] as const,
   },
   {
     slug: 'landscape-maintenance',
     image: '/service-icons/landscape-maintenance.webp',
-    width: 240,
-    height: 184,
+    width: 128,
+    height: 98,
     titleLines: ['Landscape', 'Maintenance'] as const,
   },
   {
     slug: 'retaining-walls',
     image: '/service-icons/retaining-walls.webp',
-    width: 240,
-    height: 160,
+    width: 128,
+    height: 85,
     titleLines: ['Retaining', 'Walls'] as const,
   },
   {
     slug: 'paver-patio',
     image: '/service-icons/paver-patio.webp',
-    width: 240,
-    height: 164,
+    width: 128,
+    height: 87,
     titleLines: ['Paver', 'Patios'] as const,
   },
   {
     slug: 'paver-driveway',
     image: '/service-icons/paver-driveway.webp',
-    width: 240,
-    height: 160,
+    width: 128,
+    height: 85,
     titleLines: ['Paver', 'Driveways'] as const,
   },
   {
     slug: 'ponds-water-features',
     image: '/service-icons/water-features.webp',
-    width: 240,
-    height: 180,
+    width: 128,
+    height: 96,
     titleLines: ['Water', 'Features'] as const,
   },
   {
     slug: 'tree-service',
     image: '/service-icons/tree-service.webp',
-    width: 240,
-    height: 223,
+    width: 128,
+    height: 119,
     titleLines: ['Tree', 'Service'] as const,
   },
   {
     slug: 'preservation-restoration',
     image: '/service-icons/preservation-restoration.webp',
-    width: 240,
-    height: 148,
+    width: 128,
+    height: 79,
     titleLines: ['Preservation', '& Restoration'] as const,
   },
 ] as const
@@ -103,18 +104,24 @@ export default function HomeServices() {
             <StaggerItem as="li" key={service.slug} className="min-w-0">
               <Link
                 href={getServicePageHref(service.slug)}
+                prefetch={false}
                 className="card group flex h-full flex-col items-center px-2.5 py-4 text-center ring-1 ring-black/[0.04] sm:px-4 sm:py-5 lg:px-5 lg:py-6"
               >
                 <span className="flex h-14 w-full items-center justify-center sm:h-16 lg:h-20">
-                  <img
-                    src={service.image}
-                    alt=""
-                    width={service.width}
-                    height={service.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-full w-auto max-w-[5.5rem] object-contain drop-shadow-[0_8px_12px_rgba(13,13,13,0.12)] transition-transform duration-500 ease-premium group-hover:scale-[1.05] sm:max-w-[6.5rem] lg:max-w-[7.5rem]"
-                  />
+                  <NearViewportReveal
+                    rootMargin="80px"
+                    fallback={<span className="block h-12 w-12 rounded-lg bg-black/[0.04]" aria-hidden />}
+                  >
+                    <img
+                      src={service.image}
+                      alt=""
+                      width={service.width}
+                      height={service.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-full w-auto max-w-[5.5rem] object-contain drop-shadow-[0_8px_12px_rgba(13,13,13,0.12)] transition-transform duration-500 ease-premium group-hover:scale-[1.05] sm:max-w-[6.5rem] lg:max-w-[7.5rem]"
+                    />
+                  </NearViewportReveal>
                 </span>
                 <h3 className="mt-3 flex h-[2.6em] w-full flex-col justify-center font-display text-[clamp(0.7rem,2.15vw,1rem)] font-bold leading-[1.3] tracking-tight text-brand-dark transition-colors group-hover:text-brand-green-800 sm:h-[2.7em]">
                   <span className="block whitespace-nowrap">{service.titleLines[0]}</span>

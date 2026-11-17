@@ -31,7 +31,8 @@ type BeforeAfterSliderProps = {
 const DRAG_THRESHOLD = 10
 const SLIDER_FALLBACK_WIDTH = 768
 const SLIDER_PRIORITY_WIDTH = 1280
-const SLIDER_FEATURED_WIDTH = 1024
+/** Featured case-study column is ≤720 CSS px; keep srcset ≤640 for LH mobile DPR. */
+const SLIDER_FEATURED_WIDTH = 640
 
 function SliderPicture({
   src,
@@ -84,7 +85,7 @@ function SliderPicture({
         height={dimensions?.height}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        fetchPriority="auto"
+        fetchPriority={priority ? 'high' : 'low'}
         draggable={false}
         className={cn('absolute inset-0 h-full w-full object-cover [transform:translateZ(0)]', className)}
         style={style}
@@ -121,7 +122,14 @@ export default function BeforeAfterSlider({
   const suppressActivate = useRef(false)
   const [hintVisible, setHintVisible] = useState(Boolean(hint))
   const [sliderValue, setSliderValue] = useState(50)
+  // Featured case studies keep the before frame out of the LCP/network window —
+  // lazy alone still fetches in-viewport clipped images (~63KiB on timber-wall).
+  const [loadBefore, setLoadBefore] = useState(!featured)
   const announcedValueRef = useRef(50)
+
+  const ensureBeforeLoaded = useCallback(() => {
+    setLoadBefore(true)
+  }, [])
 
   const applyPosition = useCallback((pct: number) => {
     const next = Math.max(0, Math.min(100, pct))
@@ -176,11 +184,12 @@ export default function BeforeAfterSlider({
     (e: React.PointerEvent) => {
       isDragging.current = true
       setHintVisible(false)
+      ensureBeforeLoaded()
       containerRef.current?.setPointerCapture(e.pointerId)
       containerRef.current?.classList.add('ba-slider-active')
       updatePosition(e.clientX)
     },
-    [updatePosition],
+    [ensureBeforeLoaded, updatePosition],
   )
 
   const resetPointerState = useCallback(() => {
@@ -191,6 +200,7 @@ export default function BeforeAfterSlider({
   const handlePointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return
 
+    ensureBeforeLoaded()
     hasMoved.current = false
     suppressActivate.current = false
     pointerStart.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
@@ -260,12 +270,14 @@ export default function BeforeAfterSlider({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Enter' && onActivate) {
       e.preventDefault()
+      ensureBeforeLoaded()
       onActivate()
       return
     }
 
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault()
+      ensureBeforeLoaded()
       setHintVisible(false)
       const next = positionRef.current + (e.key === 'ArrowRight' ? 5 : -5)
       applyPosition(Math.max(0, Math.min(100, next)))
@@ -277,7 +289,12 @@ export default function BeforeAfterSlider({
       {title && (
         <h3 className="mb-3 font-display text-xl font-semibold text-brand-dark">{title}</h3>
       )}
-      <div className={cn('relative overflow-hidden rounded-xl [contain:layout_paint]', aspectClassName)}>
+      <div
+        className={cn('relative overflow-hidden rounded-xl [contain:layout_paint]', aspectClassName)}
+        // Inline aspect-ratio: absolute SliderPicture children collapse the box
+        // until Tailwind parses (same ~0.43 CLS fingerprint as page heroes on GHA).
+        style={{ aspectRatio: '4 / 3' }}
+      >
         <div
           ref={containerRef}
           role="slider"
@@ -305,18 +322,20 @@ export default function BeforeAfterSlider({
 
           <div
             ref={beforeLayerRef}
-            className="ba-slider-before absolute inset-0 [transform:translateZ(0)]"
+            className="ba-slider-before absolute inset-0 bg-neutral-700/40 [transform:translateZ(0)]"
             style={{ clipPath: 'inset(0 50% 0 0)' }}
           >
-            <SliderPicture
-              src={before.src}
-              alt={before.alt}
-              className="saturate-[0.75]"
-              objectPosition={before.objectPosition}
-              priority={before.priority}
-              sizes={resolvedSizes}
-              fallbackWidth={resolvedFallback}
-            />
+            {loadBefore ? (
+              <SliderPicture
+                src={before.src}
+                alt={before.alt}
+                className="saturate-[0.75]"
+                objectPosition={before.objectPosition}
+                priority={before.priority}
+                sizes={resolvedSizes}
+                fallbackWidth={resolvedFallback}
+              />
+            ) : null}
           </div>
 
           <div

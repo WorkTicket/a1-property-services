@@ -45,7 +45,8 @@ export default function LazyProjectPreviewGrid({
         load()
         observer.disconnect()
       },
-      { rootMargin: '200px' },
+      // Keep tight so homepage LCP / early LH gather does not pull gallery bitmaps.
+      { rootMargin: '80px' },
     )
     observer.observe(el)
 

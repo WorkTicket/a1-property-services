@@ -15,6 +15,7 @@ export default function HubPagePromo({ className = 'section-compact bg-brand-sto
           Need more than one service? See our{' '}
           <Link
             href={landscapingHubPath}
+            prefetch={false}
             className="font-semibold text-brand-green-800 underline-offset-2 hover:text-brand-gold hover:underline"
           >
             {landscapingHubAnchor}
@@ -23,6 +24,7 @@ export default function HubPagePromo({ className = 'section-compact bg-brand-sto
         </p>
         <Link
           href={landscapingHubPath}
+          prefetch={false}
           className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-green-700 hover:text-brand-gold"
         >
           View landscaping services <ChevronRight size={14} />

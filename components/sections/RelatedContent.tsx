@@ -57,6 +57,7 @@ export default function RelatedContent({
                     <StaggerItem key={`${item.type}-${item.slug}-${item.title.slice(0, 20)}`}>
                       <Link
                         href={item.url}
+                        prefetch={false}
                         className="card flex h-full items-start gap-4 p-5"
                       >
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green-100 text-brand-green-800">

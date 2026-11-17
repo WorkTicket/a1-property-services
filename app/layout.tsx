@@ -110,6 +110,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* First-paint hero/slider space before any large inlined stylesheet parses. */}
+        <style
+          id="critical-hero-css"
+          dangerouslySetInnerHTML={{
+            __html:
+              '[data-page-hero]{position:relative;min-height:max(50vh,360px);background:#0a0808}' +
+              '@media (min-width:768px){[data-page-hero]{min-height:max(55vh,420px)}}' +
+              '.home-hero[data-page-hero]{min-height:100vh;min-height:100svh}' +
+              '.ba-slider{min-height:0}',
+          }}
+        />
         <SitePreloaderHead />
         <link rel="icon" href="/images/icon.webp" type="image/webp" />
         <link rel="apple-touch-icon" href="/images/icon.webp" />
