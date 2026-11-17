@@ -62,6 +62,12 @@ export default function PageHero({
       ) : null}
       <section
         data-page-hero
+        // Inline min-height survives until Tailwind arrives (see SitePreloaderHead).
+        style={
+          size === 'compact'
+            ? { minHeight: '22rem' }
+            : { minHeight: 'max(50vh, 360px)' }
+        }
         className={`relative overflow-hidden flex ${heroLayoutClasses[size]} ${heroSizeClasses[size]} text-white ${usePhoto ? '' : 'bg-hero-gradient'}`}
       >
         {usePhoto && imageSrc && (

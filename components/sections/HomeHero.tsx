@@ -23,7 +23,7 @@ export default function HomeHero() {
         mobileMaxWidth={768}
       />
 
-      <section className="home-hero" data-page-hero>
+      <section className="home-hero" data-page-hero style={{ minHeight: '100vh' }}>
         <div className="home-hero-media">
           <div className="home-hero-media-zoom">
             <LcpHeroImage

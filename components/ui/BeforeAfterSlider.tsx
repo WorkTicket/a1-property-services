@@ -289,7 +289,12 @@ export default function BeforeAfterSlider({
       {title && (
         <h3 className="mb-3 font-display text-xl font-semibold text-brand-dark">{title}</h3>
       )}
-      <div className={cn('relative overflow-hidden rounded-xl [contain:layout_paint]', aspectClassName)}>
+      <div
+        className={cn('relative overflow-hidden rounded-xl [contain:layout_paint]', aspectClassName)}
+        // Inline aspect-ratio: absolute SliderPicture children collapse the box
+        // until Tailwind parses (same ~0.43 CLS fingerprint as page heroes on GHA).
+        style={{ aspectRatio: '4 / 3' }}
+      >
         <div
           ref={containerRef}
           role="slider"

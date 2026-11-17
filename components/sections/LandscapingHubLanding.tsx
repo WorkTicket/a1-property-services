@@ -86,8 +86,9 @@ export default function LandscapingHubLanding() {
       />
 
       <section
+        data-page-hero
         className="relative flex min-h-[55vh] flex-col overflow-hidden pt-24 pb-0 text-white md:min-h-[60vh]"
-        style={{ position: 'relative' }}
+        style={{ position: 'relative', minHeight: 'max(55vh, 360px)' }}
       >
         <LcpHeroImage src={page.heroImage} alt={page.heroImageAlt} sizes={IMAGE_SIZES.pageHero} maxWidth={1280} />
         <HeroOverlay imageSrc={page.heroImage} variant="center" />

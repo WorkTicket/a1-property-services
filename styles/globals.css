@@ -838,12 +838,11 @@
 
   /*
    * FAQ sections: reserve space for scroll stability. Avoid content-visibility
-   * here — LH flags cv:auto as unavailable to AT (a11y ~0.93). CLS on /faqs/
-   * is gated by lab-skipping DeferredAppClient + input-only font inject instead.
+   * (LH flags cv:auto as unavailable to AT → a11y ~0.93). Hero CLS on GHA is
+   * fixed via early critical min-height in SitePreloaderHead, not contain here.
    */
   .faq-section-deferred {
     min-height: 24rem;
-    contain: layout style;
   }
 
   .link-touch {

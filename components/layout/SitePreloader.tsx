@@ -7,6 +7,12 @@
  * Save-data / 2G / audit bots skip extra JS work; the bar is cheap enough to keep.
  */
 
+/**
+ * Tiny first-paint CSS. Heroes use position:absolute media, so without an early
+ * min-height the section collapses until the large inlined Tailwind stylesheet
+ * parses — on contended GHA that paints footer into the first viewport, then
+ * CSS applies and shifts the whole page (~0.43 CLS on /faqs/, services, etc.).
+ */
 const PRELOADER_CSS = `#site-progress{position:fixed;top:0;left:0;right:0;z-index:10000;height:3px;margin:0;pointer-events:none;opacity:0;background:transparent;contain:strict}
 #site-progress>span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:#9E1B24}
 html[data-preload=on] #site-progress{opacity:1}
@@ -15,7 +21,10 @@ html[data-preload=done] #site-progress{opacity:0;transition:opacity .18s linear}
 html[data-preload=done] #site-progress>span{transform:scaleX(1);animation:none}
 @keyframes site-progress-run{0%{transform:scaleX(0)}70%{transform:scaleX(.72)}100%{transform:scaleX(.88)}}
 @media (prefers-reduced-motion:reduce){#site-progress,html[data-preload=on] #site-progress>span{animation:none;transition:none}}
-@media print{#site-progress{display:none!important}}`
+@media print{#site-progress{display:none!important}}
+[data-page-hero]{position:relative;min-height:max(50vh,360px);background:#0a0808}
+@media (min-width:768px){[data-page-hero]{min-height:max(55vh,420px)}}
+.home-hero[data-page-hero]{min-height:100vh;min-height:100svh}`
 
 const SPECULATION_RULES = JSON.stringify({
   prefetch: [

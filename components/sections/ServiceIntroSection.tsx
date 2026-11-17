@@ -78,9 +78,9 @@ export default function ServiceIntroSection({
                 alt={imageAlt}
                 className="transition-transform duration-700 hover:scale-105"
                 sizes={IMAGE_SIZES.halfCol}
-                // Cap ladder: half-col slot is ≤~592 CSS px; 1280 covers 2x without
-                // competing with the page-hero LCP candidate on mobile lab runs.
-                maxWidth={1280}
+                // Cap ladder: half-col ≤~592 CSS px (2x → ~1184). 1024 is enough
+                // for sharpness without a 100KB+ 768w racing hero LCP on mobile.
+                maxWidth={1024}
               />
             </div>
           </FadeIn>
