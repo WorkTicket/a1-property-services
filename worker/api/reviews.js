@@ -1,3 +1,5 @@
+import { corsHeadersFor } from './security.js'
+
 function redactOwnerName(text) {
   return String(text || '')
     .replace(/\bMac and his team\b/gi, 'The crew')
@@ -16,21 +18,21 @@ const staticFallback = {
   ],
 }
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
-
 export async function handleReviews(request, env) {
+  const cors = corsHeadersFor(request, 'GET, OPTIONS')
+
   if (request.method === 'OPTIONS') {
-    return new Response(null, { headers: CORS_HEADERS })
+    return new Response(null, { headers: cors })
+  }
+
+  if (request.method !== 'GET') {
+    return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors })
   }
 
   const apiKey = env.GOOGLE_PLACES_API_KEY
 
   if (!apiKey) {
-    return Response.json(staticFallback, { headers: CORS_HEADERS })
+    return Response.json(staticFallback, { headers: cors })
   }
 
   try {
@@ -56,9 +58,9 @@ export async function handleReviews(request, env) {
 
     return Response.json(
       { rating: data.rating ?? staticFallback.rating, totalCount: data.userRatingCount ?? staticFallback.totalCount, reviews, source: 'google-places' },
-      { headers: { ...CORS_HEADERS, 'Cache-Control': 'public, max-age=3600, s-maxage=3600' } },
+      { headers: { ...cors, 'Cache-Control': 'public, max-age=3600, s-maxage=3600' } },
     )
   } catch {
-    return Response.json(staticFallback, { headers: CORS_HEADERS })
+    return Response.json(staticFallback, { headers: cors })
   }
 }
