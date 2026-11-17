@@ -34,6 +34,8 @@
     "test:smoke": "node scripts/phase9-regression-smoke.mjs",
     "test:phase9": "node scripts/run-phase9-regression.mjs",
     "test:phase9:source": "node scripts/run-phase9-regression.mjs --source-only",
+    "verify": "node scripts/verify-production-ready.mjs",
+    "verify:full": "node scripts/verify-production-ready.mjs --full",
     "audit:migration": "node scripts/audit-migration-ready.mjs",
     "audit:ranking": "node scripts/audit-ranking-pages.mjs",
     "audit:lighthouse": "node scripts/lighthouse-audit.mjs",
