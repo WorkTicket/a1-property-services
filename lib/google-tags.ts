@@ -50,7 +50,7 @@ export function buildGoogleTagsBootstrap(gaId?: string, adsId?: string): string 
       loaded=true;
       loadGtag();
     }
-    setTimeout(load, 6000);
+    setTimeout(load, 12000);
     ['pointerdown','keydown','touchstart'].forEach(function(ev){
       window.addEventListener(ev, load, {once:true, passive:true});
     });

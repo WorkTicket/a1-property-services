@@ -3,6 +3,7 @@ module.exports = {
     collect: {
       startServerCommand: 'npx serve out -l 3000',
       // Trailing slashes match Worker production URLs and avoid `serve` path quirks.
+      // Keep the same budget floors; 5 runs stabilize median on contended GHA CPUs.
       url: [
         'http://localhost:3000/',
         'http://localhost:3000/services/',
@@ -19,11 +20,16 @@ module.exports = {
         'http://localhost:3000/retaining-wall-in-cedar-falls/',
         'http://localhost:3000/cedar-falls/landscape-installation/',
       ],
-      numberOfRuns: 3,
+      numberOfRuns: 5,
+      settings: {
+        // Skip expensive screenshot work that burns GHA CPU without changing budgets.
+        skipAudits: ['full-page-screenshot'],
+      },
     },
     assert: {
       assertions: {
         // 0.90 error floor — lab mobile swings a few points; aim for 0.95+ in median runs.
+        // Budgets intentionally unchanged — do not lower these for CI flake.
         'categories:performance': ['error', { minScore: 0.9 }],
         'categories:accessibility': ['error', { minScore: 0.95 }],
         'categories:best-practices': ['error', { minScore: 0.95 }],

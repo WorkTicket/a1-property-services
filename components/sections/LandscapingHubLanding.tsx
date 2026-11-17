@@ -67,7 +67,7 @@ export default function LandscapingHubLanding() {
 
   return (
     <>
-      <HeroImagePreload src={page.heroImage} sizes={IMAGE_SIZES.pageHero} maxWidth={1920} />
+      <HeroImagePreload src={page.heroImage} sizes={IMAGE_SIZES.pageHero} maxWidth={1024} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -89,7 +89,7 @@ export default function LandscapingHubLanding() {
         className="relative flex min-h-[55vh] flex-col overflow-hidden pt-24 pb-0 text-white md:min-h-[60vh]"
         style={{ position: 'relative' }}
       >
-        <LcpHeroImage src={page.heroImage} alt={page.heroImageAlt} sizes={IMAGE_SIZES.pageHero} maxWidth={1920} />
+        <LcpHeroImage src={page.heroImage} alt={page.heroImageAlt} sizes={IMAGE_SIZES.pageHero} maxWidth={1024} />
         <HeroOverlay imageSrc={page.heroImage} variant="center" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 pb-8 text-center sm:px-6">

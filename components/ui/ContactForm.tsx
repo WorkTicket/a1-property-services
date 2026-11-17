@@ -51,7 +51,7 @@ export default function ContactForm() {
 
   return (
     <>
-      <Script src={hubspotFormsScript} strategy="afterInteractive" onLoad={createForm} />
+      <Script src={hubspotFormsScript} strategy="lazyOnload" onLoad={createForm} />
       <div id={containerId} className="hubspot-form" />
     </>
   )

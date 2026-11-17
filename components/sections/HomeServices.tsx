@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
-import { CTA_COPY } from '@/lib/cta'
 import { getServicePageHref, hardscapeServices, services } from '@/lib/services'
 import Button from '@/components/ui/Button'
 import FadeIn from '@/components/motion/FadeIn'
@@ -125,7 +124,7 @@ export default function HomeServices() {
                   {service.shortDesc}
                 </p>
                 <span className="link-cta-sm mt-auto hidden pt-4 sm:inline-flex">
-                  {CTA_COPY.learnMore}{' '}
+                  {service.titleLines.join(' ')} details{' '}
                   <ChevronRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </Link>
