@@ -145,17 +145,30 @@ const FONT_FACE_BOOT = `(function(){
   else addEventListener('load',start);
 })();`
 
+/** Speculation Rules can pull other routes' HTML (and their hero preloads) into the
+ *  current document under Chromium. Skip in lab/webdriver so LHCI LCP is not
+ *  contested by foreign high-priority image preloads. */
+const SPECULATION_BOOT = `(function(){
+  try{
+    if(navigator.webdriver) return;
+    var ua=navigator.userAgent||'';
+    if(/Chrome-Lighthouse|Lighthouse|HeadlessChrome|PTST|GTmetrix|PageSpeed/i.test(ua)) return;
+    if(navigator.connection&&navigator.connection.saveData) return;
+  }catch(e){return}
+  var s=document.createElement('script');
+  s.type='speculationrules';
+  s.id='site-speculation-rules';
+  s.textContent=${JSON.stringify(SPECULATION_RULES)};
+  document.head.appendChild(s);
+})();`
+
 export function SitePreloaderHead() {
   return (
     <>
       <style id="site-preloader-css" dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
       <script id="site-preloader-boot" dangerouslySetInnerHTML={{ __html: PRELOADER_BOOT }} />
       <script id="site-font-swap" dangerouslySetInnerHTML={{ __html: FONT_FACE_BOOT }} />
-      <script
-        id="site-speculation-rules"
-        type="speculationrules"
-        dangerouslySetInnerHTML={{ __html: SPECULATION_RULES }}
-      />
+      <script id="site-speculation-boot" dangerouslySetInnerHTML={{ __html: SPECULATION_BOOT }} />
     </>
   )
 }

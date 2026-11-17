@@ -11,6 +11,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
   return (
     <Link
       href={getServicePageHref(service.slug)}
+      prefetch={false}
       className="card group relative flex h-full flex-col gap-4 overflow-hidden p-7"
     >
       <span className="absolute inset-x-0 top-0 h-[2px] bg-brand-gold" aria-hidden />

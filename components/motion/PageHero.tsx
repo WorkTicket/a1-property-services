@@ -5,10 +5,9 @@ import HeroOverlay from '@/components/ui/HeroOverlay'
 import HeroTitle from '@/components/ui/HeroTitle'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 
-/** Cap srcset at 1024 — page heroes are ~50vh; keeps gallery/service LCP under LH budget. */
 /**
- * Cap page-hero srcset at 1280w: sharp enough vs the old 1024w LHCI cap,
- * without pulling 1920w LCP candidates on mobile lab runs.
+ * Cap page-hero srcset at 1280w: sharp enough for desktop page heroes,
+ * without pulling 1920w+ LCP candidates on mobile lab runs.
  * Home hero keeps its own 2560w ladder.
  */
 const PAGE_HERO_MAX_WIDTH = 1280

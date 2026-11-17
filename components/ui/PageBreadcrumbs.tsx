@@ -17,6 +17,7 @@ export default function PageBreadcrumbs({ items }: { items: Crumb[] }) {
             {item.href ? (
               <Link
                 href={item.href}
+                prefetch={false}
                 className="font-medium text-brand-green-800 transition-colors hover:text-brand-gold"
               >
                 {item.label}
