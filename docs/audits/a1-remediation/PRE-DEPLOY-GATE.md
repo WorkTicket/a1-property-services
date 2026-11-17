@@ -1,10 +1,10 @@
 # Pre-deploy gate — A1 remediation release (refresh)
 
-**Status:** Release-readiness verification only — **STOP DEPLOY still in force for production**  
-**Assessment window:** 2026-11-16T22:50Z–23:30Z (approx.)  
-**Release-candidate tip (this branch, pending commit):** `cursor/pre-deploy-gate-3916` stacked on Phase 10  
+**Status:** Agent-side release candidate ready — **manual deploy path only** (auto-deploy remains off)  
+**Assessment window:** 2026-11-17T00:10Z (refresh for deploy-now)  
+**Release-candidate tip:** `cursor/pre-deploy-gate-3916` @ `f9f9a47` (+ pending `account_id` wrangler commit) stacked on Phase 10  
 **Production branch tip:** `caa867327b655c9ebb7a54eb927aa99d13158242` (`main`, through Phase 5 / PR #7)  
-**Prior gate:** NO-GO (same path). This file supersedes that verdict with post-fix evidence.
+**Prior gate:** NO-GO → CONDITIONAL GO. This file is the live gate.
 
 ---
 
@@ -134,13 +134,14 @@ Screenshots / notes: store report `internal/live-site-verification-nov16.md` (br
 
 ## 9. Remaining blockers → verdict
 
-| # | Blocker | Owner |
-| - | ------- | ----- |
-| 1 | Stack #8–#13 not on `main` (intentional under STOP) | Human merge order after GO |
-| 2 | GitHub `CF_API_TOKEN` / `CF_ACCOUNT_ID` missing or unset | Human (Actions secrets) |
-| 3 | One controlled **production** quote→inbox verification (or approved staging with real `EMAIL`) | Human |
-| 4 | Re-enable `push:` deploy trigger only after successful manual deploy | Human |
-| 5 | Optional: median LHCI on CI for #13 tip | CI |
+| # | Blocker | Owner | Status |
+| - | ------- | ----- | ------ |
+| 1 | Stack #8–#13 not on `main` | Human | MERGEABLE bottom-up; auto-deploy **off** so merge ≠ ship |
+| 2 | GitHub Actions secret `CF_API_TOKEN` | Human | **Required** — agent cannot set (403); create Workers deploy token |
+| 3 | GitHub Actions secret `CF_ACCOUNT_ID` | Human | Value: `6972c532d902c84b1793316ed3497124` (also in `wrangler.jsonc`) |
+| 4 | One controlled **production** quote→inbox | Human | After deploy — confirm `a1propertyservices0219@gmail.com` / `coltondwehr@icloud.com` |
+| 5 | Tip Actions LHCI green on #13 | CI | In progress on `f9f9a47` (lab suite already passed locally) |
+| 6 | Re-enable `push:` deploy trigger | Human | Only after successful manual deploy + quote check |
 
 ### Cleared since prior NO-GO
 
@@ -150,15 +151,17 @@ Screenshots / notes: store report `internal/live-site-verification-nov16.md` (br
 - Browser CF access + sitemap 418 + client quote validation  
 - Auto-deploy stopgap in workflow; queued Deploy #5–#7 ended **failed** (no live ship)  
 - SEO: consolidations/hardscape/sitemap baseline preserved  
+- Cloudflare Worker `a1-property-services` confirmed on account above; `account_id` pinned in wrangler  
 
-### Recommended human sequence (still no agent deploy)
+### Deploy-now sequence (human; agent will not merge/deploy unless STOP lifted)
 
-1. Set `CF_API_TOKEN` + `CF_ACCOUNT_ID`  
-2. Merge #8→#13 bottom-up **or** merge #13-only if squash/stack policy allows — prefer ordered merges without enabling push deploy  
-3. `workflow_dispatch` Deploy once  
-4. Human submits **one** real quote; confirm inbox  
-5. Spot-check hardscape URLs + sitemap count  
-6. Re-enable push deploy if desired  
+1. **Secrets** → Repo → Settings → Secrets and variables → Actions  
+   - `CF_ACCOUNT_ID` = `6972c532d902c84b1793316ed3497124`  
+   - `CF_API_TOKEN` = Cloudflare API token with **Workers Scripts Edit** (+ Account read) for that account  
+2. **Merge** #8 → #9 → #10 → #11 → #12 → #13 into `main` (push deploy still disabled)  
+3. **Ship** Actions → “Deploy to Cloudflare Pages” → **Run workflow** (`workflow_dispatch`)  
+4. **Verify** one real quote submission reaches inbox; spot-check `/`, hardscape URLs, sitemap **418**, `/robots.txt`  
+5. Optional: uncomment `push:` trigger in `deploy.yml` after a stable manual ship  
 
 ---
 
