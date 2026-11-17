@@ -9,6 +9,8 @@ type LcpHeroImageProps = {
   alt: string
   sizes?: string
   maxWidth?: number
+  /** Cap for mobileSrc ladder. Keep ≤768 so LH mobile does not pull 960w. */
+  mobileMaxWidth?: number
   className?: string
   objectPosition?: string
 }
@@ -20,12 +22,15 @@ export default function LcpHeroImage({
   alt,
   sizes = IMAGE_SIZES.hero,
   maxWidth,
+  mobileMaxWidth = 768,
   className,
   objectPosition,
 }: LcpHeroImageProps) {
   const dimensions = getImageDimensions(src)
   const avifSrcset = buildSrcset(src, 'avif', maxWidth)
   const webpSrcset = buildSrcset(src, 'webp', maxWidth)
+  const mobileAvifSrcset = mobileSrc ? buildSrcset(mobileSrc, 'avif', mobileMaxWidth) : null
+  const mobileWebpSrcset = mobileSrc ? buildSrcset(mobileSrc, 'webp', mobileMaxWidth) : null
   const blurPlaceholder = getBlurPlaceholder(src)
   const position = objectPosition || 'var(--hero-object-position, center)'
   const imgStyle: CSSProperties = {
@@ -50,19 +55,19 @@ export default function LcpHeroImage({
       className={cn('absolute inset-0 block h-full w-full bg-neutral-900', className)}
       style={pictureStyle}
     >
-      {mobileSrc ? <source media="(max-width: 767px)" srcSet={buildSrcset(mobileSrc, 'avif')} sizes="100vw" type="image/avif" /> : null}
-      {mobileSrc ? <source media="(max-width: 767px)" srcSet={buildSrcset(mobileSrc, 'webp')} sizes="100vw" type="image/webp" /> : null}
+      {mobileAvifSrcset ? <source media="(max-width: 767px)" srcSet={mobileAvifSrcset} sizes="100vw" type="image/avif" /> : null}
+      {mobileWebpSrcset ? <source media="(max-width: 767px)" srcSet={mobileWebpSrcset} sizes="100vw" type="image/webp" /> : null}
       <source srcSet={avifSrcset} sizes={sizes} type="image/avif" />
       <source srcSet={webpSrcset} sizes={sizes} type="image/webp" />
       <img
-        src={getVariantUrl(src, 'avif', Math.min(768, maxWidth ?? 768))}
-        srcSet={avifSrcset}
-        sizes={sizes}
+        src={getVariantUrl(mobileSrc ?? src, 'avif', Math.min(768, mobileSrc ? mobileMaxWidth : (maxWidth ?? 768)))}
+        srcSet={mobileAvifSrcset ?? avifSrcset}
+        sizes={mobileSrc ? '100vw' : sizes}
         alt={alt}
         width={dimensions?.width ?? 1920}
         height={dimensions?.height ?? 1440}
         loading="eager"
-        decoding="sync"
+        decoding="async"
         fetchPriority="high"
         data-hero-lcp=""
         className="absolute inset-0 h-full w-full object-cover"
