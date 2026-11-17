@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
-import { CTA_COPY } from '@/lib/cta'
 import { getServicePageHref, type Service } from '@/lib/services'
 import ServiceIcon from '@/components/ui/ServiceIcon'
 
@@ -23,7 +22,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
         <p className="mt-2 text-sm leading-relaxed text-brand-muted">{service.shortDesc}</p>
       </div>
       <span className="link-cta-sm mt-auto">
-        {CTA_COPY.learnMore}{' '}
+        {service.name} details{' '}
         <ChevronRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
       </span>
     </Link>

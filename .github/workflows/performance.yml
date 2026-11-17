@@ -1,8 +1,10 @@
 name: Performance Budget Check
 
+# Run on every PR (including stacked bases) and allow manual re-runs.
+# Assertion floors stay in .lighthouserc.js — do not lower them for GHA flake.
 on:
   pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   lighthouse:

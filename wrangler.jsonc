@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "a1-property-services",
+  "account_id": "6972c532d902c84b1793316ed3497124",
   "main": "worker/index.js",
   "compatibility_date": "2025-07-01",
   "compatibility_flags": ["nodejs_compat"],

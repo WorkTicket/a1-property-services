@@ -65,16 +65,19 @@ function SliderPicture({
       }
     : undefined
 
+  // Cap srcset to the fallback display width so grid/cards do not advertise
+  // 1536–2560w candidates that waste bandwidth during homepage/gallery LCP.
+  const srcsetMax = width
   return (
     <picture
       className="absolute inset-0 block h-full w-full bg-neutral-200 [transform:translateZ(0)]"
       style={pictureStyle}
     >
-      <source srcSet={buildSrcset(src, 'avif')} sizes={sizes} type="image/avif" />
-      <source srcSet={buildSrcset(src, 'webp')} sizes={sizes} type="image/webp" />
+      <source srcSet={buildSrcset(src, 'avif', srcsetMax)} sizes={sizes} type="image/avif" />
+      <source srcSet={buildSrcset(src, 'webp', srcsetMax)} sizes={sizes} type="image/webp" />
       <img
         src={getVariantUrl(src, 'webp', width)}
-        srcSet={buildSrcset(src, 'webp')}
+        srcSet={buildSrcset(src, 'webp', srcsetMax)}
         sizes={sizes}
         alt={alt}
         width={dimensions?.width}

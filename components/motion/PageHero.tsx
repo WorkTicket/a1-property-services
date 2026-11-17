@@ -5,8 +5,8 @@ import HeroOverlay from '@/components/ui/HeroOverlay'
 import HeroTitle from '@/components/ui/HeroTitle'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 
-/** Cap srcset at 1536 — page heroes are ~50vh, not full-bleed 2560 masters. */
-const PAGE_HERO_MAX_WIDTH = 1536
+/** Cap srcset at 1024 — page heroes are ~50vh; keeps gallery/service LCP under LH budget. */
+const PAGE_HERO_MAX_WIDTH = 1024
 
 const heroSizeClasses = {
   // Use vh (not svh/dvh): dynamic viewport units can resize when browser chrome

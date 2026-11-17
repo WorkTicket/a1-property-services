@@ -73,7 +73,13 @@ if ((await page.locator('details summary').count()) > 0) {
 // --- Gallery ---
 await page.goto(`${base}/gallery/`, { waitUntil: 'domcontentloaded', timeout: 60000 })
 record('gallery filter aria-pressed', (await page.locator('button[aria-pressed="true"]').count()) > 0)
+// GalleryGrid defers mounting sliders until idle so the page hero can win LCP.
 const slider = page.locator('[role="slider"]').first()
+try {
+  await slider.waitFor({ state: 'attached', timeout: 5000 })
+} catch {
+  /* fall through — recorded below */
+}
 if (await slider.count()) {
   await slider.focus()
   const before = await slider.getAttribute('aria-valuenow')

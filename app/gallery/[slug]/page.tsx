@@ -152,7 +152,9 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                 <BeforeAfterSlider
                   featured
                   hint="Slide to compare"
-                  before={{ ...project.before, priority: true }}
+                  // Only the default-visible "after" frame is LCP; eager-loading
+                  // both frames doubled hero bandwidth on case-study pages.
+                  before={{ ...project.before, priority: false }}
                   after={{ ...project.after, priority: true }}
                   aspectClassName="aspect-[4/3] w-full rounded-none"
                   sizes={IMAGE_SIZES.galleryFeatured}

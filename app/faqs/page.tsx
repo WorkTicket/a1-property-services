@@ -91,7 +91,11 @@ export default function FaqsPage() {
       </section>
 
       {faqPageServices.map((service) => (
-        <section key={service.slug} id={service.slug} className="section bg-white even:bg-brand-stone">
+        <section
+          key={service.slug}
+          id={service.slug}
+          className="section faq-section-deferred bg-white even:bg-brand-stone"
+        >
           <div className="section-inner-narrow">
             <h2 className="section-heading">{service.name} FAQs</h2>
             <p className="stack-lead text-brand-body">

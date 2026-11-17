@@ -836,6 +836,12 @@
     }
   }
 
+  /* Skip layout/paint for off-screen FAQ blocks (148 items) while keeping HTML for SEO. */
+  .faq-section-deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
   .link-touch {
     @apply inline-flex min-h-[44px] items-center gap-2 py-2;
   }

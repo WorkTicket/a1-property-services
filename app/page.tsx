@@ -18,7 +18,7 @@ import { startedInYearPhrase } from '@/lib/years-in-business'
 import StatsBar from '@/components/sections/StatsBar'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import FaqAccordion from '@/components/ui/FaqAccordion'
-import ProjectPreviewGrid from '@/components/gallery/ProjectPreviewGrid'
+import LazyProjectPreviewGrid from '@/components/gallery/LazyProjectPreviewGrid'
 
 export const metadata: Metadata = generatePageMetadata({
   title: siteConfig.homeTitle,
@@ -122,7 +122,7 @@ export default function HomePage() {
           </FadeIn>
 
           <div className="stack-content">
-            <ProjectPreviewGrid projects={homepageGalleryPreview} columns={2} />
+            <LazyProjectPreviewGrid projects={homepageGalleryPreview} columns={2} />
           </div>
 
           <FadeIn className="stack-cta text-center sm:hidden" delay={0.1}>

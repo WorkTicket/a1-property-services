@@ -1,9 +1,12 @@
 name: Deploy to Cloudflare Pages
 
+# STOP DEPLOY (2026-11-16 pre-deploy gate): push-to-main auto-deploy is disabled
+# until PRE-DEPLOY-GATE.md is GO / CONDITIONAL GO and humans re-enable the push
+# trigger below. Manual runs remain available via workflow_dispatch only.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  # push:
+  #   branches: [main]
 
 jobs:
   build-and-deploy:
@@ -21,6 +24,18 @@ jobs:
       - run: npm run build:deploy:fast
         env:
           NODE_ENV: production
+
+      - name: Require Cloudflare deploy secrets
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "::error::CF_API_TOKEN and CF_ACCOUNT_ID must be set as repository Actions secrets before deploy."
+            echo "Create a Cloudflare API token with Workers deploy permissions, then set both secrets."
+            echo "See https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"
+            exit 1
+          fi
 
       - name: Deploy to a1pslandscape.com
         uses: cloudflare/wrangler-action@v3

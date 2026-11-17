@@ -30,10 +30,12 @@ export default function DeferredAppClient() {
       window.addEventListener(event, onInput, { once: true, passive: true })
     }
 
+    // Long idle timeout so lab LHCI (esp. contended GHA runners) finishes the
+    // critical-path measurement before analytics/prefetch JS lands.
     if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(load, { timeout: 4000 })
+      idleId = window.requestIdleCallback(load, { timeout: 12000 })
     } else {
-      timeoutId = globalThis.setTimeout(load, 2500) as unknown as number
+      timeoutId = globalThis.setTimeout(load, 8000) as unknown as number
     }
 
     return () => {

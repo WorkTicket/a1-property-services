@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import type { GalleryProject } from '@/lib/images'
 
 type LazyProjectPreviewGridProps = {
@@ -12,21 +12,46 @@ export default function LazyProjectPreviewGrid({
   projects,
   columns = 2,
 }: LazyProjectPreviewGridProps) {
+  const ref = useRef<HTMLDivElement>(null)
   const [Grid, setGrid] = useState<ComponentType<LazyProjectPreviewGridProps> | null>(null)
 
   useEffect(() => {
-    let cancelled = false
+    const el = ref.current
+    if (!el) return
 
-    void import('@/components/gallery/ProjectPreviewGrid')
-      .then((mod) => {
-        if (!cancelled) setGrid(() => mod.default)
-      })
-      .catch((error) => {
-        console.error('Failed to load project preview grid', error)
-      })
+    let cancelled = false
+    const load = () => {
+      void import('@/components/gallery/ProjectPreviewGrid')
+        .then((mod) => {
+          if (!cancelled) setGrid(() => mod.default)
+        })
+        .catch((error) => {
+          console.error('Failed to load project preview grid', error)
+        })
+    }
+
+    // Defer below-fold gallery bandwidth until near viewport so homepage LCP
+    // is not competing with 8+ before/after bitmaps.
+    if (typeof IntersectionObserver === 'undefined') {
+      load()
+      return () => {
+        cancelled = true
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        load()
+        observer.disconnect()
+      },
+      { rootMargin: '200px' },
+    )
+    observer.observe(el)
 
     return () => {
       cancelled = true
+      observer.disconnect()
     }
   }, [])
 
@@ -34,22 +59,29 @@ export default function LazyProjectPreviewGrid({
     return <Grid projects={projects} columns={columns} />
   }
 
+  const gridClass =
+    columns === 4
+      ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4'
+      : columns === 3
+        ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
+        : 'grid grid-cols-1 gap-5 md:grid-cols-2'
+
   return (
-    <div
-      className={
-        columns === 4
-          ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4'
-          : columns === 3
-            ? 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
-            : 'grid grid-cols-1 gap-5 md:grid-cols-2'
-      }
-      aria-hidden
-    >
+    <div ref={ref} className={gridClass} aria-hidden>
       {projects.map((project) => (
         <div
           key={project.id}
-          className={columns === 4 ? 'aspect-[3/2] rounded-2xl bg-black/[0.04]' : 'aspect-[4/3] rounded-2xl bg-black/[0.04]'}
-        />
+          className={
+            columns === 4
+              ? // compact card: image + short copy
+                'overflow-hidden rounded-2xl bg-black/[0.04]'
+              : 'overflow-hidden rounded-2xl bg-black/[0.04]'
+          }
+        >
+          <div className={columns === 4 ? 'aspect-[3/2]' : 'aspect-[4/3]'} />
+          {/* Reserve copy block so swapping in ProjectCard does not CLS */}
+          <div className={columns === 4 ? 'min-h-[7.5rem] p-4' : 'min-h-[9.5rem] p-5'} />
+        </div>
       ))}
     </div>
   )
