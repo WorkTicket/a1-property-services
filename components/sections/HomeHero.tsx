@@ -19,7 +19,7 @@ export default function HomeHero() {
         src={siteImages.homeHero}
         mobileSrc={siteImages.homeHeroMobile}
         sizes={IMAGE_SIZES.homeHero}
-        maxWidth={1920}
+        maxWidth={1280}
       />
 
       <section className="home-hero" data-page-hero>
@@ -30,7 +30,7 @@ export default function HomeHero() {
               mobileSrc={siteImages.homeHeroMobile}
               alt="Aerial view of Cedar Falls, Iowa"
               sizes={IMAGE_SIZES.homeHero}
-              maxWidth={1920}
+              maxWidth={1280}
             />
           </div>
           <HeroOverlay imageSrc={siteImages.homeHero} />

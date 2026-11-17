@@ -140,7 +140,7 @@ Screenshots / notes: store report `internal/live-site-verification-nov16.md` (br
 | 2 | GitHub Actions secret `CF_API_TOKEN` | Human | **Required** — agent cannot set (403); create Workers deploy token |
 | 3 | GitHub Actions secret `CF_ACCOUNT_ID` | Human | Value: `6972c532d902c84b1793316ed3497124` (also in `wrangler.jsonc`) |
 | 4 | One controlled **production** quote→inbox | Human | After deploy — confirm `a1propertyservices0219@gmail.com` / `coltondwehr@icloud.com` |
-| 5 | Tip Actions LHCI green on #13 | CI | In progress on `f9f9a47` (lab suite already passed locally) |
+| 5 | Tip Actions LHCI green on #13 | CI | Prior tip failed `/` 0.88 + `/faqs` 0.73 (font inject CLS ~0.43); fix: lab-gated fonts + FAQ `content-visibility` + LCP sync/decode |
 | 6 | Re-enable `push:` deploy trigger | Human | Only after successful manual deploy + quote check |
 
 ### Cleared since prior NO-GO
