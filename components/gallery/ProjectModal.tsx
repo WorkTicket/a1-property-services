@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { ArrowUpRight, MapPin, Phone, X } from 'lucide-react'
@@ -22,25 +22,69 @@ type ProjectModalProps = {
 export default function ProjectModal({ projectId, onClose }: ProjectModalProps) {
   const project = getGalleryProjectById(projectId)
   const hasSlider = Boolean(project?.before)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (project) trackGalleryView(project.title)
   }, [project])
 
   useEffect(() => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     document.body.dataset.mobileOverlay = 'true'
 
+    const main = document.getElementById('main-content')
+    const footer = document.querySelector('footer')
+    main?.setAttribute('inert', '')
+    footer?.setAttribute('inert', '')
+
+    const frame = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus()
+    })
+
+    function getFocusable() {
+      const root = dialogRef.current
+      if (!root) return [] as HTMLElement[]
+      return Array.from(
+        root.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.hasAttribute('disabled') && el.tabIndex !== -1)
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const items = getFocusable()
+      if (items.length === 0) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => {
+      window.cancelAnimationFrame(frame)
       document.body.style.overflow = previousOverflow
       delete document.body.dataset.mobileOverlay
+      main?.removeAttribute('inert')
+      footer?.removeAttribute('inert')
       window.removeEventListener('keydown', handleKeyDown)
+      const previous = previousFocusRef.current
+      if (previous && document.contains(previous)) previous.focus()
     }
   }, [onClose])
 
@@ -63,6 +107,7 @@ export default function ProjectModal({ projectId, onClose }: ProjectModalProps) 
       role="presentation"
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
@@ -101,6 +146,7 @@ export default function ProjectModal({ projectId, onClose }: ProjectModalProps) 
             <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-24 bg-gradient-to-b from-black/55 to-transparent" />
 
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               className="absolute z-30 flex h-12 w-12 min-h-12 min-w-12 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
@@ -110,7 +156,7 @@ export default function ProjectModal({ projectId, onClose }: ProjectModalProps) 
               }}
               aria-label="Close project"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
 
@@ -121,7 +167,7 @@ export default function ProjectModal({ projectId, onClose }: ProjectModalProps) 
                   {categoryLabel}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-muted">
-                  <MapPin className="h-3 w-3" />
+                  <MapPin className="h-3 w-3" aria-hidden />
                   {project.location}
                 </span>
               </div>

@@ -563,6 +563,8 @@ export default function Navbar() {
   useEffect(() => {
     const header = headerRef.current
     const sticky = document.querySelector<HTMLElement>('.sticky-cta-bar--fixed')
+    const main = document.getElementById('main-content')
+    const footer = document.querySelector('footer')
     if (!mobileOpen) {
       document.documentElement.style.removeProperty('overflow')
       document.body.style.removeProperty('overflow')
@@ -570,6 +572,8 @@ export default function Navbar() {
       document.body.removeAttribute('data-mobile-overlay')
       header?.style.removeProperty('padding-right')
       sticky?.style.removeProperty('padding-right')
+      main?.removeAttribute('inert')
+      footer?.removeAttribute('inert')
       return
     }
 
@@ -579,6 +583,8 @@ export default function Navbar() {
     document.body.style.paddingRight = gapPx
     document.body.style.overflow = 'hidden'
     document.body.setAttribute('data-mobile-overlay', 'true')
+    main?.setAttribute('inert', '')
+    footer?.setAttribute('inert', '')
     if (header) header.style.paddingRight = gapPx
     if (sticky) sticky.style.paddingRight = gapPx
 
@@ -589,6 +595,8 @@ export default function Navbar() {
       document.body.removeAttribute('data-mobile-overlay')
       header?.style.removeProperty('padding-right')
       sticky?.style.removeProperty('padding-right')
+      main?.removeAttribute('inert')
+      footer?.removeAttribute('inert')
     }
   }, [mobileOpen])
 
@@ -992,7 +1000,7 @@ export default function Navbar() {
                 type="button"
                 className={cn(
                   linkClass(isServicesActive || servicesOpen),
-                  '-mr-1 inline-flex h-8 w-7 items-center justify-center rounded-md',
+                  '-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-md',
                 )}
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
@@ -1055,7 +1063,7 @@ export default function Navbar() {
                 type="button"
                 className={cn(
                   linkClass(isLearnActive || learnOpen),
-                  '-mr-1 inline-flex h-8 w-7 items-center justify-center rounded-md',
+                  '-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-md',
                 )}
                 aria-expanded={learnOpen}
                 aria-haspopup="true"
@@ -1109,9 +1117,12 @@ export default function Navbar() {
             href={`tel:${siteConfig.phone}`}
             data-track-phone="Navbar Desktop"
             className="flex min-h-11 items-center gap-2 whitespace-nowrap text-[0.9375rem] font-semibold text-brand-gold-light transition-colors hover:text-white"
+            aria-label={`Call ${siteConfig.phoneDisplay}`}
           >
             <Phone size={15} className="shrink-0 text-brand-gold" aria-hidden />
-            <span className="hidden xl:inline">{siteConfig.phoneDisplay}</span>
+            <span className="hidden xl:inline" aria-hidden>
+              {siteConfig.phoneDisplay}
+            </span>
           </a>
           <Button href={quoteHref} size="sm" className="whitespace-nowrap" trackLabel="Navbar Quote">
             {CTA_COPY.quote}

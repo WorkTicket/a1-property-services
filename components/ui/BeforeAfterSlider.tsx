@@ -117,16 +117,29 @@ export default function BeforeAfterSlider({
   const hasMoved = useRef(false)
   const suppressActivate = useRef(false)
   const [hintVisible, setHintVisible] = useState(Boolean(hint))
+  const [sliderValue, setSliderValue] = useState(50)
+  const announcedValueRef = useRef(50)
 
   const applyPosition = useCallback((pct: number) => {
-    positionRef.current = pct
+    const next = Math.max(0, Math.min(100, pct))
+    positionRef.current = next
     const beforeLayer = beforeLayerRef.current
     const handle = handleRef.current
+    const container = containerRef.current
+    const rounded = Math.round(next)
     if (beforeLayer) {
-      beforeLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`
+      beforeLayer.style.clipPath = `inset(0 ${100 - next}% 0 0)`
     }
     if (handle) {
-      handle.style.left = `${pct}%`
+      handle.style.left = `${next}%`
+    }
+    if (container) {
+      container.setAttribute('aria-valuenow', String(rounded))
+      container.setAttribute('aria-valuetext', `${rounded} percent before`)
+    }
+    if (rounded !== announcedValueRef.current) {
+      announcedValueRef.current = rounded
+      setSliderValue(rounded)
     }
   }, [])
 
@@ -268,7 +281,8 @@ export default function BeforeAfterSlider({
           aria-label="Compare before and after"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={50}
+          aria-valuenow={sliderValue}
+          aria-valuetext={`${sliderValue} percent before`}
           tabIndex={0}
           className="ba-slider absolute inset-0 cursor-ew-resize touch-pan-y select-none"
           onPointerDown={handlePointerDown}
@@ -362,8 +376,8 @@ export default function BeforeAfterSlider({
               onActivate()
             }}
             className={cn(
-              'absolute z-30 inline-flex items-center gap-1.5 rounded-full bg-black/65 font-semibold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-black/80',
-              compact ? 'px-2.5 py-1 text-[10px]' : 'min-h-11 min-w-11 px-3.5 py-2 text-[11px]',
+              'absolute z-30 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-black/65 font-semibold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-black/80',
+              compact ? 'px-2.5 py-1 text-[10px]' : 'px-3.5 py-2 text-[11px]',
             )}
             style={{
               top: compact ? '0.45rem' : 'max(0.75rem, env(safe-area-inset-top, 0px))',

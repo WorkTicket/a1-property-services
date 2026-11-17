@@ -44,7 +44,7 @@ export default function EstimateSection({
             <ul className="stack-cta space-y-4">
               {bulletPoints.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-brand-body">
-                  <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" />
+                  <Check size={18} className="mt-0.5 shrink-0 text-brand-gold" aria-hidden />
                   {point}
                 </li>
               ))}
@@ -53,7 +53,7 @@ export default function EstimateSection({
               location={`Estimate ${formLocation}`}
               className="stack-cta inline-flex items-center gap-2 text-sm font-semibold text-brand-dark transition-colors hover:text-brand-gold"
             >
-              <Phone size={16} className="text-brand-gold" />
+              <Phone size={16} className="text-brand-gold" aria-hidden />
               Or call {siteConfig.phoneDisplay}
             </TrackPhoneLink>
           </FadeIn>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, type FieldErrors } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { markLeadSubmitted, trackFormSubmit, trackQuoteFormView, trackPhoneCall } from '@/lib/analytics'
@@ -63,6 +63,7 @@ export default function QuoteForm({
   const {
     register,
     handleSubmit,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<QuoteFormData>({
     resolver: zodResolver(quoteSchema),
@@ -80,6 +81,24 @@ export default function QuoteForm({
   useEffect(() => {
     trackQuoteFormView(formLocation)
   }, [formLocation])
+
+  const fieldErrorProps = (name: keyof QuoteFormData, errorId: string) => {
+    const message = errors[name]?.message
+    return {
+      'aria-invalid': message ? true : undefined,
+      'aria-describedby': message ? errorId : undefined,
+      'aria-required':
+        name === 'name' || name === 'phone' || name === 'city' || name === 'service'
+          ? true
+          : undefined,
+    } as const
+  }
+
+  const onInvalid = (formErrors: FieldErrors<QuoteFormData>) => {
+    const order: (keyof QuoteFormData)[] = ['name', 'phone', 'city', 'service', 'email', 'details']
+    const first = order.find((key) => formErrors[key])
+    if (first) setFocus(first)
+  }
 
   const onSubmit = async (data: QuoteFormData) => {
     setServerError('')
@@ -130,7 +149,12 @@ export default function QuoteForm({
   const errorClass = 'text-xs text-red-500 mt-1'
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+    <form
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
+      className="space-y-4"
+      noValidate
+      aria-busy={isSubmitting || undefined}
+    >
       <input
         type="text"
         {...register('_honey')}
@@ -163,8 +187,13 @@ export default function QuoteForm({
             className={inputClass}
             disabled={isSubmitting}
             {...register('name')}
+            {...fieldErrorProps('name', 'quote-name-error')}
           />
-          {errors.name && <p className={errorClass}>{errors.name.message}</p>}
+          {errors.name ? (
+            <p id="quote-name-error" className={errorClass} role="alert">
+              {errors.name.message}
+            </p>
+          ) : null}
         </div>
 
         <div>
@@ -179,8 +208,13 @@ export default function QuoteForm({
             className={inputClass}
             disabled={isSubmitting}
             {...register('phone')}
+            {...fieldErrorProps('phone', 'quote-phone-error')}
           />
-          {errors.phone && <p className={errorClass}>{errors.phone.message}</p>}
+          {errors.phone ? (
+            <p id="quote-phone-error" className={errorClass} role="alert">
+              {errors.phone.message}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -200,8 +234,13 @@ export default function QuoteForm({
             className={inputClass}
             disabled={isSubmitting}
             {...register('city')}
+            {...fieldErrorProps('city', 'quote-city-error')}
           />
-          {errors.city && <p className={errorClass}>{errors.city.message}</p>}
+          {errors.city ? (
+            <p id="quote-city-error" className={errorClass} role="alert">
+              {errors.city.message}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
@@ -218,6 +257,7 @@ export default function QuoteForm({
             className={inputClass}
             disabled={isSubmitting}
             {...register('service')}
+            {...fieldErrorProps('service', 'quote-service-error')}
           >
             <option value="">Select a service</option>
             {serviceOptions.map((s) => (
@@ -227,7 +267,11 @@ export default function QuoteForm({
             ))}
             <option value="other">Other</option>
           </select>
-          {errors.service && <p className={errorClass}>{errors.service.message}</p>}
+          {errors.service ? (
+            <p id="quote-service-error" className={errorClass} role="alert">
+              {errors.service.message}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
@@ -246,8 +290,13 @@ export default function QuoteForm({
                 className={inputClass}
                 disabled={isSubmitting}
                 {...register('city')}
+                {...fieldErrorProps('city', 'quote-city-error')}
               />
-              {errors.city && <p className={errorClass}>{errors.city.message}</p>}
+              {errors.city ? (
+                <p id="quote-city-error" className={errorClass} role="alert">
+                  {errors.city.message}
+                </p>
+              ) : null}
             </div>
 
             <div>
@@ -262,8 +311,13 @@ export default function QuoteForm({
                 className={inputClass}
                 disabled={isSubmitting}
                 {...register('email')}
+                {...fieldErrorProps('email', 'quote-email-error')}
               />
-              {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+              {errors.email ? (
+                <p id="quote-email-error" className={errorClass} role="alert">
+                  {errors.email.message}
+                </p>
+              ) : null}
             </div>
           </div>
 
@@ -295,6 +349,7 @@ export default function QuoteForm({
                 className={inputClass}
                 disabled={isSubmitting}
                 {...register('service')}
+                {...fieldErrorProps('service', 'quote-service-error')}
               >
                 <option value="">Select a service</option>
                 {serviceOptions.map((s) => (
@@ -304,7 +359,11 @@ export default function QuoteForm({
                 ))}
                 <option value="other">Other</option>
               </select>
-              {errors.service && <p className={errorClass}>{errors.service.message}</p>}
+              {errors.service ? (
+                <p id="quote-service-error" className={errorClass} role="alert">
+                  {errors.service.message}
+                </p>
+              ) : null}
             </div>
           )}
 
@@ -354,8 +413,13 @@ export default function QuoteForm({
                   className={inputClass}
                   disabled={isSubmitting}
                   {...register('email')}
+                  {...fieldErrorProps('email', 'quote-email-error')}
                 />
-                {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+                {errors.email ? (
+                  <p id="quote-email-error" className={errorClass} role="alert">
+                    {errors.email.message}
+                  </p>
+                ) : null}
               </div>
 
               <div>
@@ -393,7 +457,13 @@ export default function QuoteForm({
         </p>
       ) : null}
 
-      <Button type="submit" fullWidth className="justify-center" disabled={isSubmitting}>
+      <Button
+        type="submit"
+        fullWidth
+        className="justify-center"
+        disabled={isSubmitting}
+        aria-busy={isSubmitting || undefined}
+      >
         {isSubmitting ? 'Sending...' : CTA_COPY.quote}
       </Button>
 

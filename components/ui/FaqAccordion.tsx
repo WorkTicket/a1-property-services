@@ -23,6 +23,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
             className={cn(
               'flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-left font-semibold text-brand-dark',
               'marker:content-none [&::-webkit-details-marker]:hidden',
+              'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold',
             )}
           >
             {faq.q}
