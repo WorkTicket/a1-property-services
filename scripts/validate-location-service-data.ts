@@ -84,6 +84,26 @@ function validateCityServiceContentHonesty(): ArchitectureIssue[] {
           path: `/${city.slug}/${service.slug}`,
         })
       }
+
+      // Unsupported / investigate markets must not be framed as confirmed core coverage.
+      if (content.market.verificationStatus === 'investigate') {
+        const confirmedPatterns = [
+          /primary service area/i,
+          /core service area/i,
+          /we proudly serve all of .+, Iowa/i,
+          /guaranteed service in .+, Iowa/i,
+        ]
+        for (const pattern of confirmedPatterns) {
+          if (pattern.test(blob)) {
+            issues.push({
+              severity: 'error',
+              code: 'investigate_presented_as_confirmed',
+              message: `Investigative market ${city.slug}/${service.slug} matches confirmed-area pattern ${pattern}`,
+              path: `/${city.slug}/${service.slug}`,
+            })
+          }
+        }
+      }
     }
   }
 
