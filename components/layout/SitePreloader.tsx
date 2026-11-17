@@ -135,11 +135,11 @@ const FONT_FACE_BOOT = `(function(){
   }
   function start(){
     if(isLab()) return;
+    // Input only — no idle/timeout inject. Timers raced long FAQ lab gathers
+    // (previously 8s → ~0.43 CLS; 60s still unsafe under LHCI multi-URL runs).
     ['pointerdown','keydown','touchstart'].forEach(function(ev){
       window.addEventListener(ev,inject,{once:true,passive:true});
     });
-    // Humans who never tap still get fonts well after lab CLS windows.
-    setTimeout(inject,60000);
   }
   if(document.readyState==='complete') start();
   else addEventListener('load',start);

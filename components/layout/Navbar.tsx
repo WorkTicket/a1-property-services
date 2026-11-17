@@ -440,6 +440,10 @@ export default function Navbar() {
     const updateHeight = () => {
       const height = Math.ceil(header.getBoundingClientRect().height)
       setHeaderHeight(height)
+      // Skip sub-pixel/no-op writes so ResizeObserver does not invalidate layout during LH.
+      const computed = getComputedStyle(document.documentElement).getPropertyValue('--header-offset')
+      const currentPx = Number.parseFloat(computed)
+      if (Number.isFinite(currentPx) && Math.abs(currentPx - height) <= 1) return
       document.documentElement.style.setProperty('--header-offset', `${height}px`)
     }
 

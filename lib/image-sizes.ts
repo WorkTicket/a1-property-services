@@ -24,8 +24,8 @@ export const IMAGE_SIZES = {
   galleryPreview: '(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 48px), 592px',
   /** Project modal image pane (~half of max-w-5xl, 2x → 1440). */
   galleryModal: '(max-width: 1024px) 100vw, 720px',
-  /** Case-study slider matches the article column (max-w-3xl, 2x → 1536). */
-  galleryFeatured: '(max-width: 768px) 100vw, 768px',
+  /** Case-study slider sits in section-inner-narrow (max-w-3xl + padding). */
+  galleryFeatured: '(max-width: 768px) calc(100vw - 48px), 640px',
   /** Blog/learn list thumbnails (~11rem on desktop). */
   articleThumb: '(max-width: 768px) 100vw, 280px',
   fullWidth: '100vw',

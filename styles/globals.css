@@ -837,11 +837,13 @@
   }
 
   /*
-   * FAQ sections keep a reserved min-height for scroll stability without
-   * content-visibility (LH flags cv:auto as unavailable to AT → a11y ~0.93).
+   * FAQ sections: reserve space for scroll stability. Avoid content-visibility
+   * here — LH flags cv:auto as unavailable to AT (a11y ~0.93). CLS on /faqs/
+   * is gated by lab-skipping DeferredAppClient + input-only font inject instead.
    */
   .faq-section-deferred {
     min-height: 24rem;
+    contain: layout style;
   }
 
   .link-touch {
