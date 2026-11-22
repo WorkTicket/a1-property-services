@@ -5,7 +5,7 @@ export default function FooterSignature() {
     <span>
       Built by{' '}
       <Link
-        href="https://www.kinexisdigital.com/en"
+        href="https://www.kinexisdigital.com/"
         target="_blank"
         rel="noopener noreferrer"
         className="font-medium text-neutral-400 underline decoration-neutral-600 underline-offset-2 transition-colors hover:text-neutral-200 hover:decoration-neutral-200"
