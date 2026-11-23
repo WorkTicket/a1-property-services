@@ -349,6 +349,9 @@ export function getHardscapeFeatureHref(citySlug: string, featureSlug: string, l
   const serviceSlug = hardscapeCitySlugMap[featureSlug] ?? featureSlug
   const ranking = getLegacyLandingPageHref(serviceSlug) ?? legacyHref
   if (ranking) return ranking
+  if (EXPLORATORY_CITY_SLUGS.has(citySlug)) {
+    return `/services/${serviceSlug}`
+  }
   return `/${citySlug}/${serviceSlug}`
 }
 
