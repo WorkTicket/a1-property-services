@@ -27,7 +27,7 @@ Revisit after GSC page×query CSVs land in `docs/seo/baselines/`. No redirects i
 - [x] Consolidation batch 0 doc (zero redirects)
 - [x] Consolidation batch 1: exploratory city×service → `/services/{slug}` (see CONSOLIDATION-BATCH-1.md)
 - [ ] CF landscaping owner locked with GSC (still provisional)
-- [ ] Production SHA deploy + live route checks
+- [x] Production deploy — Worker Version `4af8c3d7-4d47-4727-ba0a-1fb81394c040` (commits `2505591` + `0263ebf`)
 
 ## Still blocked on you
 
