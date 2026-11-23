@@ -12,15 +12,17 @@ import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import LazyGoogleMap from '@/components/ui/LazyGoogleMap'
 
 export const metadata: Metadata = generatePageMetadata({
-    title: 'Request a Free Landscaping Quote',
-    description: 'Request a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We usually respond within 24 hours.',
+  title: 'Get a Free Quote',
+  description:
+    'Get a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We typically respond within 24 hours.',
   path: '/contact',
 })
 
 export default function ContactPage() {
   const pageSchema = webPageJsonLd({
-    name: 'Request a Free Landscaping Quote | A1 Property Services',
-    description: 'Request a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We usually respond within 24 hours.',
+    name: 'Get a Free Quote | A1 Property Services',
+    description:
+      'Get a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We typically respond within 24 hours.',
     path: '/contact',
     about: 'Contact Us',
   })
@@ -38,9 +40,9 @@ export default function ContactPage() {
                 '@type': 'ContactPage',
                 '@id': `${siteConfig.url}/contact#contactpage`,
                 url: `${siteConfig.url}/contact`,
-                name: 'Request a Free Landscaping Quote | A1 Property Services',
+                name: 'Get a Free Quote | A1 Property Services',
                 description:
-                  'Request a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We usually respond within 24 hours.',
+                  'Get a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We typically respond within 24 hours.',
                 mainEntity: {
                   ...localBusinessRef(),
                   telephone: siteConfig.phone,
@@ -68,8 +70,8 @@ export default function ContactPage() {
         imageSrc={siteImages.contactHero}
         imageAlt="Contact A1 Property Services"
         eyebrow="Get in Touch"
-        title="Request Your|Free Quote"
-        subtitle="Tell us about your project. We'll look it over and get back to you with a straight answer on price."
+        title="Get a|Free Quote"
+        subtitle="Tell us about your project. We typically respond within 24 hours with a clear next step on price and scheduling."
       />
 
       <section className="section bg-white">
@@ -79,7 +81,7 @@ export default function ContactPage() {
             <FadeIn direction="left">
               <h2 className="section-heading">Tell Us About Your Project</h2>
               <p className="stack-lead text-sm text-brand-body">
-                Fill out the form and we&rsquo;ll get back to you within 24 hours with a free quote.
+                Fill out the form and we typically respond within 24 hours with a free quote.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-brand-muted">

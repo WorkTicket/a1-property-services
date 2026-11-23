@@ -6,7 +6,7 @@ import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, how
 import { learnArticles, getLearnReadingTime, getRelatedLearnArticles } from '@/lib/learn'
 import { getLearnArticleImage } from '@/lib/content-images'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
-import { allServices } from '@/lib/services'
+import { allServices, getCityServicePageHref } from '@/lib/services'
 import { serviceFaqs } from '@/lib/services'
 import { getBlogsForLearn, getServicesForLearn, getCitiesForLearn } from '@/lib/internal-linking'
 import { cities } from '@/lib/cities'
@@ -245,7 +245,7 @@ export default async function LearnArticlePage({ params }: Props) {
                     slug: `${citySlug}-${service.slug}`,
                     title: `${service.name} in ${city.name}`,
                     excerpt: `${service.name} for homes and businesses in ${city.name}, Iowa`,
-                    url: `/${citySlug}/${service.slug}`,
+                    url: getCityServicePageHref(citySlug, service.slug),
                     relevance: 9,
                   }]
                 }),

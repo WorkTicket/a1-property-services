@@ -32,36 +32,37 @@ export const cities: City[] = [
       'Retaining walls, paver patios, lawn care, and hardscaping services for Cedar Falls, IA homeowners.',
     isCedarValley: true,
     heroEyebrow: 'Cedar Falls, Iowa · 50613',
-    heroTitle: 'Services in Cedar Falls|Walls, Patios & Lawns',
+    heroTitle: 'Cedar Falls Service Area|Browse Local Work',
     heroSubtitle:
-      'Browse the landscaping and hardscaping services we offer Cedar Falls, IA homeowners, then see our full company page for the complete picture.',
-    metaTitle: 'Cedar Falls, IA Landscaping | Walls & Patios',
+      'Browse services and neighborhoods we cover in Cedar Falls, then open a service or project page for scope, process, and quotes.',
+    metaTitle: 'Cedar Falls Service Area | Walls, Patios & Lawns',
     metaDescription:
-      'Cedar Falls, Iowa landscaping: retaining walls, paver patios, lawn care & hardscaping in Black Hawk County. Call (319) 464-1889.',
+      'Browse A1 services in Cedar Falls, IA: walls, patios, lawn care, and hardscaping by neighborhood. Free quote: (319) 464-1889.',
     metaKeywords: [
-      'cedar falls landscaping',
-      'cedar falls iowa landscaping',
-      'cedar falls landscaping services',
+      'cedar falls service area',
+      'landscaping services cedar falls',
       'retaining wall cedar falls',
       'paver patio cedar falls',
       'paver driveway cedar falls',
       'lawn care cedar falls iowa',
       'hardscaping cedar falls',
       'tree service cedar falls',
+      'college hill landscaping',
+      'north cedar landscaping',
       'black hawk county landscaping',
     ],
-    introHeading: 'What We Offer Cedar Falls Homeowners',
+    introHeading: 'Browse Services in Cedar Falls',
     introBody: [
-      'From this page you can jump into the specific services Cedar Falls, Iowa homeowners hire us for most: retaining walls on sloped lots, paver patios for the backyard, weekly lawn care, and more. Each service page covers how we build for Iowa winters and Black Hawk County soil.',
+      'This Cedar Falls hub is for coverage and browsing: jump into retaining walls on sloped lots, paver patios, weekly lawn care, snow removal, and more. Each linked page covers Iowa winters, Black Hawk County soil, and how to request a quote.',
     ],
     introBody2: [
-      'We\u2019re based here in Cedar Falls, so we know the clay, the drainage, and what grows in College Hill, North Cedar, and South Cedar Falls. For the full overview of our landscaping company (process, projects, and FAQs), visit our landscaping hub.',
+      'We are based in Cedar Falls and work College Hill, North Cedar, and South Cedar Falls regularly. For the hardscape and full-service hiring overview (process, projects, and FAQs), visit our landscaping services landing. For the company brand overview, start on the homepage.',
     ],
     servicesIntro:
-      'Pick a service below to learn how we handle it in Cedar Falls, or open our full landscaping hub for the complete company overview.',
+      'Pick a service below for Cedar Falls details, or open the landscaping services landing for the full hardscape and install menu.',
     uniqueContent: {
-      heading: 'Why Cedar Falls Homeowners Choose A1',
-      body: 'Cedar Falls has its own character, from the historic neighborhoods near the college to the newer builds on the north end. We\u2019ve worked in all of them. Our crews show up on time, talk straight, and don\u2019t leave until the job is done right. That\u2019s kept us busy here for over 15 years.',
+      heading: 'Cedar Falls Neighborhoods We Know',
+      body: 'Cedar Falls has its own character, from historic lots near the college to newer builds on the north end. We have worked across them. Use this page to find the right service for your street, then request a free quote. We typically respond within 24 hours.',
     },
     faqs: [
       {
@@ -97,13 +98,14 @@ export const cities: City[] = [
     heroEyebrow: 'Waterloo, Iowa · Black Hawk County',
     heroTitle: 'Waterloo, IA Landscaping|Local Crew',
     heroSubtitle:
-      'Full-service landscaping, hardscaping, and lawn care for Waterloo, Iowa homes and businesses.',
+      'Landscaping, hardscaping, and lawn care for Waterloo homes and businesses, with a clear path to a free local quote.',
     metaTitle: 'Landscaping Company in Waterloo, IA | A1 Property Services',
     metaDescription:
-      'Waterloo, IA landscaping: retaining walls, paver patios & lawn care in Black Hawk County. Free estimates: (319) 464-1889.',
+      'Waterloo, IA landscaping company: walls, paver patios, lawn care & commercial sites. Free quote: (319) 464-1889.',
     metaKeywords: [
       'landscaping waterloo ia',
       'waterloo landscaping',
+      'landscaping company waterloo',
       'waterloo landscaper',
       'landscaper waterloo iowa',
       'lawn care waterloo iowa',
@@ -112,18 +114,18 @@ export const cities: City[] = [
       'paver patio waterloo',
       'black hawk county landscaping',
     ],
-    introHeading: 'Waterloo Landscaping for Your Property',
+    introHeading: 'Waterloo Landscaping for Homes and Businesses',
     introBody: [
-      'Waterloo, Iowa yards come in all shapes. Older neighborhoods have big mature trees that need careful pruning. Newer developments need fresh plantings and layout. We handle both the same way we always have: show up, do the work, do it right: across downtown Waterloo, the Crossroads area, and residential streets throughout Black Hawk County.',
+      'Waterloo yards vary block by block. Older neighborhoods need careful tree and bed work under mature canopy. Newer developments need plantings, grade, and layout that fit the lot. We serve downtown Waterloo, the Crossroads corridor, and residential streets across Black Hawk County the same way: show up, price honestly, and build for Iowa clay and freeze-thaw.',
     ],
     introBody2: [
-      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, and seasonal lawn care in Waterloo, IA. Our crews are based a few minutes away in Cedar Falls, so we can get eyes on your Waterloo property fast.',
+      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, seasonal lawn care, and winter snow contracts in Waterloo, IA. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. For a deeper Waterloo overview, read our Waterloo landscaping services article, then request a free quote. We typically respond within 24 hours.',
     ],
     servicesIntro:
-      'Full landscaping and hardscaping services for Waterloo, Iowa homeowners and commercial properties.',
+      'Choose a Waterloo service below for local details, or call (319) 464-1889 for a free on-site quote.',
     uniqueContent: {
       heading: 'Reliable Landscaping Across Waterloo, Iowa',
-      body: 'Waterloo has real variety in its properties, and we like that. Tight lots near downtown, bigger suburban yards on the outskirts, commercial sites along the Crossroads corridor. Every job gets the same standard: proper base prep on hardscape, clean bed edges, and we keep you in the loop. If you searched for a Waterloo landscaper or lawn care in Waterloo, Iowa, you are in the right place.',
+      body: 'Tight lots near downtown, larger suburban yards, and commercial sites along the Crossroads corridor all need different access and scheduling. Hardscape gets proper base prep. Beds get clean edges. You stay in the loop. If you searched for a Waterloo landscaper or lawn care in Waterloo, Iowa, this hub is the right starting point for coverage and quotes.',
     },
     faqs: [
       {
@@ -700,6 +702,32 @@ const cityServicePageCopy: Record<string, CityServicePageCopy> = {
       'Lawn care in Cedar Falls is neighborhood work. College Hill lots sit under mature trees. North Cedar yards take more sun. South Cedar Falls clay holds water after a storm. We mow at Iowa height, aerate in fall, and time weed control so crabgrass does not own the lawn by July.',
       'This page is for Cedar Falls homes that want a local crew on a weekly route, not a one-size program copied from another city. Here we cover how we actually run mowing routes in 50613.',
       'Call (319) 464-1889 or request a quote. We will look at the grass you have, not a brochure mix, and tell you whether you need mowing only or a full-season program.',
+    ],
+  },
+  'cedar-falls/snow-removal': {
+    title: 'Snow Removal in Cedar Falls | Local Coverage',
+    description:
+      'Cedar Falls snow removal for driveways, walkways, and commercial lots. Seasonal contracts. For commercial quotes, see our main snow page. Call (319) 464-1889.',
+    heading: 'Snow Removal Coverage in Cedar Falls',
+    relatedHref: '/services/snow-removal',
+    relatedLabel: 'commercial snow removal quote path',
+    paragraphs: [
+      'This Cedar Falls page covers local snow and ice work for homes and businesses in 50613: driveways, walkways, entries, and parking areas on seasonal contracts.',
+      'Property managers pricing commercial lots, priority routes, and ice management should use our main commercial snow removal page for the quote checklist (address, site type, access, and opening requirements).',
+      'Call (319) 464-1889 or request a quote. We typically respond within 24 hours and will confirm route availability before the first storm.',
+    ],
+  },
+  'waterloo/snow-removal': {
+    title: 'Snow Removal in Waterloo, IA | Local Coverage',
+    description:
+      'Waterloo snow removal for driveways, walkways, and commercial lots. Seasonal contracts. Commercial quotes start on our main snow page. Call (319) 464-1889.',
+    heading: 'Snow Removal Coverage in Waterloo',
+    relatedHref: '/services/snow-removal',
+    relatedLabel: 'commercial snow removal quote path',
+    paragraphs: [
+      'This Waterloo page covers local winter clearing for downtown, Crossroads-area commercial sites, and residential streets across the city: driveways, walkways, entries, and parking areas on seasonal contracts.',
+      'For commercial snow removal scope, priority routing, and what to send for a property-manager quote, use the main snow removal service page. Keep this page for Waterloo coverage context.',
+      'Call (319) 464-1889 or request a quote. We typically respond within 24 hours so you can lock a contract before winter demand peaks.',
     ],
   },
 }

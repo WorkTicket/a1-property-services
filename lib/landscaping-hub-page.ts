@@ -17,26 +17,21 @@ export type HubRecentProject = {
 
 export const landscapingHubPage = {
   path: '/landscaping-services-in-cedar-falls',
-  title: 'Landscaping Cedar Falls, IA | Local Crew · Free Estimate',
+  title: 'Hardscape & Landscaping Services Cedar Falls, IA',
   description:
-    'Cedar Falls landscaping and hardscaping: retaining walls, custom patios, lawn care. Local crew for Cedar Falls and Waterloo, IA. Free estimate: (319) 464-1889.',
+    'Cedar Falls hardscape and landscaping services: retaining walls, paver patios, driveways, lawn care. Local crew. Free quote: (319) 464-1889.',
   keywords: [
-    'landscaping cedar falls',
-    'cedar falls landscaping',
-    'landscaper cedar falls',
-    'landscaping cedar falls ia',
-    'landscaping waterloo ia',
-    'black hawk county landscaping',
-    'landscape contractor cedar falls',
     'landscaping services cedar falls',
-    'lawn care cedar falls',
     'hardscaping cedar falls',
     'hardscape services cedar falls ia',
-    'cedar falls landscaper',
+    'landscape contractor cedar falls',
     'retaining wall cedar falls',
     'paver patio cedar falls',
     'paver driveway cedar falls',
     'water features cedar falls',
+    'lawn care cedar falls',
+    'landscaping cedar falls ia',
+    'black hawk county landscaping',
   ],
   ogImage: '/images/content-landscaping-cedar-falls.webp',
   ogImageAlt: 'Professional landscape installation by A1 Property Services',
@@ -46,13 +41,13 @@ export const landscapingHubPage = {
   contentImageAlt:
     'Professional landscaping installation by A1 Property Services',
   eyebrow: 'Cedar Falls, Iowa',
-  h1: 'Landscaping Cedar Falls, IA',
+  h1: 'Hardscape & Landscaping Services in Cedar Falls',
   heroHeading:
-    'The Cedar Falls landscaper for lawn care, hardscaping, and full landscape installs in Cedar Falls, Waterloo, and Black Hawk County.',
-  introHeading: 'A Local Crew That Knows Cedar Falls & Waterloo Yards',
+    'Hire A1 for retaining walls, paver patios, driveways, lawn care, and full installs built for Cedar Falls, Waterloo, and Black Hawk County.',
+  introHeading: 'Hardscape and Full-Service Landscaping Menu',
   introParagraphs: [
-    'A1 Property Services is the Cedar Falls landscaping company homeowners hire for lawn care, retaining walls, custom patios, and full installs. We are locally owned in Cedar Falls, Iowa (50613) and work across Waterloo and Black Hawk County.',
-    'We plan every project around Iowa clay, freeze-thaw, and how water moves across Black Hawk County lots, from College Hill and North Cedar in Cedar Falls to downtown Waterloo and the Crossroads area. Licensed, insured, and rated 5 stars by local customers.',
+    'This page is the hiring menu for Cedar Falls hardscape and landscaping services: retaining walls, custom patios, paver driveways, water features, lawn care, and full installs. We are locally owned in Cedar Falls, Iowa (50613) and work across Waterloo and Black Hawk County.',
+    'We plan every project around Iowa clay, freeze-thaw, and how water moves across Black Hawk County lots, from College Hill and North Cedar in Cedar Falls to downtown Waterloo and the Crossroads area. Licensed, insured, and rated 5 stars by local customers. Browse the city service hub for coverage links, or the homepage for the company overview.',
   ],
   coreServicesHeading: 'Hardscape & Landscape Services',
   coreServicesIntro:
@@ -68,7 +63,7 @@ export const landscapingHubPage = {
       title: 'Retaining Wall: Hillside',
       description:
         'Block retaining wall with gravel backfill and drain tile on a sloped lot that was washing out after spring thaws.',
-      href: '/retaining-wall-in-cedar-falls',
+      href: '/gallery/hillside-retaining-wall-cedar-falls',
       image: '/images/wall-after-1.webp',
       imageAlt: 'Retaining wall installation on a hillside',
     },
@@ -76,7 +71,7 @@ export const landscapingHubPage = {
       title: 'Paver Patio: Backyard',
       description:
         'Custom paver patio with steps and outdoor living space: compacted base and edge restraint built for Iowa freeze-thaw.',
-      href: '/paver-patio-installation',
+      href: '/gallery/raised-paver-patio-cedar-falls',
       image: '/images/patio-after-2.webp',
       imageAlt: 'Paver patio installation in a backyard',
     },
@@ -167,9 +162,9 @@ export const landscapingHubPage = {
     {
       heading: 'Snow Removal',
       serviceHref: '/services/snow-removal',
-      serviceLinkLabel: 'snow removal',
+      serviceLinkLabel: 'commercial snow removal',
       paragraphs: [
-        'Commercial plowing, sidewalk clearing, and ice management with priority response plans for Cedar Falls and Waterloo businesses.',
+        'Commercial plowing, sidewalk clearing, and ice management with priority response plans for Cedar Falls and Waterloo businesses. Property managers: use the snow service page for the commercial quote checklist.',
       ],
     },
     {
@@ -227,7 +222,7 @@ export const landscapingHubPage = {
     {
       question: 'How do I get a quote for my project or maintenance plan?',
       answer:
-        'Call (319) 464-1889 or request a quote online. We assess your property and provide a detailed, transparent estimate, usually within 24 hours.',
+        'Call (319) 464-1889 or request a quote online. We assess your property and provide a detailed, transparent estimate. We typically respond within 24 hours.',
     },
   ],
   faqHeading: 'Frequently Asked Questions',

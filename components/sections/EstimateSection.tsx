@@ -27,7 +27,8 @@ const DEFAULT_BULLETS = [
 export default function EstimateSection({
   formLocation,
   heading = 'Want a Quote on Your Project?',
-  description = "Tell us about your project and we'll get back to you within 24 hours with honest, upfront pricing.",
+  description =
+    'Tell us about your project. We typically respond within 24 hours with honest, upfront pricing.',
   defaultService = '',
   defaultCity = '',
   bulletPoints = DEFAULT_BULLETS,

@@ -473,7 +473,7 @@ export default function QuoteForm({
       </Button>
 
       <p className={`text-center text-xs ${isDark ? 'text-white/60' : 'text-brand-subtle'}`}>
-        No spam. We&rsquo;ll respond within 1 business day.
+        No spam. We typically respond within 24 hours.
       </p>
     </form>
   )

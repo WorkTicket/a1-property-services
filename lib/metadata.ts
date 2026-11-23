@@ -205,38 +205,43 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'snow-removal': {
-    title: 'Cedar Falls Snow Removal | Seasonal Contracts',
+    title: 'Commercial Snow Removal Cedar Falls | Seasonal Contracts',
     description:
-      'Cedar Falls snow removal with driveway plowing, walkway clearing & ice treatment. Seasonal contracts for homes & businesses. Call (319) 464-1889.',
-    h1: 'Snow Removal in Cedar Falls',
+      'Commercial snow removal in Cedar Falls & Waterloo, IA: parking lots, entries, walkways & ice treatment on seasonal contracts. Call (319) 464-1889.',
+    h1: 'Commercial Snow Removal in Cedar Falls',
     keywords: [
+      'commercial snow removal cedar falls',
+      'commercial snow plowing cedar falls',
+      'commercial snow removal cedar valley',
       'snow removal cedar falls',
       'cedar falls snow removal',
       'snow plowing cedar falls',
       'driveway plowing cedar falls',
+      'commercial snow removal waterloo ia',
     ],
   },
   'landscape-design': {
-    title: 'Landscape Design in Cedar Falls',
+    title: 'Landscape Design Cedar Falls | Design-Build Plans',
     description:
-      'Professional landscape design in Cedar Falls, IA. Custom plans built around your property and Iowa growing conditions. Free estimates.',
+      'Landscape design in Cedar Falls & Cedar Valley: scaled plans, Iowa plant lists, and phased builds. Free design consult: (319) 464-1889.',
     h1: 'Landscape Design in Cedar Falls',
     keywords: [
       'landscape design cedar falls',
+      'landscape design build cedar valley',
       'landscape designer cedar falls ia',
-      'landscape design cedar valley',
       'yard design cedar falls',
     ],
   },
   'drainage': {
-    title: 'Drainage Solutions in Cedar Falls',
+    title: 'Yard Drainage Contractor Cedar Falls, IA',
     description:
-      'Drainage solutions in Cedar Falls, IA. French drains, yard grading, and surface drainage for Iowa properties. Free estimates.',
-    h1: 'Drainage Solutions in Cedar Falls',
+      'Yard drainage in Cedar Falls, IA: French drains, grading, and surface drainage for Iowa clay. Free estimate: (319) 464-1889.',
+    h1: 'Yard Drainage Solutions in Cedar Falls',
     keywords: [
+      'yard drainage cedar falls',
+      'landscape drainage contractor cedar falls',
       'drainage solutions cedar falls',
       'french drain cedar falls',
-      'yard drainage cedar falls',
       'grading cedar falls',
     ],
   },
@@ -313,15 +318,16 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'commercial-landscaping': {
-    title: 'Commercial Landscaping in Cedar Falls',
+    title: 'Commercial Landscaping Cedar Falls | Grounds Maintenance',
     description:
-      'Commercial landscaping in Cedar Falls, IA. Landscape maintenance, snow removal, and hardscape for businesses. Free estimates.',
+      'Commercial landscaping in Cedar Falls & Waterloo, IA: mowing, bed care, and seasonal grounds maintenance. Winter snow is quoted separately. Call (319) 464-1889.',
     h1: 'Commercial Landscaping in Cedar Falls',
     keywords: [
       'commercial landscaping cedar falls',
+      'commercial landscape maintenance cedar valley',
       'commercial lawn care cedar falls',
-      'commercial snow removal cedar falls',
       'business landscaping cedar falls',
+      'commercial grounds maintenance waterloo',
     ],
   },
   'residential-landscaping': {

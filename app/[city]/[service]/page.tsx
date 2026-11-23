@@ -5,7 +5,7 @@ import { Phone, MapPin, Images } from 'lucide-react'
 import { cities, getCityBySlug } from '@/lib/cities'
 import { allServices, getCityServicePageHref, getLegacyLandingPageHref, getServiceBySlug, getServiceDetailContent, serviceFaqs } from '@/lib/services'
 import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, siteConfig, serviceSeoOverrides, webPageJsonLd, organizationRef, howToJsonLd } from '@/lib/metadata'
-import { buildCityServiceSeoFields } from '@/lib/location-service-registry'
+import { buildCityServiceSeoFields, isLiveCityServiceRoute } from '@/lib/location-service-registry'
 import { buildCityServicePageContent } from '@/lib/city-service-content'
 // serviceSeoOverrides supply keywords only — never descriptions (avoids /services vs /city meta clones).
 import { CTA_COPY } from '@/lib/cta'
@@ -31,7 +31,7 @@ export async function generateStaticParams() {
   const params: { city: string; service: string }[] = []
   for (const city of cities) {
     for (const service of allServices) {
-      if (getLegacyLandingPageHref(service.slug)) continue
+      if (!isLiveCityServiceRoute(city.slug, service.slug)) continue
       params.push({ city: city.slug, service: service.slug })
     }
   }
@@ -43,8 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = getCityBySlug(citySlug)
   const service = getServiceBySlug(serviceSlug)
   if (!city || !service) return {}
-  // Ranking-consolidated services should not generate this route (generateStaticParams skips them).
-  if (getLegacyLandingPageHref(service.slug)) return {}
+  // Ranking / exploratory consolidations should not generate this route.
+  if (!isLiveCityServiceRoute(city.slug, service.slug)) return {}
 
   // Metadata bound to route city+service; never clone /services/{slug} override descriptions.
   const seo = serviceSeoOverrides[service.slug]
@@ -64,6 +64,7 @@ export default async function CityServicePage({ params }: Props) {
   const city = getCityBySlug(citySlug)
   const service = getServiceBySlug(serviceSlug)
   if (!city || !service) notFound()
+  if (!isLiveCityServiceRoute(city.slug, service.slug)) notFound()
 
   const content = buildCityServicePageContent(city, service)
   const { problems, processSteps, benefits, equipment, materials, comparisonMeta } = getServiceDetailContent(service.slug)
@@ -347,7 +348,7 @@ export default async function CityServicePage({ params }: Props) {
       <EstimateSection
         formLocation={`${city.name} ${service.name}`}
         heading={`${service.name} Quote in ${city.name}`}
-        description={`Tell us about your ${service.name.toLowerCase()} project in ${city.name}. We'll get back within 24 hours with clear pricing.`}
+        description={`Tell us about your ${service.name.toLowerCase()} project in ${city.name}. We typically respond within 24 hours with clear pricing.`}
         defaultService={service.slug}
         defaultCity={city.name}
         bulletPoints={[
@@ -359,7 +360,7 @@ export default async function CityServicePage({ params }: Props) {
 
       <CtaBanner
         title={`Need ${service.name.toLowerCase()} in ${city.name}?`}
-        description="Call or request a quote. We usually get back within 24 hours."
+        description="Call or request a quote. We typically respond within 24 hours."
         quoteHref="#estimate"
       />
     </>

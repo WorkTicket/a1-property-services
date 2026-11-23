@@ -10,6 +10,7 @@ import { allServices, getLegacyLandingPageHref } from '../lib/services'
 import {
   buildCityServiceSeoFields,
   buildServicePageSeoFields,
+  isLiveCityServiceRoute,
 } from '../lib/location-service-registry'
 import {
   serviceSeoOverrides,
@@ -64,6 +65,7 @@ for (const service of allServices) {
   }
 
   for (const city of cities) {
+    if (!isLiveCityServiceRoute(city.slug, service.slug)) continue
     const cityFields = buildCityServiceSeoFields(city.slug, service.slug)
 
     if (cityFields.description === serviceDesc) {

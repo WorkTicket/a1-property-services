@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/metadata'
 import { allServices, getLegacyLandingPageHref } from '@/lib/services'
 import { cities } from '@/lib/cities'
 import { projectCaseStudies } from '@/lib/project-case-studies'
-import { getCityMarket } from '@/lib/location-service-registry'
+import { isLiveCityServiceRoute } from '@/lib/location-service-registry'
 import { getCitiesByMarketTier } from '@/lib/internal-linking'
 
 /** Paths that must never appear in sitemap.xml (noindex / utility / consolidated). */
@@ -55,7 +55,7 @@ export function getAllSiteUrls(): string[] {
   const programmaticUrls: string[] = []
   for (const city of cities) {
     for (const service of allServices) {
-      if (getLegacyLandingPageHref(service.slug)) continue
+      if (!isLiveCityServiceRoute(city.slug, service.slug)) continue
       programmaticUrls.push(`${base}/${city.slug}/${service.slug}`)
     }
   }
@@ -161,23 +161,17 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
     })),
   }
 
-  // Prefer listing city×service for core markets first in the HTML map.
-  const orderedCities = [...coreCities, ...exploratoryCities]
-  const cityServices: SiteMapGroup[] = orderedCities.map((city) => {
-    const tier = getCityMarket(city.slug)?.marketTier
-    return {
-      heading:
-        tier === 'exploratory'
-          ? `Services in ${city.name} (case-by-case market)`
-          : `Services in ${city.name}`,
-      links: allServices
-        .filter((service) => !getLegacyLandingPageHref(service.slug))
-        .map((service) => ({
-          name: `${service.name} in ${city.name}`,
-          href: `/${city.slug}/${service.slug}`,
-        })),
-    }
-  })
+  // Core markets keep city×service URLs. Exploratory hubs link to service canonicals
+  // (city×service pages are 301'd; city hubs remain live).
+  const cityServices: SiteMapGroup[] = coreCities.map((city) => ({
+    heading: `Services in ${city.name}`,
+    links: allServices
+      .filter((service) => isLiveCityServiceRoute(city.slug, service.slug))
+      .map((service) => ({
+        name: `${service.name} in ${city.name}`,
+        href: `/${city.slug}/${service.slug}`,
+      })),
+  }))
 
   return [
     core,

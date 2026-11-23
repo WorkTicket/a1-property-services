@@ -425,7 +425,7 @@ export default async function CityPage({ params }: Props) {
       <EstimateSection
         formLocation={`City ${city.name}`}
         heading={`Free Landscaping Quote in ${city.name}`}
-        description={`Tell us about your ${city.name} project. We'll get back within 24 hours with honest pricing.`}
+        description={`Tell us about your ${city.name} project. We typically respond within 24 hours with honest pricing.`}
         defaultCity={city.name}
         bulletPoints={[
           `Free on-site estimates in ${city.name}`,
@@ -437,7 +437,7 @@ export default async function CityPage({ params }: Props) {
       <CtaBanner
         eyebrow="Get Started"
         title={`Got a ${city.name} project in mind?`}
-        description="Call or send a few details. We usually get back within 24 hours."
+        description="Call or send a few details. We typically respond within 24 hours."
         animated
         quoteHref="#estimate"
       />

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { Phone, Shield, MapPin, Star } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import FadeIn from '@/components/motion/FadeIn'
@@ -12,6 +13,8 @@ type ServiceIntroSectionProps = {
   extendedParagraphs?: ReactNode[]
   imageSrc: string
   imageAlt: string
+  relatedBlogHref?: string
+  relatedBlogLabel?: string
 }
 
 export default function ServiceIntroSection({
@@ -20,6 +23,8 @@ export default function ServiceIntroSection({
   extendedParagraphs,
   imageSrc,
   imageAlt,
+  relatedBlogHref,
+  relatedBlogLabel,
 }: ServiceIntroSectionProps) {
   return (
     <section className="section bg-white">
@@ -52,6 +57,19 @@ export default function ServiceIntroSection({
                   </p>
                 ))}
               </div>
+            ) : null}
+
+            {relatedBlogHref && relatedBlogLabel ? (
+              <p className="stack-cta text-sm text-brand-body">
+                Prefer to read first?{' '}
+                <Link
+                  href={relatedBlogHref}
+                  className="font-semibold text-brand-green-800 underline-offset-2 hover:text-brand-gold hover:underline"
+                >
+                  {relatedBlogLabel}
+                </Link>
+                .
+              </p>
             ) : null}
 
             <div className="stack-content grid gap-3 sm:flex sm:flex-wrap">

@@ -11,6 +11,7 @@ import {
 import { cities } from '../lib/cities'
 import { allServices, getLegacyLandingPageHref } from '../lib/services'
 import { buildCityServicePageContent } from '../lib/city-service-content'
+import { isLiveCityServiceRoute } from '../lib/location-service-registry'
 
 function validateCityServiceContentHonesty(): ArchitectureIssue[] {
   const issues: ArchitectureIssue[] = []
@@ -24,7 +25,7 @@ function validateCityServiceContentHonesty(): ArchitectureIssue[] {
 
   for (const city of cities) {
     for (const service of allServices) {
-      if (getLegacyLandingPageHref(service.slug)) continue
+      if (!isLiveCityServiceRoute(city.slug, service.slug)) continue
       const content = buildCityServicePageContent(city, service)
       const blob = [
         ...content.introParagraphs,

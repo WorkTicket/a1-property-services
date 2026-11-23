@@ -257,6 +257,23 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
                   ))}
                 </div>
               ) : null}
+              {section.resourceLinks && section.resourceLinks.length > 0 ? (
+                <ul className="mt-6 space-y-3">
+                  {section.resourceLinks.map((resource) => (
+                    <li key={resource.href}>
+                      <Link
+                        href={resource.href}
+                        className="font-semibold text-brand-green-800 underline-offset-2 hover:text-brand-gold hover:underline"
+                      >
+                        {resource.label}
+                      </Link>
+                      {resource.description ? (
+                        <p className="mt-1 text-sm text-brand-body">{resource.description}</p>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {section.showCta ? (
                 <div className="mt-8">
                   <Button href="#estimate">

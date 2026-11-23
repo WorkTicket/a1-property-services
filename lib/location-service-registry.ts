@@ -148,7 +148,11 @@ export const CITY_MARKET_REGISTRY: Record<string, CityMarketRecord> = {
 }
 
 /** Services offered company-wide (all current allServices). Override per city only when restricting. */
-export type ServiceAvailability = 'available' | 'ranking_consolidated' | 'unavailable'
+export type ServiceAvailability =
+  | 'available'
+  | 'ranking_consolidated'
+  | 'exploratory_consolidated'
+  | 'unavailable'
 
 export function getCityMarket(slug: string): CityMarketRecord | undefined {
   return CITY_MARKET_REGISTRY[slug]
@@ -171,10 +175,16 @@ export function isDynamicCityServiceRoute(serviceSlug: string): boolean {
   return !getLegacyLandingPageHref(serviceSlug)
 }
 
+/** True when /{city}/{service} is still generated (not ranking or exploratory consolidated). */
+export function isLiveCityServiceRoute(citySlug: string, serviceSlug: string): boolean {
+  return getServiceAvailability(citySlug, serviceSlug) === 'available'
+}
+
 export function getServiceAvailability(citySlug: string, serviceSlug: string): ServiceAvailability {
   if (!getCityBySlug(citySlug)) return 'unavailable'
   if (!getServiceBySlug(serviceSlug)) return 'unavailable'
   if (getLegacyLandingPageHref(serviceSlug)) return 'ranking_consolidated'
+  if (getCityMarket(citySlug)?.marketTier === 'exploratory') return 'exploratory_consolidated'
   return 'available'
 }
 
@@ -539,6 +549,14 @@ export function validateLocationServiceArchitecture(): ArchitectureIssue[] {
           path: `/${city.slug}/${service.slug}`,
         })
       }
+      if (getCityMarket(city.slug)?.marketTier === 'exploratory') {
+        issues.push({
+          severity: 'error',
+          code: 'authored_copy_on_exploratory_consolidated',
+          message: `Authored copy for ${city.slug}/${service.slug} but exploratory city×service routes are consolidated to /services/${service.slug}`,
+          path: `/${city.slug}/${service.slug}`,
+        })
+      }
       // Authored local copy must mention the city name in title or heading
       const blob = `${copy.title} ${copy.heading} ${copy.paragraphs.join(' ')}`
       if (!blob.includes(city.name)) {
@@ -605,7 +623,7 @@ export function validateLocationServiceArchitecture(): ArchitectureIssue[] {
     }
   }
 
-  // 7) Dynamic route matrix integrity: every available city×service combo is addressable
+  // 7) Dynamic route matrix integrity: live routes must be available; consolidated tiers are expected
   for (const city of cities) {
     for (const service of allServices) {
       const availability = getServiceAvailability(city.slug, service.slug)
@@ -630,7 +648,7 @@ export function validateLocationServiceArchitecture(): ArchitectureIssue[] {
       continue
     }
     for (const city of cities) {
-      if (!isDynamicCityServiceRoute(service.slug)) continue
+      if (!isLiveCityServiceRoute(city.slug, service.slug)) continue
       const cityFields = buildCityServiceSeoFields(city.slug, service.slug)
       if (cityFields.description === serviceFields.description) {
         issues.push({

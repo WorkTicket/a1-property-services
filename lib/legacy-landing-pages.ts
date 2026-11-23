@@ -3,6 +3,12 @@ export type LegacyLandingSubsection = {
   paragraphs: string[]
 }
 
+export type LegacyLandingResourceLink = {
+  href: string
+  label: string
+  description?: string
+}
+
 export type LegacyLandingSection = {
   heading: string
   paragraphs: string[]
@@ -10,6 +16,8 @@ export type LegacyLandingSection = {
   bullets?: string[]
   bulletsIntro?: string
   subsections?: LegacyLandingSubsection[]
+  /** Internal next-step links rendered as a compact list under the section. */
+  resourceLinks?: LegacyLandingResourceLink[]
   showCta?: boolean
 }
 
@@ -111,6 +119,50 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
           'Complementary planting beds, steps, and hardscape (including paver patios and paver driveways) can be added so the wall reads as part of the landscape, not a standalone barrier.',
         ],
       },
+      {
+        heading: 'What Drives Your Retaining Wall Estimate',
+        paragraphs: [
+          'We quote after walking the slope. Photos help for a first conversation, but Iowa clay, access, and drainage decide the number. Installation and replacement both start with the same estimate factors when the existing wall has failed.',
+        ],
+        bulletsIntro: 'Bring these details when you request a quote:',
+        bullets: [
+          'Wall height and length, plus whether the face is exposed or buried',
+          'Site access for machines versus wheelbarrow-only side yards',
+          'Drainage paths, downspouts, and where water should outlet',
+          'Material preference: segmental block standard, or natural stone as a premium face',
+          'Whether an existing timber or failing wall needs removal first',
+          'Permit or engineering needs if height or property lines may trigger city review',
+        ],
+        paragraphsAfter: [
+          'Replacement of a rotting timber wall is quoted as removal plus a new drained segmental (or stone) wall, not a patch. We do not rebuild timber.',
+        ],
+        showCta: true,
+      },
+      {
+        heading: 'Local Proof and Cost Planning',
+        paragraphs: [
+          'Hiring intent belongs on this page: design, drainage, materials, and a clear path to an on-site estimate in Cedar Falls, Waterloo, and Black Hawk County. Budget questions belong on the cost guide. Real job photos and constraints belong on the project pages.',
+          'Start with a Cedar Falls hillside wall that needed a compacted base, drain tile, and a patio-ready landing above the cut. Then use the cost guide for height, materials, access, and permit factors before you request a quote. We connect install, pricing education, and proof so you are not guessing from a stock photo.',
+        ],
+        resourceLinks: [
+          {
+            href: '/gallery/hillside-retaining-wall-cedar-falls',
+            label: 'Hillside retaining wall project in Cedar Falls',
+            description: 'Steep bank rebuilt with segmental block, drain tile, and a usable landing.',
+          },
+          {
+            href: '/blog/retaining-wall-cost-cedar-falls',
+            label: 'Retaining wall cost guide for Cedar Falls',
+            description: 'What drives price: height, materials, access, drainage, and when engineering matters.',
+          },
+          {
+            href: '/gallery',
+            label: 'More hardscape projects',
+            description: 'Browse additional walls and related outdoor work.',
+          },
+        ],
+        showCta: true,
+      },
     ],
     closingCopy:
       'Ready for a retaining wall that holds through Iowa winters? Request a free on-site quote and we will walk your slope with you.',
@@ -200,6 +252,30 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
           'Local patios need more than pretty pavers. Proper excavation, compacted base, and drainage design prevent sinking, heaving, and joint failure through freeze-thaw cycles.',
           'We serve Cedar Falls, Waterloo, and Black Hawk County homeowners with outdoor living spaces that add usable square footage and lasting curb appeal. Pair a patio with a retaining wall, a matching paver driveway, or full landscaping when you are ready to do more than one surface.',
         ],
+      },
+      {
+        heading: 'Local Proof and Patio Cost Planning',
+        paragraphs: [
+          'This page owns hiring for paver patio installation in Cedar Falls. Budget ranges and finish tradeoffs belong on the patio cost guide. A raised patio with a retaining edge shows how grade, drainage, and steps work together on a real local lot.',
+        ],
+        resourceLinks: [
+          {
+            href: '/gallery/raised-paver-patio-cedar-falls',
+            label: 'Raised paver patio project in Cedar Falls',
+            description: 'Sloped yard turned into a level patio with retaining edge and stone steps.',
+          },
+          {
+            href: '/blog/patio-cost-guide-cedar-falls',
+            label: 'Paver patio cost guide for Cedar Falls',
+            description: 'Base prep, drainage, size, materials, and what changes the number.',
+          },
+          {
+            href: '/blog/paver-patio-installation-cedar-falls',
+            label: 'Patio installation planning guide',
+            description: 'Process and timeline education that supports this hiring page.',
+          },
+        ],
+        showCta: true,
       },
     ],
     closingCopy:
@@ -368,6 +444,30 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
         paragraphsAfter: [
           'Most residential paver driveway projects take one to three weeks depending on size, pattern, and demolition. We give you a clear timeline during the free estimate. Planning a retaining wall, matching patio, or full landscaping at the same time? We will sequence the work so grades and drainage tie together.',
         ],
+      },
+      {
+        heading: 'Local Proof and Driveway Cost Planning',
+        paragraphs: [
+          'This page owns hiring for paver driveway installation in Cedar Falls. Budget intent belongs on the driveway cost guide. Replacement projects show what a vehicle-depth base looks like when cracked concrete or worn asphalt comes out.',
+        ],
+        resourceLinks: [
+          {
+            href: '/gallery/paver-driveway-replacement-cedar-falls',
+            label: 'Paver driveway replacement project in Cedar Falls',
+            description: 'Failed concrete replaced with a bordered paver drive built for Iowa winters.',
+          },
+          {
+            href: '/blog/paver-driveway-cost-cedar-falls',
+            label: 'Paver driveway cost guide for Cedar Falls',
+            description: 'Why driveway base depth differs from a patio and what moves the bid.',
+          },
+          {
+            href: '/gallery/herringbone-brick-paver-driveway-cedar-falls',
+            label: 'Herringbone brick paver driveway project',
+            description: 'Asphalt removed and rebuilt in a locking herringbone pattern.',
+          },
+        ],
+        showCta: true,
       },
     ],
     closingCopy:

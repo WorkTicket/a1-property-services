@@ -159,6 +159,20 @@ export default async function ServicePage({ params }: Props) {
         extendedParagraphs={extended?.paragraphs.map((p) => contentLinks(p))}
         imageSrc={contentImage ?? heroImage ?? ''}
         imageAlt={contentImageAlt ?? heroImageAlt}
+        relatedBlogHref={extended?.relatedBlogSlug ? `/blog/${extended.relatedBlogSlug}` : undefined}
+        relatedBlogLabel={
+          extended?.relatedBlogSlug === 'commercial-snow-removal-cedar-falls'
+            ? 'Commercial snow removal buying guide'
+            : extended?.relatedBlogSlug === 'retaining-wall-cost-cedar-falls'
+              ? 'Retaining wall cost guide for Cedar Falls'
+              : extended?.relatedBlogSlug === 'landscape-design-cost-cedar-falls'
+                ? 'Landscape design cost guide for Cedar Falls'
+                : extended?.relatedBlogSlug === 'yard-drainage-cost-cedar-falls'
+                  ? 'Yard drainage cost guide for Cedar Falls'
+                  : extended?.relatedBlogSlug
+                    ? 'Related guide'
+                    : undefined
+        }
       />
 
       <ServiceDetailSections
@@ -239,8 +253,16 @@ export default async function ServicePage({ params }: Props) {
 
       <EstimateSection
         formLocation={`Service ${service.name}`}
-        heading={`Get a Free ${service.name} Quote`}
-        description={`Tell us about your ${service.name.toLowerCase()} project. We'll follow up with a clear on-site estimate. No pressure.`}
+        heading={
+          service.slug === 'snow-removal'
+            ? 'Get a Commercial or Residential Snow Quote'
+            : `Get a Free ${service.name} Quote`
+        }
+        description={
+          service.slug === 'snow-removal'
+            ? 'Property managers: include address, site type, access notes, and which surfaces must be clear by opening. Homeowners: tell us driveway and walkway needs. We follow up with a seasonal contract quote.'
+            : `Tell us about your ${service.name.toLowerCase()} project. We'll follow up with a clear on-site estimate. No pressure.`
+        }
         defaultService={service.slug}
         defaultCity="Cedar Falls"
       />

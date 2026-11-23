@@ -46,9 +46,9 @@ export const services: Service[] = [
     slug: 'lawn-care',
     icon: 'home',
     name: 'Lawn Care & Mowing',
-    shortDesc: 'Mowing, aeration, fertilization, and weed control all season.',
+    shortDesc: 'Weekly mowing programs plus aeration, fertilization, and weed control.',
     longDesc:
-      'A good lawn takes steady care. We mow at the right height, aerate when needed, fertilize on a schedule, and hit weeds before they spread. Your grass stays thick and green when it counts.',
+      'Lawn care here means the turf program: weekly mowing at Iowa height, aeration, fertilization, and weed control on a schedule. Bed pruning, mulching, and property-wide cleanup live on landscape maintenance when you need both.',
     anchorId: 'lawncare',
     category: 'landscaping',
   },
@@ -76,9 +76,9 @@ export const services: Service[] = [
     slug: 'landscape-maintenance',
     icon: 'wrench',
     name: 'Landscape Maintenance',
-    shortDesc: 'Pruning, mulching, edging, and fertilization every season.',
+    shortDesc: 'Bed pruning, mulching, edging, and spring or fall property cleanup.',
     longDesc:
-      'Regular upkeep keeps your yard looking good. Our crews handle pruning, bed edging, fresh mulch, fertilization, and spring and fall cleanups on a schedule that works for you.',
+      'Landscape maintenance covers beds and plantings: pruning, edging, fresh mulch, and seasonal cleanups. Weekly turf mowing stays under lawn care. Fall cleanup is available where we already run seasonal routes for your property.',
     anchorId: 'maintenance',
     category: 'landscaping',
   },
@@ -107,9 +107,9 @@ export const services: Service[] = [
     slug: 'snow-removal',
     icon: 'snowflake',
     name: 'Snow Removal',
-    shortDesc: 'Reliable clearing for driveways, walkways, and parking lots.',
+    shortDesc: 'Commercial and residential snow clearing for lots, drives, and walkways.',
     longDesc:
-      "Iowa winters are unpredictable. We provide contracted snow removal for residential and commercial properties, including driveways, sidewalks, and parking areas, so you're never scrambling after a storm.",
+      'Iowa winters are unpredictable. We provide contracted commercial and residential snow removal for parking lots, driveways, sidewalks, and entry areas across Cedar Falls, Waterloo, and Black Hawk County so property managers and homeowners are not scrambling after a storm.',
     anchorId: 'snow',
     category: 'seasonal',
   },
@@ -313,9 +313,27 @@ export function getLegacyLandingPageHref(slug: string): string | undefined {
   return legacyLandingPageHrefs[slug]
 }
 
-/** City×service URL, or the ranking landing when that service already has one. */
+/**
+ * Exploratory market city slugs (keep in sync with CITY_MARKET_REGISTRY).
+ * Duplicated here to avoid a services ↔ location-service-registry import cycle.
+ */
+export const EXPLORATORY_CITY_SLUGS = new Set([
+  'waverly',
+  'denver',
+  'jesup',
+  'parkersburg',
+  'dike',
+])
+
+/** City×service URL, ranking landing, or service canonical for exploratory markets. */
 export function getCityServicePageHref(citySlug: string, serviceSlug: string): string {
-  return getLegacyLandingPageHref(serviceSlug) ?? `/${citySlug}/${serviceSlug}`
+  const ranking = getLegacyLandingPageHref(serviceSlug)
+  if (ranking) return ranking
+  // Exploratory city×service pages are consolidated to /services/{slug}.
+  if (EXPLORATORY_CITY_SLUGS.has(citySlug)) {
+    return `/services/${serviceSlug}`
+  }
+  return `/${citySlug}/${serviceSlug}`
 }
 
 const hardscapeCitySlugMap: Record<string, string> = {
@@ -412,9 +430,9 @@ export const serviceProblemSolutions: Record<string, ProblemSolution[]> = {
     { problem: 'Erosion is washing away topsoil on your new construction site', solution: 'The hydroseed slurry bonds to the soil surface, holding it in place while grass establishes. It is the most effective erosion control for bare slopes.' },
   ],
   'snow-removal': [
-    { problem: 'You wake up to 6 inches of snow and cannot get out of the driveway', solution: 'Seasonal snow removal contracts mean you wake up to a clear driveway and walkways. We start plowing as soon as accumulation hits 2 inches.' },
-    { problem: 'Ice buildup on walkways creates a slip-and-fall hazard', solution: 'Pre-treatment with salt and de-icer before storms prevents ice from bonding to the surface. Post-treatment adds traction after clearing.' },
-    { problem: 'Commercial properties need walkways clear for early-morning tenants', solution: 'Priority commercial service ensures parking lots, entryways, and walkways are cleared and treated before business hours.' },
+    { problem: 'Your commercial lot is still buried when tenants and customers arrive', solution: 'Seasonal commercial contracts put your property on a priority route. Parking lots, entries, and walkways are cleared to the contracted trigger so opening hours are not a scramble.' },
+    { problem: 'Ice on walkways and entries creates slip-and-fall exposure', solution: 'Pre-treatment and post-clearing ice management reduce bonding and improve traction on the surfaces your people actually use.' },
+    { problem: 'You wake up to a buried residential driveway and no plow available', solution: 'Residential seasonal contracts cover driveways, walkways, and steps so you are not hunting for a one-off plow after every storm.' },
   ],
   'landscape-design': [
     { problem: 'You have ideas for your yard but cannot turn them into a real plan', solution: 'We create scaled site plans with specific plant selections, hardscape placement, and phased implementation. Your vision becomes a buildable blueprint.' },
@@ -1060,10 +1078,10 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     ],
   },
   'lawn-care': {
-    heading: 'Lawn Care in Cedar Falls, Iowa',
+    heading: 'Lawn Care and Mowing Programs in Cedar Falls, Iowa',
     paragraphs: [
-      'Lawn care in Cedar Falls, Iowa takes more than a weekly pass with a mower. Black Hawk County clay, hot summers, and freeze-thaw need a program: the right mowing height, seasonal aeration, timed fertilization, and weed control before crabgrass takes the lawn.',
-      'We set the schedule for your turf type, soil, and sun: College Hill lots, North Cedar yards, and Waterloo properties included. Fall aeration, fertilizer at key growth stages, and pre-emergent in spring. You get a thick Iowa lawn without managing the calendar yourself.',
+      'Lawn care on this page means the turf program: weekly mowing at Iowa height, seasonal aeration, timed fertilization, and weed control before crabgrass owns the lawn. Black Hawk County clay and freeze-thaw need that calendar, not a one-off cut.',
+      'We set the schedule for your turf type, soil, and sun across College Hill, North Cedar, Waterloo, and nearby routes. Bed pruning, mulching, and property-wide spring or fall cleanup belong on landscape maintenance when you need both.',
     ],
   },
   'preservation-restoration': {
@@ -1081,19 +1099,19 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     ],
   },
   'landscape-maintenance': {
-    heading: 'Seasonal Landscape Maintenance That Keeps Up',
+    heading: 'Bed and Property Landscape Maintenance',
     paragraphs: [
-      'Installed landscapes need ongoing care to stay sharp. Our maintenance crews handle pruning, bed edging, mulch refresh, fertilization, and spring and fall cleanups on a schedule matched to Iowa growing seasons.',
-      'We tailor maintenance plans to your property: foundation beds, privacy hedges, ornamental plantings, and seasonal color. Regular visits catch problems early, keep weeds under control, and maintain the clean, finished look your landscape was designed for.',
+      'Landscape maintenance covers beds and plantings: pruning, bed edging, mulch refresh, and spring or fall cleanups on a schedule matched to Iowa seasons. Weekly turf mowing stays under lawn care so programs stay clear.',
+      'We tailor visits to foundation beds, privacy hedges, ornamental plantings, and seasonal color. Fall cleanup is offered on properties where we already run seasonal routes. Regular visits catch problems early and keep the finished look your landscape was designed for.',
     ],
   },
   'retaining-walls': {
     heading: 'Why Local Homeowners Choose Our Retaining Walls',
     paragraphs: [
       'Retaining walls are one of the most practical upgrades for sloped Cedar Falls and Waterloo properties. A properly installed wall stops soil erosion, protects foundations and driveways, and turns steep ground into flat, usable yard space for patios, gardens, or play areas.',
-      'Iowa freeze-thaw cycles punish walls built without drainage. Every retaining wall we install includes gravel backfill, drain pipe, and proper base compaction (segmental block as the standard, natural stone as a premium option) so walls stand for decades.',
+      'Iowa freeze-thaw cycles punish walls built without drainage. Every retaining wall we install includes gravel backfill, drain pipe, and proper base compaction (segmental block as the standard, natural stone as a premium option) so walls stand for decades. See a hillside Cedar Falls project for real constraints, then use the retaining wall cost guide when you are budgeting before the estimate visit.',
     ],
-    relatedBlogSlug: 'retaining-wall-benefits-cedar-falls',
+    relatedBlogSlug: 'retaining-wall-cost-cedar-falls',
   },
   'paver-patio': {
     heading: 'Paver Patios Built for Iowa Weather',
@@ -1126,25 +1144,28 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     ],
   },
   'snow-removal': {
-    heading: 'Reliable Snow Removal for Cedar Falls and Waterloo Properties',
+    heading: 'Commercial Snow Removal for Cedar Falls and Waterloo Properties',
     paragraphs: [
-      'Iowa storms do not wait for a convenient time. Our contracted snow removal covers driveways, walkways, steps, and parking areas with plowing, shoveling, and ice treatment so you are not stuck after every snowfall.',
-      'We monitor weather forecasts and dispatch crews based on your contract priority. Residential driveways and commercial lots get consistent clearing, de-icing where needed, and clear communication so property owners know what to expect after each storm. Seasonal contracts lock in pricing before winter starts. Call (319) 464-1889 to reserve your route.',
+      'Iowa storms do not wait for a convenient opening time. Our contracted commercial snow removal covers parking lots, drive lanes, entryways, sidewalks, and high-traffic walkways with plowing, hand work where equipment cannot go, and ice treatment so tenants, customers, and staff can get in safely.',
+      'Property managers: the first call should tell us site address, property type, access notes (gates, dumpsters, loading docks), which surfaces must be clear by opening, and whether you need pre-treat or ice management. We map priority zones before winter, monitor forecasts, and dispatch by contract priority. Residential driveways and walkways stay available on seasonal contracts too. Seasonal pricing locks in before the first storm. Call (319) 464-1889 or request a commercial quote online. For contract terms, see our snow removal contracts guide; for a buying overview, see commercial snow removal in Cedar Falls.',
     ],
+    relatedBlogSlug: 'commercial-snow-removal-cedar-falls',
   },
   'landscape-design': {
-    heading: 'Thoughtful Landscape Design for Cedar Falls and Waterloo Homes',
+    heading: 'Landscape Design Engagements for Cedar Falls and Waterloo',
     paragraphs: [
-      'Good landscape design starts with how you actually use your yard. We create scaled site plans that account for sun patterns, existing trees, drainage, views, and traffic flow. Formal garden, native plantings, or a backyard built for hosting: we design around what matters to you.',
-      'Our design process includes plant selection for Iowa hardiness zones, hardscape placement for practical use, and lighting plans to extend enjoyment into the evening. We provide printed plans, plant lists, and phased implementation timelines so you can build your landscape at your pace.',
+      'This page is for hiring a design engagement. Bring photos, a rough budget range, how you use the yard, and any drainage or access constraints. We create scaled site plans that account for sun, existing trees, drainage, views, and traffic flow for Cedar Falls and Waterloo lots.',
+      'You leave with printed plans, plant lists sized for Iowa hardiness, hardscape placement, and a phased build timeline when you want to install over more than one season. Budget ranges for design fees live on the landscape design cost guide. Installation and hardscape hiring stay on their service pages.',
     ],
+    relatedBlogSlug: 'landscape-design-cost-cedar-falls',
   },
   'drainage': {
     heading: 'Solving Drainage Problems on Cedar Falls and Waterloo Properties',
     paragraphs: [
       'Standing water, soggy lawns, and basement moisture are signs your yard needs better drainage. We diagnose the root cause, whether that is poor grading, compacted soil, inadequate downspout routing, or a high water table, and install targeted solutions.',
-      'French drains collect and redirect subsurface water through perforated pipe in gravel trenches. Surface drainage systems use catch basins and channel drains to move water from low spots. Grading recontours the yard surface to direct runoff away from your foundation. We combine these approaches when needed for complete drainage solutions on Iowa properties.',
+      'French drains, catch basins, channel drains, and regrading are the tools we use on Iowa clay. Price questions belong on the yard drainage cost guide for Cedar Falls. Hire intent stays here: walk the lot, pick the fix, and get a written estimate.',
     ],
+    relatedBlogSlug: 'yard-drainage-cost-cedar-falls',
   },
   'outdoor-living': {
     heading: 'Outdoor Living Spaces Designed for Iowa Evenings',
@@ -1196,11 +1217,12 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     ],
   },
   'commercial-landscaping': {
-    heading: 'Commercial Landscape Services Across Cedar Falls, Waterloo, and Black Hawk County',
+    heading: 'Commercial Landscape Maintenance for Cedar Falls and Waterloo',
     paragraphs: [
-      'Office parks, retail, HOAs, and industrial lots need to look tended every week, not just for a photo. We run mowing, seasonal work, and hardscape on a schedule.',
-      'One schedule, one invoice, one call. Mowing and pruning through the season, snow in winter, hardscape when you need it. Property managers are not chasing three vendors.',
+      'Commercial landscaping here means kept grounds: office parks, retail fronts, HOAs, apartments, and industrial lots that need mowing, bed care, and seasonal work on a written schedule across Cedar Falls, Waterloo, and Black Hawk County.',
+      'One schedule, one invoice, one call for growing-season maintenance and hardscape add-ons. Winter plowing and ice management are scoped on the commercial snow removal page so property managers are not mixing summer grounds with storm contracts.',
     ],
+    relatedBlogSlug: 'commercial-snow-removal-cedar-falls',
   },
   'residential-landscaping': {
     heading: 'Full-Service Residential Landscaping in Cedar Falls, Waterloo, and Black Hawk County',
@@ -1285,10 +1307,10 @@ export const serviceBenefits: Record<string, string[]> = {
     'Cost-effective for new lawns, overseeding, and big areas',
   ],
   'snow-removal': [
-    'Reliable plowing and shoveling for driveways and walkways',
-    'Pre-treatment with salt and de-icer before predicted storms',
-    'Priority service for commercial and residential accounts',
-    'Seasonal contracts so you are covered all winter long',
+    'Commercial parking lots, entries, and walkways on priority routes',
+    'Residential driveways, sidewalks, and steps on seasonal contracts',
+    'Pre-treatment and ice management where the contract includes it',
+    'Clear quote path for property managers: location, access, and scope',
   ],
   'retaining-walls': [
     'Drainage and gravel backfill for Iowa freeze-thaw',
@@ -1585,26 +1607,34 @@ export const serviceFaqs: Record<string, ServiceFAQ[]> = {
   ],
   'snow-removal': [
     {
-      question: 'Do you offer snow removal?',
+      question: 'Do you offer commercial snow removal in Cedar Falls?',
       answer:
-        'Yes. A1 Property Services provides snow removal for driveways, walkways, steps, and commercial lots, including plowing, shoveling, and ice treatment under seasonal contracts.',
+        'Yes. A1 Property Services provides commercial snow removal for parking lots, entries, walkways, and related surfaces in Cedar Falls, Waterloo, and Black Hawk County, plus residential driveway and walkway contracts.',
+    },
+    {
+      question: 'What should a property manager send for a commercial snow quote?',
+      answer:
+        'Send the property address, site type, access notes (gates, dumpsters, loading areas), which surfaces must be clear by opening, and whether you want pre-treat or ice management. Photos of the lot layout help. We follow up with a seasonal contract quote.',
     },
     {
       question: 'How much does snow removal cost?',
       answer:
-        'Snow removal cost depends on driveway size, service frequency, and whether you want residential or commercial priority. We quote seasonal contracts up front so you know the price before winter starts.',
+        'Cost depends on lot or driveway size, surfaces included, trigger depth, ice management, and commercial versus residential priority. We quote seasonal contracts up front so pricing is clear before winter starts.',
     },
     {
       question: 'How do I sign up for snow removal services?',
-      answer: 'Contact us to set up a seasonal contract. We offer residential and commercial accounts and prioritize established customers when storms are forecasted.',
+      answer:
+        'Call (319) 464-1889 or request a quote online. We set up residential and commercial seasonal accounts and prioritize contracted customers when storms are forecast.',
     },
     {
       question: 'Do you use salt or de-icer?',
-      answer: 'Yes. We apply salt and de-icing treatments to walkways, steps, and driveways to prevent ice buildup. Pre-treatment is available before predicted storms.',
+      answer:
+        'Where the contract includes it, we apply salt and de-icing treatments to walkways, steps, and other surfaces to reduce ice buildup. Pre-treatment before predicted storms is available when scoped.',
     },
     {
       question: 'What happens if it snows overnight?',
-      answer: 'We begin plowing and clearing as soon as accumulation reaches 2 inches. Driveways and walkways are cleared by early morning for residential accounts.',
+      answer:
+        'We begin clearing when accumulation reaches the contracted trigger, commonly 2 inches. Commercial routes prioritize opening windows; residential driveways and walkways follow contracted timing.',
     },
   ],
   'retaining-walls': [
@@ -1832,7 +1862,8 @@ export const serviceFaqs: Record<string, ServiceFAQ[]> = {
     },
     {
       question: 'How much does a French drain cost?',
-      answer: 'French drain costs depend on length, depth, soil conditions, and whether downspout connections are included. We provide free estimates after evaluating your property.',
+      answer:
+        'French drain costs depend on length, depth, soil conditions, and whether downspout connections are included. For Cedar Falls budget ranges, see our yard drainage cost guide. We provide free estimates after evaluating your property.',
     },
     {
       question: 'Will drainage work fix my wet basement?',

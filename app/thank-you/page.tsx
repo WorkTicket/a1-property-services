@@ -7,7 +7,8 @@ import TrackPageEvent from '@/components/analytics/TrackPageEvent'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'We Got It!',
-  description: 'Your free quote request has been submitted. We will contact you within 24 hours.',
+  description:
+    'Your free quote request has been submitted. We typically respond within 24 hours.',
   path: '/thank-you',
   noIndex: true,
 })
@@ -15,7 +16,8 @@ export const metadata: Metadata = generatePageMetadata({
 export default function ThankYouPage() {
   const pageSchema = webPageJsonLd({
     name: 'We Got It! | A1 Property Services',
-    description: 'Your free quote request has been submitted. We will contact you within 24 hours.',
+    description:
+      'Your free quote request has been submitted. We typically respond within 24 hours.',
     path: '/thank-you',
     about: 'Thank You',
   })
@@ -40,7 +42,7 @@ export default function ThankYouPage() {
         </h1>
 
         <p className="mx-auto mt-4 max-w-md text-brand-body">
-          Thanks for the note. Someone from the crew will call within <strong>24 hours</strong> to talk through the job and set up a free on-site estimate.
+          Thanks for the note. We typically respond within <strong>24 hours</strong> to talk through the job and set up a free on-site estimate.
         </p>
 
         <div className="mt-8 rounded-2xl bg-brand-stone p-6 ring-1 ring-black/[0.04]">
