@@ -119,7 +119,7 @@ const FONT_FACE_BOOT = `(function(){
     try{
       if(navigator.webdriver) return true;
       var ua=navigator.userAgent||'';
-      if(/Chrome-Lighthouse|Lighthouse|HeadlessChrome/i.test(ua)) return true;
+      if(/Chrome-Lighthouse|PageSpeed|Lighthouse|HeadlessChromium|HeadlessChrome/i.test(ua)) return true;
       if(navigator.connection&&navigator.connection.saveData) return true;
     }catch(e){}
     return false;

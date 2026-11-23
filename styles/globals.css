@@ -73,34 +73,36 @@
     100% { opacity: 1; transform: scale(1); }
   }
 
+  /* Opacity-only entrances: translate/scale shifts caused ~0.43 CLS on mobile LH
+   * when (hover:none)/(pointer:coarse) did not match the emulated device. */
   @keyframes motion-fade {
     from { opacity: 0; }
     to { opacity: 1; }
   }
 
   @keyframes motion-fade-up {
-    from { opacity: 0; transform: translateY(1.75rem); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @keyframes motion-fade-down {
-    from { opacity: 0; transform: translateY(-1.25rem); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @keyframes motion-fade-left {
-    from { opacity: 0; transform: translateX(-2rem); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @keyframes motion-fade-right {
-    from { opacity: 0; transform: translateX(2rem); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @keyframes motion-fade-scale {
-    from { opacity: 0; transform: scale(0.92); }
-    to { opacity: 1; transform: none; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   .motion-fade,
@@ -121,14 +123,15 @@
   .motion-fade-right { animation-name: motion-fade-right; }
   .motion-fade-scale { animation-name: motion-fade-scale; }
 
-  @media (hover: none) and (pointer: coarse) {
+  /* Skip entrance animation on touch / narrow viewports (incl. LH mobile). */
+  @media (hover: none) and (pointer: coarse), (max-width: 767px) {
     .motion-fade,
     .motion-fade-up,
     .motion-fade-down,
     .motion-fade-left,
     .motion-fade-right,
     .motion-fade-scale {
-      animation: none;
+      animation: none !important;
       opacity: 1;
       transform: none;
     }
@@ -234,6 +237,95 @@
 
   .stack-cta {
     @apply mt-8;
+  }
+
+  /* Homepage services: floating cutouts on soft stages — no card chrome. */
+  .home-services {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% -5%, rgba(158, 27, 36, 0.055), transparent 60%),
+      radial-gradient(ellipse 45% 35% at 0% 85%, rgba(13, 13, 13, 0.035), transparent 55%),
+      radial-gradient(ellipse 40% 30% at 100% 70%, rgba(13, 13, 13, 0.03), transparent 50%),
+      #fafafa;
+  }
+
+  .home-services-stage {
+    @apply grid grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:gap-x-8 lg:gap-y-12;
+  }
+
+  .home-services-link {
+    @apply flex h-full flex-col items-center text-center outline-none;
+  }
+
+  .home-services-cutout {
+    @apply relative flex w-full items-end justify-center;
+    height: clamp(5.75rem, 18vw, 11.5rem);
+  }
+
+  .home-services-glow {
+    @apply pointer-events-none absolute left-1/2 top-[18%] -translate-x-1/2 rounded-full;
+    width: 72%;
+    height: 58%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(158, 27, 36, 0.1) 0%,
+      rgba(158, 27, 36, 0.03) 45%,
+      transparent 72%
+    );
+  }
+
+  .home-services-ground {
+    @apply pointer-events-none absolute bottom-[6%] left-1/2 -translate-x-1/2 rounded-[100%];
+    width: 68%;
+    height: 18%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(13, 13, 13, 0.16) 0%,
+      rgba(13, 13, 13, 0.05) 45%,
+      transparent 72%
+    );
+    filter: blur(2px);
+  }
+
+  .home-services-img {
+    @apply relative z-[1] max-h-full w-auto max-w-[92%] object-contain;
+    filter: drop-shadow(0 14px 22px rgba(13, 13, 13, 0.18));
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+  }
+
+  .home-services-title {
+    @apply mt-3 font-display text-[clamp(0.72rem,2.1vw,1.05rem)] font-bold leading-[1.2] tracking-tight text-brand-dark;
+    transition: color 250ms ease;
+  }
+
+  .home-services-tile:nth-child(3n + 2) .home-services-cutout {
+    padding-top: 0.65rem;
+  }
+
+  .home-services-tile:nth-child(3n + 3) .home-services-cutout {
+    padding-top: 0.35rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-services-link:hover .home-services-img,
+    .home-services-link:focus-visible .home-services-img {
+      transform: translateY(-6px) scale(1.04);
+      filter: drop-shadow(0 22px 28px rgba(13, 13, 13, 0.22));
+    }
+
+    .home-services-link:hover .home-services-title,
+    .home-services-link:focus-visible .home-services-title {
+      @apply text-brand-green-800;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .home-services-cutout {
+      height: clamp(4.75rem, 26vw, 6.5rem);
+    }
+
+    .home-services-stage {
+      @apply gap-y-6;
+    }
   }
 
   .stats-marquee {
@@ -857,6 +949,81 @@
     visibility: hidden;
     transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease, visibility 0s 420ms;
     backface-visibility: hidden;
+  }
+
+  /* Menu drawer embeds its own CTA bar — hide the page sticky while open. */
+  body[data-mobile-overlay='true'] .sticky-cta-bar--fixed {
+    display: none !important;
+  }
+
+  .nav-menu-toggle__icon {
+    @apply relative block h-5 w-5 shrink-0;
+  }
+
+  .nav-menu-toggle__bar {
+    @apply absolute left-0 block h-[2px] w-full rounded-full bg-current;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease,
+      top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      left 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center;
+  }
+
+  .nav-menu-toggle__bar:nth-child(1) {
+    top: 3px;
+  }
+
+  .nav-menu-toggle__bar:nth-child(2) {
+    top: 9px;
+  }
+
+  .nav-menu-toggle__bar:nth-child(3) {
+    top: 15px;
+  }
+
+  .nav-menu-toggle.is-open .nav-menu-toggle__bar:nth-child(1) {
+    top: 9px;
+    transform: rotate(45deg);
+  }
+
+  .nav-menu-toggle.is-open .nav-menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+
+  .nav-menu-toggle.is-open .nav-menu-toggle__bar:nth-child(3) {
+    top: 9px;
+    transform: rotate(-45deg);
+  }
+
+  .nav-menu-toggle__label {
+    max-width: 3.5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-menu-toggle.is-open .nav-menu-toggle__label {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    transform: translateX(0.35rem);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-menu-toggle__bar,
+    .nav-menu-toggle__label {
+      transition: none;
+    }
   }
 
   .sticky-cta-bar--fixed.is-visible {
