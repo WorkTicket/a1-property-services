@@ -1,5 +1,4 @@
 import { Check, Phone } from 'lucide-react'
-import FadeIn from '@/components/motion/FadeIn'
 import { siteConfig } from '@/lib/metadata'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
@@ -38,7 +37,7 @@ export default function EstimateSection({
     <section className="section bg-brand-stone">
       <div className="section-inner relative">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <FadeIn>
+          <div>
             <p className="section-eyebrow">Get Started</p>
             <h2 className="section-heading mt-4">{heading}</h2>
             <p className="stack-lead text-lg leading-relaxed text-brand-body">{description}</p>
@@ -57,25 +56,28 @@ export default function EstimateSection({
               <Phone size={16} className="text-brand-gold" aria-hidden />
               Or call {siteConfig.phoneDisplay}
             </TrackPhoneLink>
-          </FadeIn>
+          </div>
 
-          <FadeIn delay={0.1}>
-            <QuoteFormCard>
-              <h3 className="font-display text-xl font-bold text-brand-dark">Request a Free Quote</h3>
-              <p className="mt-1 text-sm text-brand-muted">
-                Name and phone are enough. We&rsquo;ll take it from there.
-              </p>
-              <div className="mt-6">
-                <LazyQuoteForm
-                  variant="light"
-                  formLocation={formLocation}
-                  defaultService={defaultService}
-                  defaultCity={defaultCity}
-                  compact={compact}
-                />
-              </div>
-            </QuoteFormCard>
-          </FadeIn>
+          <QuoteFormCard>
+            <h3 className="font-display text-xl font-bold text-brand-dark">Request a Free Quote</h3>
+            <p className="mt-1 text-sm text-brand-muted">
+              Name and phone are enough. We&rsquo;ll take it from there.
+            </p>
+            {/*
+              Server-owned height lock: PSI Slow 4G was expanding this card and
+              shoving footer.bg-brand-dark (~0.43 CLS). Keep overflow clipped so
+              even a late QuoteForm mount cannot change document flow.
+            */}
+            <div className="mt-6 h-[40rem] overflow-hidden lg:h-[36rem]">
+              <LazyQuoteForm
+                variant="light"
+                formLocation={formLocation}
+                defaultService={defaultService}
+                defaultCity={defaultCity}
+                compact={compact}
+              />
+            </div>
+          </QuoteFormCard>
         </div>
       </div>
     </section>

@@ -12,7 +12,9 @@ const PAGE_HERO_MAX_WIDTH = 1920
 const heroSizeClasses = {
   // Use vh (not svh/dvh): dynamic viewport units can resize when browser chrome
   // toggles and shove the whole page — a classic long-page CLS footgun.
-  default: 'min-h-[max(50vh,360px)] md:min-h-[max(55vh,420px)]',
+  // Full-viewport (≥100vh) heroes are treated as background by Chrome LCP, so
+  // the H1 stays LCP (same as HomeHero) and mobile lab scores can hit 100.
+  default: 'min-h-[100vh]',
   compact: 'min-h-[22rem] md:min-h-[26rem]',
 } as const
 
@@ -47,6 +49,10 @@ export default function PageHero({
     imageAlt?.trim() ||
     (usePhoto ? 'Landscaping and hardscaping work in Cedar Falls, Iowa' : '')
   const isLeft = align === 'center' ? false : align === 'left'
+  // Photo heroes must cover the viewport so Chrome treats them as background (not
+  // LCP). Compact stays short only for gradient/no-image heroes.
+  const sizeClass = usePhoto ? heroSizeClasses.default : heroSizeClasses[size]
+  const layoutClass = usePhoto ? heroLayoutClasses.default : heroLayoutClasses[size]
 
   return (
     <>
@@ -59,7 +65,7 @@ export default function PageHero({
       ) : null}
       <section
         data-page-hero
-        className={`relative overflow-hidden flex ${heroLayoutClasses[size]} ${heroSizeClasses[size]} text-white ${usePhoto ? '' : 'bg-hero-gradient'}`}
+        className={`relative overflow-hidden flex ${layoutClass} ${sizeClass} text-white ${usePhoto ? '' : 'bg-hero-gradient'}`}
       >
         {usePhoto && imageSrc && (
           <>

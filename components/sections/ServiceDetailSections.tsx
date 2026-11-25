@@ -181,7 +181,7 @@ export default function ServiceDetailSections({
                       </ul>
                     </div>
                     <div>
-                      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-body/60">Cons</p>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-muted">Cons</p>
                       <ul className="space-y-2">
                         {material.cons.map((con) => (
                           <li key={con} className="flex gap-2 text-sm text-brand-body">

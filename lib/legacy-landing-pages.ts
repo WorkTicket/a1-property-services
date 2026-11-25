@@ -156,6 +156,11 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'What drives price: height, materials, access, drainage, and when engineering matters.',
           },
           {
+            href: '/blog/spring-retaining-wall-planning-cedar-falls',
+            label: 'Spring retaining wall planning for Cedar Falls',
+            description: 'When to book, freeze-thaw timing, and what to prep before the estimate visit.',
+          },
+          {
             href: '/gallery',
             label: 'More hardscape projects',
             description: 'Browse additional walls and related outdoor work.',
@@ -163,9 +168,17 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
         ],
         showCta: true,
       },
+      {
+        heading: 'Book Spring Retaining Wall Work Early',
+        paragraphs: [
+          'Spring retaining wall schedules in Cedar Falls and Waterloo fill once the ground opens up. Freeze-thaw softens clay, access windows get busy, and homeowners who wait until May often miss the first build slots.',
+          'We serve Waterloo lots the same way we serve Cedar Falls: drained segmental walls built for Black Hawk County soil. Request a free on-site quote now so we can walk your slope, write the scope, and reserve a spring install window.',
+        ],
+        showCta: true,
+      },
     ],
     closingCopy:
-      'Ready for a retaining wall that holds through Iowa winters? Request a free on-site quote and we will walk your slope with you.',
+      'Spring hardscape schedules fill early. Waterloo and Cedar Falls homeowners who want a retaining wall that holds through Iowa winters should request a free on-site quote now so we can walk the slope and lock a build window.',
   },
   'paver-patio-installation': {
     path: '/paver-patio-installation',
@@ -274,12 +287,25 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             label: 'Patio installation planning guide',
             description: 'Process and timeline education that supports this hiring page.',
           },
+          {
+            href: '/blog/spring-paver-patio-driveway-planning-cedar-falls',
+            label: 'Spring patio and driveway planning',
+            description: 'Patio vs driveway decisions and when to lock a spring hardscape window.',
+          },
+        ],
+        showCta: true,
+      },
+      {
+        heading: 'Book Spring Patio Installs Early',
+        paragraphs: [
+          'Spring patio schedules fill once the ground is workable. Cedar Falls and Waterloo homeowners who want a paver patio ready for summer entertaining should request a free on-site quote now so we can map grade, drainage, and a build slot before the rush.',
+          'We build the same compacted-base systems across Black Hawk County, from College Hill lots to Waterloo yards that need runoff steered away from the house.',
         ],
         showCta: true,
       },
     ],
     closingCopy:
-      'Ready for a patio built for Iowa weather? Request a free on-site quote and we will map the best layout for your yard.',
+      'Spring hardscape schedules fill early. Request a free on-site quote for a Cedar Falls or Waterloo patio built for Iowa weather, and we will map the best layout for your yard.',
   },
   'cedar-falls-water-features': {
     path: '/cedar-falls-water-features',
@@ -466,12 +492,25 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             label: 'Herringbone brick paver driveway project',
             description: 'Asphalt removed and rebuilt in a locking herringbone pattern.',
           },
+          {
+            href: '/blog/spring-paver-patio-driveway-planning-cedar-falls',
+            label: 'Spring patio and driveway planning',
+            description: 'When to book a vehicle-depth driveway vs a patio for spring.',
+          },
+        ],
+        showCta: true,
+      },
+      {
+        heading: 'Book Spring Driveway Replacement Early',
+        paragraphs: [
+          'Spring is the right window to replace cracked concrete or worn asphalt before summer traffic and fall freeze. Cedar Falls and Waterloo driveway projects need truck access and a vehicle-depth base, so early booking keeps you from waiting on the busy list.',
+          'Request a free on-site quote now. We measure the drive, check the pitch at the garage, and put the base spec in writing for your Black Hawk County lot.',
         ],
         showCta: true,
       },
     ],
     closingCopy:
-      'Ready for a paver driveway built for Iowa winters and daily vehicles? Request a free on-site quote and we will measure the drive, check the pitch at the garage, and put the base spec in writing.',
+      'Spring hardscape schedules fill early. Ready for a Cedar Falls or Waterloo paver driveway built for Iowa winters and daily vehicles? Request a free on-site quote and we will measure the drive, check the pitch at the garage, and put the base spec in writing.',
     ctaEyebrow: 'Cedar Falls Paver Driveways',
   },
 }

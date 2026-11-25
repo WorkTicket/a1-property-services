@@ -26,18 +26,19 @@ export const metadata: Metadata = generatePageMetadata({
   path: '/',
   absoluteTitle: true,
   keywords: [
+    'a1 property services',
+    'a1 landscaping',
+    'a1 landscaping cedar falls',
+    'retaining wall cedar falls',
+    'paver patio cedar falls',
+    'paver driveway cedar falls',
+    'hardscaping cedar falls',
     'landscaping cedar falls',
     'cedar falls iowa landscaping',
     'waterloo landscaping',
     'landscaping waterloo ia',
     'black hawk county landscaping',
-    'retaining wall cedar falls',
-    'paver patio cedar falls',
-    'paver driveway cedar falls',
     'lawn care cedar falls iowa',
-    'a1 landscaping',
-    'a1 landscaping cedar falls',
-    'a1 property services',
   ],
   ogImage: '/images/hero-background-image.webp',
   ogImageAlt: 'Aerial drone view of Cedar Falls, Iowa',
@@ -76,7 +77,7 @@ const faqItems = [
   },
   {
     q: 'How quickly can you start my project?',
-    a: 'Spring and fall fill up fast. Call (319) 464-1889 or request a quote online. We typically respond within 24 hours and get you on the schedule.',
+    a: 'Spring hardscape schedules for retaining walls, paver patios, and driveways fill early. Call (319) 464-1889 or request a quote online. We typically respond within 24 hours and get you on the schedule.',
   },
   {
     q: 'Do you serve Waterloo and Black Hawk County?',
@@ -122,7 +123,7 @@ export default function HomePage() {
           </FadeIn>
 
           <div className="stack-content">
-            <LazyProjectPreviewGrid projects={homepageGalleryPreview} columns={2} />
+            <LazyProjectPreviewGrid projects={homepageGalleryPreview} columns={3} />
           </div>
 
           <FadeIn className="stack-cta text-center sm:hidden" delay={0.1}>
@@ -231,7 +232,7 @@ export default function HomePage() {
       <section className="section bg-white">
         <div className="section-inner">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <FadeIn direction="left">
+            <div>
               <p className="section-eyebrow">Find Us</p>
               <h2 className="section-heading mt-4">Serving Cedar Falls, Waterloo &amp; Black Hawk County</h2>
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
@@ -259,12 +260,10 @@ export default function HomePage() {
                   </TrackPhoneLink>
                 </p>
               </div>
-            </FadeIn>
-            <FadeIn direction="right" delay={0.1}>
-              <div className="overflow-hidden rounded-2xl shadow-premium-lg ring-1 ring-black/5">
-                <LazyGoogleMap />
-              </div>
-            </FadeIn>
+            </div>
+            <div className="min-h-[320px] overflow-hidden rounded-2xl shadow-premium-lg ring-1 ring-black/5 md:min-h-[420px]">
+              <LazyGoogleMap />
+            </div>
           </div>
         </div>
       </section>

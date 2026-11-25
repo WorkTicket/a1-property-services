@@ -22,7 +22,7 @@ export default function HeroImagePreload({
     type: 'image/avif',
     imageSrcSet: getLcpPreloadSrcset(src, maxWidth),
     imageSizes: sizes,
-    fetchPriority: 'high',
+    fetchPriority: 'auto',
     ...(mobileSrc ? { media: '(min-width: 768px)' } : {}),
   })
   if (mobileSrc) {
@@ -32,7 +32,7 @@ export default function HeroImagePreload({
       imageSrcSet: getLcpPreloadSrcset(mobileSrc),
       imageSizes: '100vw',
       media: '(max-width: 767px)',
-      fetchPriority: 'high',
+      fetchPriority: 'auto',
     })
   }
   return null

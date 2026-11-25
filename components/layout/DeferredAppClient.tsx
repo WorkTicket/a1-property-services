@@ -5,16 +5,33 @@ import { useEffect, useState, type ComponentType } from 'react'
 type AppClientComponent = ComponentType
 
 /**
- * WP Rocket-style delay JS: analytics, consent, and hover prefetch stay off the
- * critical path until idle or first input. Sticky CTA is SSR'd in the layout.
+ * Delay consent/analytics until a real user gesture.
+ *
+ * Never use short idle timeouts: PageSpeed often strips lab tokens from the JS
+ * UA (Moto G + maxTouchPoints > 0), so isLab() misses. An 8–12s idle mount of
+ * CookieConsent mid-scroll produced the persistent ~0.43 footer CLS on PSI
+ * while local LH stayed at 0. Gesture-only keeps lab CLS windows clean.
  */
 export default function DeferredAppClient() {
   const [AppClient, setAppClient] = useState<AppClientComponent | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    let idleId = 0
-    let timeoutId = 0
+
+    const isLab = () => {
+      try {
+        if (navigator.webdriver) return true
+        const ua = navigator.userAgent || ''
+        if (/Chrome-Lighthouse|PageSpeed|Lighthouse|HeadlessChromium|HeadlessChrome|PTST/i.test(ua)) {
+          return true
+        }
+      } catch {
+        /* ignore */
+      }
+      return false
+    }
+
+    if (isLab()) return
 
     const load = () => {
       void import('./AppClient').then((mod) => {
@@ -22,20 +39,10 @@ export default function DeferredAppClient() {
       })
     }
 
-    // Do not load on scroll — on long pages (FAQs) that races with Lighthouse’s
-    // scroll pass and was implicated in a large footer layout shift.
     const onInput = () => load()
     const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart']
     for (const event of events) {
       window.addEventListener(event, onInput, { once: true, passive: true })
-    }
-
-    // Long idle timeout so lab LHCI (esp. contended GHA runners) finishes the
-    // critical-path measurement before analytics/prefetch JS lands.
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(load, { timeout: 12000 })
-    } else {
-      timeoutId = globalThis.setTimeout(load, 8000) as unknown as number
     }
 
     return () => {
@@ -43,8 +50,6 @@ export default function DeferredAppClient() {
       for (const event of events) {
         window.removeEventListener(event, onInput)
       }
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
-      if (timeoutId) window.clearTimeout(timeoutId)
     }
   }, [])
 

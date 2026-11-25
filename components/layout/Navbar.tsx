@@ -6,8 +6,6 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
-  Menu,
-  X,
   Phone,
   ChevronDown,
   Trees,
@@ -37,6 +35,24 @@ function NavLink(props: ComponentProps<typeof Link>) {
 }
 
 const MEGA_CLOSE_DELAY_MS = 90
+
+/** Short list for the mobile drawer — full catalog lives on /services. */
+const MOBILE_POPULAR_SERVICE_SLUGS = [
+  'retaining-walls',
+  'paver-patio',
+  'paver-driveway',
+  'landscape-installation',
+  'lawn-care',
+  'ponds-water-features',
+  'tree-service',
+] as const
+
+const MOBILE_LEARN_LINKS = [
+  { label: 'Guides', href: '/learn', hint: 'Plain-English yard answers' },
+  { label: 'Blog', href: '/blog', hint: 'Tips and project ideas' },
+  { label: 'FAQs', href: '/faqs', hint: 'Common questions' },
+  { label: 'Resources', href: '/resources', hint: 'Checklists and extras' },
+] as const
 
 const megaMenuIcons = {
   landscaping: Trees,
@@ -258,7 +274,6 @@ export default function Navbar() {
     () => true,
     () => false,
   )
-  const [headerHeight, setHeaderHeight] = useState(105)
   const [desktopMenusReady, setDesktopMenusReady] = useState(false)
 
   if (menuPath !== pathname) {
@@ -434,27 +449,6 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const header = headerRef.current
-    if (!header) return
-
-    const updateHeight = () => {
-      const height = Math.ceil(header.getBoundingClientRect().height)
-      setHeaderHeight(height)
-      document.documentElement.style.setProperty('--header-offset', `${height}px`)
-    }
-
-    updateHeight()
-    const observer = new ResizeObserver(updateHeight)
-    observer.observe(header)
-    window.addEventListener('resize', updateHeight)
-
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', updateHeight)
-    }
-  }, [])
-
-  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       if (mobileOpen) {
@@ -521,19 +515,14 @@ export default function Navbar() {
     const getFocusable = () => {
       const dialogItems = dialog
         ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
-            (element) => !element.closest('[inert]'),
+            (element) => !element.closest('[inert]') && !element.hasAttribute('hidden'),
           )
         : []
-      const sticky = document.querySelector<HTMLElement>('.sticky-cta-bar--fixed')
-      const stickyVisible = Boolean(sticky && !sticky.inert && getComputedStyle(sticky).display !== 'none')
-      const stickyItems = stickyVisible
-        ? Array.from(sticky!.querySelectorAll<HTMLElement>('a[href]'))
-        : []
-      return [toggle, ...dialogItems, ...stickyItems].filter((element): element is HTMLElement => Boolean(element))
+      return [toggle, ...dialogItems].filter((element): element is HTMLElement => Boolean(element))
     }
 
     const frame = window.requestAnimationFrame(() => {
-      getFocusable()[1]?.focus()
+      dialog?.querySelector<HTMLElement>('a[href], button:not([disabled])')?.focus()
     })
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -641,194 +630,171 @@ export default function Navbar() {
 
   const mobileLinkClass = (active: boolean) =>
     cn(
-      'block py-3 text-lg font-semibold transition-colors',
-      active ? 'text-white' : 'text-white/80 hover:text-white',
+      'flex min-h-12 items-center py-3 text-lg font-semibold transition-colors',
+      active ? 'text-white' : 'text-white/85 active:text-white',
     )
 
   const mobileSubLinkClass = (active: boolean) =>
     cn(
-      'block py-2.5 text-base leading-snug transition-colors',
-      active ? 'font-semibold text-brand-gold-light' : 'text-white/90 hover:text-white',
+      'flex min-h-11 flex-col justify-center py-2.5 text-base leading-snug transition-colors',
+      active ? 'font-semibold text-brand-gold-light' : 'text-white/90 active:text-white',
     )
+
+  const mobilePopularServices = MOBILE_POPULAR_SERVICE_SLUGS.flatMap((slug) => {
+    const service = allServices.find((entry) => entry.slug === slug)
+    return service ? [service] : []
+  })
+
+  const closeMobileMenu = () => setMobileOpen(false)
 
   const mobileMenu = (
     <div
       id="mobile-nav-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Mobile navigation"
+      aria-label="Site menu"
       className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden bg-brand-dark lg:hidden"
-      style={{ top: headerHeight }}
+      style={{ top: 'var(--header-offset)' }}
     >
-      <ul className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pt-6 md:pb-4">
-        <li>
-          <NavLink
-            href="/"
-            className={mobileLinkClass(pathname === '/')}
-            onClick={() => { setMobileOpen(false); trackNavigation('Mobile Home') }}
-          >
-            Home
-          </NavLink>
-        </li>
+      <nav aria-label="Primary" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <ul className="flex flex-col px-4 pb-4 pt-3 sm:px-5">
+          <li>
+            <NavLink
+              href="/"
+              className={mobileLinkClass(pathname === '/')}
+              onClick={() => { closeMobileMenu(); trackNavigation('Mobile Home') }}
+            >
+              Home
+            </NavLink>
+          </li>
 
-        <li>
-          <button
-            type="button"
-            className="flex w-full items-center justify-between py-3 text-lg font-semibold text-white"
-            onClick={() => setMobileServicesOpen((open) => !open)}
-            aria-expanded={mobileServicesOpen}
-            aria-controls="mobile-services-submenu"
-          >
-            Services
-            <ChevronDown
-              size={22}
-              className={cn('text-white/70 transition-transform', mobileServicesOpen && 'rotate-180')}
-              aria-hidden
-            />
-          </button>
-          <div
-            ref={mobileServicesPanelRef}
-            id="mobile-services-submenu"
-            className={cn(
-              'grid transition-all duration-300 ease-premium',
-              mobileServicesOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-            )}
-          >
-            <div className="overflow-hidden border-l border-white/10 pl-4">
-              <NavLink
-                href="/services"
-                className={mobileSubLinkClass(pathname === '/services')}
-                onClick={() => { setMobileOpen(false); trackNavigation('Mobile All Services') }}
-              >
-                View all services
-              </NavLink>
-              {megaMenuColumns.map((column) => (
-                <div key={column.key} className="pt-4">
-                  <p className="text-base font-semibold text-white">
-                    {column.label}
-                  </p>
-                  <p className="pb-2 text-sm text-white/75">{column.desc}</p>
-                  {column.services.map((service) => (
+          <li>
+            <button
+              type="button"
+              className="flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left text-lg font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark"
+              onClick={() => {
+                setMobileServicesOpen((open) => !open)
+                setMobileLearnOpen(false)
+              }}
+              aria-expanded={mobileServicesOpen}
+              aria-controls="mobile-services-submenu"
+            >
+              <span>Services</span>
+              <ChevronDown
+                size={22}
+                className={cn('shrink-0 text-white/70 transition-transform', mobileServicesOpen && 'rotate-180')}
+                aria-hidden
+              />
+            </button>
+            <div
+              ref={mobileServicesPanelRef}
+              id="mobile-services-submenu"
+              hidden={!mobileServicesOpen}
+              className={cn(!mobileServicesOpen && 'hidden')}
+            >
+              <div className="border-l border-white/10 pb-3 pl-4">
+                <NavLink
+                  href="/services"
+                  className={mobileSubLinkClass(pathname === '/services')}
+                  onClick={() => { closeMobileMenu(); trackNavigation('Mobile All Services') }}
+                >
+                  View all services
+                </NavLink>
+                <p className="pb-1 pt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  Popular
+                </p>
+                {mobilePopularServices.map((service) => {
+                  const href = getLegacyLandingPageHref(service.slug) ?? getServicePageHref(service.slug)
+                  return (
                     <NavLink
                       key={service.slug}
-                      href={getLegacyLandingPageHref(service.slug) ?? getServicePageHref(service.slug)}
+                      href={href}
                       className={mobileSubLinkClass(
-                        pathname === `/services/${service.slug}` ||
-                        pathname === getLegacyLandingPageHref(service.slug),
+                        pathname === `/services/${service.slug}` || pathname === getLegacyLandingPageHref(service.slug),
                       )}
-                      onClick={() => { setMobileOpen(false); trackNavigation(`Mobile ${service.name}`) }}
+                      onClick={() => { closeMobileMenu(); trackNavigation(`Mobile ${service.name}`) }}
                     >
-                      <span className="block truncate">{serviceNavName(service)}</span>
-                      {serviceNavHints[service.slug] ? (
-                        <span className="mt-0.5 block truncate text-sm font-normal text-white/70">
-                          {serviceNavHints[service.slug]}
-                        </span>
-                      ) : null}
+                      {serviceNavName(service)}
                     </NavLink>
-                  ))}
-                </div>
-              ))}
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li>
-          <NavLink
-            href="/gallery"
-            className={mobileLinkClass(pathname === '/gallery')}
-            onClick={() => { setMobileOpen(false); trackNavigation('Mobile Gallery') }}
-          >
-            Gallery
-          </NavLink>
-        </li>
+          <li>
+            <NavLink
+              href="/gallery"
+              className={mobileLinkClass(pathname === '/gallery')}
+              onClick={() => { closeMobileMenu(); trackNavigation('Mobile Gallery') }}
+            >
+              Gallery
+            </NavLink>
+          </li>
 
-        <li>
-          <button
-            type="button"
-            className="flex w-full items-center justify-between py-3 text-lg font-semibold text-white"
-            onClick={() => setMobileLearnOpen((open) => !open)}
-            aria-expanded={mobileLearnOpen}
-            aria-controls="mobile-learn-submenu"
-          >
-            Learn
-            <ChevronDown
-              size={22}
-              className={cn('text-white/70 transition-transform', mobileLearnOpen && 'rotate-180')}
-              aria-hidden
-            />
-          </button>
-          <div
-            ref={mobileLearnPanelRef}
-            id="mobile-learn-submenu"
-            className={cn(
-              'grid transition-all duration-300 ease-premium',
-              mobileLearnOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-            )}
-          >
-            <div className="overflow-hidden border-l border-white/10 pl-4">
-              <NavLink
-                href="/learn"
-                className={mobileSubLinkClass(pathname === '/learn')}
-                onClick={() => { setMobileOpen(false); trackNavigation('Mobile All Guides') }}
-              >
-                All Guides
-              </NavLink>
-              {learnMegaColumns.map((column) => {
-                const mobileLinks = column.links.filter((link) => {
-                  if (column.key !== 'library') return true
-                  return link.href !== '/learn' && link.href !== '/gallery' && link.href !== '/contact'
-                })
-
-                return (
-                  <div key={column.key} className="pt-4">
-                    <p className="text-base font-semibold text-white">
-                      {column.label}
-                    </p>
-                    <p className="pb-2 text-sm text-white/75">{column.desc}</p>
-                    {mobileLinks.map((link) => (
-                      <NavLink
-                        key={link.href}
-                        href={link.href}
-                        className={mobileSubLinkClass(pathname === link.href)}
-                        onClick={() => { setMobileOpen(false); trackNavigation(`Mobile ${link.label}`) }}
-                      >
-                        <span className="block truncate">{link.label}</span>
-                        {link.hint ? (
-                          <span className="mt-0.5 block truncate text-sm font-normal text-white/70">
-                            {link.hint}
-                          </span>
-                        ) : null}
-                      </NavLink>
-                    ))}
-                  </div>
-                )
-              })}
+          <li>
+            <button
+              type="button"
+              className="flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left text-lg font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark"
+              onClick={() => {
+                setMobileLearnOpen((open) => !open)
+                setMobileServicesOpen(false)
+              }}
+              aria-expanded={mobileLearnOpen}
+              aria-controls="mobile-learn-submenu"
+            >
+              <span>Learn</span>
+              <ChevronDown
+                size={22}
+                className={cn('shrink-0 text-white/70 transition-transform', mobileLearnOpen && 'rotate-180')}
+                aria-hidden
+              />
+            </button>
+            <div
+              ref={mobileLearnPanelRef}
+              id="mobile-learn-submenu"
+              hidden={!mobileLearnOpen}
+              className={cn(!mobileLearnOpen && 'hidden')}
+            >
+              <div className="border-l border-white/10 pb-3 pl-4">
+                {MOBILE_LEARN_LINKS.map((link) => (
+                  <NavLink
+                    key={link.href}
+                    href={link.href}
+                    className={mobileSubLinkClass(pathname === link.href || pathname.startsWith(`${link.href}/`))}
+                    onClick={() => { closeMobileMenu(); trackNavigation(`Mobile ${link.label}`) }}
+                  >
+                    <span className="block">{link.label}</span>
+                    <span className="mt-0.5 block text-sm font-normal text-white/65">{link.hint}</span>
+                  </NavLink>
+                ))}
+              </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li>
-          <NavLink
-            href="/about"
-            className={mobileLinkClass(pathname === '/about')}
-            onClick={() => { setMobileOpen(false); trackNavigation('Mobile About') }}
-          >
-            About
-          </NavLink>
-        </li>
+          <li>
+            <NavLink
+              href="/about"
+              className={mobileLinkClass(pathname === '/about')}
+              onClick={() => { closeMobileMenu(); trackNavigation('Mobile About') }}
+            >
+              About
+            </NavLink>
+          </li>
 
-        <li>
-          <NavLink
-            href="/contact"
-            className={mobileLinkClass(pathname === '/contact')}
-            onClick={() => { setMobileOpen(false); trackNavigation('Mobile Contact') }}
-          >
-            Contact
-          </NavLink>
-        </li>
-      </ul>
-      <div className="hidden shrink-0 md:block lg:hidden">
-        <StickyCtaBar embedded onNavigate={() => setMobileOpen(false)} />
+          <li>
+            <NavLink
+              href="/contact"
+              className={mobileLinkClass(pathname === '/contact')}
+              onClick={() => { closeMobileMenu(); trackNavigation('Mobile Contact') }}
+            >
+              Contact
+            </NavLink>
+          </li>
+        </ul>
+      </nav>
+      <div className="shrink-0">
+        <StickyCtaBar embedded onNavigate={closeMobileMenu} />
       </div>
     </div>
   )
@@ -951,7 +917,7 @@ export default function Navbar() {
       <nav
         className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:items-stretch lg:gap-6 lg:px-8 lg:py-0"
       >
-        <NavLink prefetch={false} href="/" className="flex min-w-0 items-center gap-3 lg:col-start-1 lg:row-start-1 lg:py-4" aria-label="A1 Property Services home">
+        <NavLink prefetch={false} href="/" className="flex min-w-0 items-center gap-3 lg:col-start-1 lg:row-start-1 lg:py-4">
           <LogoMark size="lg" />
           <span className="flex min-w-0 flex-col justify-center leading-none">
             <span className="truncate text-[0.9375rem] font-bold tracking-[-0.02em] text-white sm:text-[1.0625rem] lg:text-lg">
@@ -1129,39 +1095,35 @@ export default function Navbar() {
           </Button>
         </div>
 
-        <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2 lg:hidden">
           <a
             href={`tel:${siteConfig.phone}`}
             data-track-phone="Navbar Mobile"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-brand-gold transition-colors hover:bg-white/10"
-            aria-label="Call us"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark"
+            aria-label={`Call ${siteConfig.phoneDisplay}`}
           >
-            <Phone size={18} aria-hidden />
+            <Phone size={20} className="text-brand-gold" aria-hidden />
           </a>
           <button
             ref={mobileToggleRef}
             type="button"
-            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-brand-gold transition-colors hover:bg-white/10"
+            className={cn(
+              'nav-menu-toggle inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-md px-2.5 text-white transition-[background-color,padding] duration-300 ease-premium hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark',
+              mobileOpen && 'is-open',
+            )}
             onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
+            aria-haspopup="dialog"
           >
-            <span className="relative block h-6 w-6" aria-hidden>
-              <Menu
-                size={24}
-                className={cn(
-                  'absolute inset-0 transition-opacity duration-150',
-                  mobileOpen ? 'opacity-0' : 'opacity-100',
-                )}
-              />
-              <X
-                size={24}
-                className={cn(
-                  'absolute inset-0 transition-opacity duration-150',
-                  mobileOpen ? 'opacity-100' : 'opacity-0',
-                )}
-              />
+            <span className="nav-menu-toggle__icon" aria-hidden>
+              <span className="nav-menu-toggle__bar" />
+              <span className="nav-menu-toggle__bar" />
+              <span className="nav-menu-toggle__bar" />
+            </span>
+            <span className="nav-menu-toggle__label text-sm font-semibold tracking-wide">
+              Menu
             </span>
           </button>
         </div>

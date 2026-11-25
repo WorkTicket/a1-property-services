@@ -108,6 +108,8 @@ const siteImages = {
   aboutSecondary: img('about-secondary.webp'),
   aboutCrew: img('about-crew.webp'),
   aboutTeam: img('about-team.webp'),
+  /** Static location map for homepage/contact (no Maps iframe). */
+  locationMap: img('location-map.webp'),
   uniPanthers: img('uni-panthers.webp'),
   cityIntro: img('city-intro.webp'),
   cityWhy: img('city-why.webp'),
@@ -743,10 +745,11 @@ export function getCityWhyImage(slug: string): CityContentImage {
 // Exports
 export { siteImages, galleryProjects }
 
-export const homepageGalleryPreview: GalleryBeforeAfterProject[] = galleryProjects.filter(
-  (p): p is GalleryBeforeAfterProject =>
-    !p.showcase && Boolean(p.before) && ['wall-2', 'wall-3', 'patio-ba-4', 'driveway-ba-2'].includes(p.id),
-)
+/** Homepage before/after preview — hardscape mix (wall, patio, driveway); keep ≤3. */
+const homepageGalleryPreviewIds = ['wall-2', 'patio-ba-4', 'driveway-ba-2'] as const
+export const homepageGalleryPreview: GalleryBeforeAfterProject[] = homepageGalleryPreviewIds
+  .map((id) => galleryProjects.find((p) => p.id === id))
+  .filter((p): p is GalleryBeforeAfterProject => Boolean(p && !p.showcase && p.before))
 
 export const hubGalleryPreview: GalleryBeforeAfterProject[] = galleryProjects.filter(
   (p): p is GalleryBeforeAfterProject =>

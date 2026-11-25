@@ -2,33 +2,11 @@ import Link from 'next/link'
 import { getServicePageHref, hardscapeServices, services } from '@/lib/services'
 import Button from '@/components/ui/Button'
 import FadeIn from '@/components/motion/FadeIn'
-import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
 
 const catalog = [...services, ...hardscapeServices]
 
-/** Cutout assets (~192px) matched to mobile display width for Lighthouse. */
+/** Cutout assets (~192px) matched to mobile display width for Lighthouse. Hardscape first for spring. */
 const featured = [
-  {
-    slug: 'landscape-installation',
-    image: '/service-icons/landscape-installation.webp',
-    width: 192,
-    height: 161,
-    titleLines: ['Landscape', 'Installation'] as const,
-  },
-  {
-    slug: 'lawn-care',
-    image: '/service-icons/lawn-care.webp',
-    width: 192,
-    height: 183,
-    titleLines: ['Lawn Care', '& Mowing'] as const,
-  },
-  {
-    slug: 'landscape-maintenance',
-    image: '/service-icons/landscape-maintenance.webp',
-    width: 192,
-    height: 147,
-    titleLines: ['Landscape', 'Maintenance'] as const,
-  },
   {
     slug: 'retaining-walls',
     image: '/service-icons/retaining-walls.webp',
@@ -49,6 +27,27 @@ const featured = [
     width: 192,
     height: 128,
     titleLines: ['Paver', 'Driveways'] as const,
+  },
+  {
+    slug: 'landscape-installation',
+    image: '/service-icons/landscape-installation.webp',
+    width: 192,
+    height: 161,
+    titleLines: ['Landscape', 'Installation'] as const,
+  },
+  {
+    slug: 'lawn-care',
+    image: '/service-icons/lawn-care.webp',
+    width: 192,
+    height: 183,
+    titleLines: ['Lawn Care', '& Mowing'] as const,
+  },
+  {
+    slug: 'landscape-maintenance',
+    image: '/service-icons/landscape-maintenance.webp',
+    width: 192,
+    height: 147,
+    titleLines: ['Landscape', 'Maintenance'] as const,
   },
   {
     slug: 'ponds-water-features',
@@ -89,18 +88,17 @@ export default function HomeServices() {
           <p className="section-eyebrow">What We Do</p>
           <h2 className="section-heading mt-4">Our Services</h2>
           <p className="stack-lead text-lg leading-relaxed text-brand-body">
-            From weekly mowing to retaining walls and paver installs — built for Cedar Falls,
-            Waterloo, and Black Hawk County.
+            Retaining walls, paver patios, and driveways first — plus lawn care and full installs
+            for Cedar Falls, Waterloo, and Black Hawk County.
           </p>
         </FadeIn>
 
-        <StaggerContainer as="ul" className="home-services-stage stack-content">
+        <ul className="home-services-stage stack-content">
           {homeServices.map((service) => (
-            <StaggerItem as="li" key={service.slug} className="home-services-tile min-w-0">
+            <li key={service.slug} className="home-services-tile min-w-0">
               <Link
                 href={getServicePageHref(service.slug)}
                 className="home-services-link group"
-                aria-label={service.name}
               >
                 <span className="home-services-cutout" aria-hidden>
                   <span className="home-services-glow" />
@@ -121,9 +119,9 @@ export default function HomeServices() {
                   <span className="block">{service.titleLines[1]}</span>
                 </h3>
               </Link>
-            </StaggerItem>
+            </li>
           ))}
-        </StaggerContainer>
+        </ul>
 
         <FadeIn className="stack-cta text-center" delay={0.12}>
           <Button href="/services">View All Services &rarr;</Button>

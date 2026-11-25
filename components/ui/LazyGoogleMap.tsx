@@ -1,46 +1,46 @@
-'use client'
-
-import { useState } from 'react'
-import { getGoogleMapsEmbedUrl, siteConfig } from '@/lib/metadata'
+import { siteConfig } from '@/lib/metadata'
+import { siteImages } from '@/lib/images'
+import { cn } from '@/lib/utils'
 
 type LazyGoogleMapProps = {
   title?: string
   className?: string
 }
 
-/** Click-to-load maps facade so Google Maps JS never competes with LCP. */
+function getGoogleMapsPlaceUrl(): string {
+  return `https://www.google.com/maps/search/?api=1&query_place_id=${siteConfig.googlePlaceId}`
+}
+
+/** Static map image — no click-to-load facade, no Maps iframe/JS on page load. */
 export default function LazyGoogleMap({
   title = 'A1 Property Services location',
   className = 'h-[320px] w-full md:h-[420px]',
 }: LazyGoogleMapProps) {
-  const [src, setSrc] = useState<string | null>(null)
   const { address } = siteConfig
-
-  if (src) {
-    return (
-      <iframe
-        title={title}
-        src={src}
-        className={`${className} border-0`}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-      />
-    )
-  }
+  const href = getGoogleMapsPlaceUrl()
+  const label = `${address.street}, ${address.city}, ${address.state} ${address.zip}`
 
   return (
-    <button
-      type="button"
-      onClick={() => setSrc(getGoogleMapsEmbedUrl())}
-      className={`${className} flex flex-col items-center justify-center gap-2 bg-brand-stone text-center text-sm text-brand-body transition-colors hover:bg-brand-green-100`}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn('group relative block overflow-hidden bg-brand-stone', className)}
+      aria-label={`Open ${title} in Google Maps`}
     >
-      <span className="font-semibold text-brand-dark">View map</span>
-      <span>
-        {address.street}
-        <br />
-        {address.city}, {address.state} {address.zip}
+      <img
+        src={siteImages.locationMap}
+        alt={`Map showing ${label}`}
+        width={960}
+        height={640}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-4 pb-3 pt-10 text-sm font-semibold text-white">
+        {label}
+        <span className="mt-0.5 block text-xs font-medium text-white/85">Open in Google Maps</span>
       </span>
-    </button>
+    </a>
   )
 }

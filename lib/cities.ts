@@ -119,13 +119,13 @@ export const cities: City[] = [
       'Waterloo yards vary block by block. Older neighborhoods need careful tree and bed work under mature canopy. Newer developments need plantings, grade, and layout that fit the lot. We serve downtown Waterloo, the Crossroads corridor, and residential streets across Black Hawk County the same way: show up, price honestly, and build for Iowa clay and freeze-thaw.',
     ],
     introBody2: [
-      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, seasonal lawn care, and winter snow contracts in Waterloo, IA. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. For a deeper Waterloo overview, read our Waterloo landscaping services article, then request a free quote. We typically respond within 24 hours.',
+      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, seasonal lawn care, and winter snow contracts in Waterloo, IA. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. Spring hardscape schedules for walls, patios, and driveways fill early — start with our retaining wall, paver patio, or paver driveway pages, then request a free quote. For a deeper Waterloo overview, read our Waterloo landscaping services article. We typically respond within 24 hours.',
     ],
     servicesIntro:
-      'Choose a Waterloo service below for local details, or call (319) 464-1889 for a free on-site quote.',
+      'Choose a Waterloo service below for local details, or call (319) 464-1889 for a free on-site quote. Hardscape hiring pages for retaining walls, patios, and driveways are linked from the service cards.',
     uniqueContent: {
       heading: 'Reliable Landscaping Across Waterloo, Iowa',
-      body: 'Tight lots near downtown, larger suburban yards, and commercial sites along the Crossroads corridor all need different access and scheduling. Hardscape gets proper base prep. Beds get clean edges. You stay in the loop. If you searched for a Waterloo landscaper or lawn care in Waterloo, Iowa, this hub is the right starting point for coverage and quotes.',
+      body: 'Tight lots near downtown, larger suburban yards, and commercial sites along the Crossroads corridor all need different access and scheduling. Hardscape gets proper base prep — see real Cedar Falls wall, patio, and driveway projects for how we build for Black Hawk County freeze-thaw, then book a Waterloo walkthrough. Beds get clean edges. You stay in the loop. If you searched for a Waterloo landscaper or lawn care in Waterloo, Iowa, this hub is the right starting point for coverage and quotes.',
     },
     faqs: [
       {
@@ -138,7 +138,11 @@ export const cities: City[] = [
       },
       {
         q: 'Do you install retaining walls in Waterloo?',
-        a: 'Yes. We build retaining walls for Waterloo, IA properties with drainage and base prep for Black Hawk County clay and freeze-thaw. Free on-site quotes.',
+        a: 'Yes. We build retaining walls for Waterloo, IA properties with drainage and base prep for Black Hawk County clay and freeze-thaw. See our retaining wall hiring page for process and project proof, then call for a free on-site quote.',
+      },
+      {
+        q: 'Do you install paver patios and driveways in Waterloo?',
+        a: 'Yes. We install paver patios and vehicle-depth paver driveways for Waterloo lots with compacted bases built for Iowa freeze-thaw. Start on the patio or driveway hiring pages, then request a free spring estimate.',
       },
       {
         q: 'Can you fix a yard that floods after rain in Waterloo?',

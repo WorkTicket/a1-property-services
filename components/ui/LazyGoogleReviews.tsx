@@ -1,45 +1,7 @@
-'use client'
-
-import { useEffect, useRef, useState, type ComponentType } from 'react'
-
-export default function LazyGoogleReviews() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [Reviews, setReviews] = useState<ComponentType | null>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-
-    let cancelled = false
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        void import('@/components/ui/GoogleReviews').then((mod) => {
-          if (!cancelled) setReviews(() => mod.default)
-        })
-        observer.disconnect()
-      },
-      { rootMargin: '400px' },
-    )
-
-    observer.observe(el)
-    return () => {
-      cancelled = true
-      observer.disconnect()
-    }
-  }, [])
-
-  return (
-    <div ref={ref}>
-      {Reviews ? (
-        <Reviews />
-      ) : (
-        // Reserve measured final section height (mobile stacked cards ~1377px,
-        // desktop 3-col ~789px) so swapping in reviews does not shove the footer (CLS).
-        <section className="section bg-white" aria-hidden>
-          <div className="section-inner min-h-[88rem] md:min-h-[52rem]" />
-        </section>
-      )}
-    </div>
-  )
-}
+/**
+ * Formerly a below-fold dynamic import with a guessed min-height placeholder.
+ * Under Slow 4G (PSI), the chunk loaded mid-scroll while the placeholder was
+ * ~1408px and the real section ~790px — a ~0.43 CLS attributed to <footer>.
+ * Render the real reviews section from first paint so height stays stable.
+ */
+export { default } from '@/components/ui/GoogleReviews'

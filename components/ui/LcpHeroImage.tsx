@@ -62,8 +62,9 @@ export default function LcpHeroImage({
         width={dimensions?.width ?? 1920}
         height={dimensions?.height ?? 1440}
         loading="eager"
-        decoding="sync"
-        fetchPriority="high"
+        // Keep auto: high priority competed with H1 LCP and slowed mobile scores.
+        decoding="async"
+        fetchPriority="auto"
         data-hero-lcp=""
         className="absolute inset-0 h-full w-full object-cover"
         style={imgStyle}

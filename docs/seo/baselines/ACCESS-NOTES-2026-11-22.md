@@ -2,9 +2,9 @@
 
 ## GSC
 
-- Attempted with Google account on the implementing workstation.
-- Property `sc-domain:a1pslandscape.com` / URL-prefix property: **not accessible** (verification / permission gap).
-- **Action needed:** grant `wehrcoltonduane@gmail.com` (or export CSVs from an owner account) into this folder per README naming.
+- URL-prefix property `https://a1pslandscape.com/` is accessible as `wehrcoltonduane@gmail.com` (session notes: `GSC-SESSION-2026-11-22.md`).
+- Domain property `sc-domain:a1pslandscape.com` still not shared to this account (optional; URL-prefix is enough for sitemap + indexing + performance).
+- Sitemap `sitemap.xml` submitted 2026-11-22.
 
 ## Ahrefs / Semrush
 

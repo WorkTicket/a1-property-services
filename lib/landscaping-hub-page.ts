@@ -43,7 +43,7 @@ export const landscapingHubPage = {
   eyebrow: 'Cedar Falls, Iowa',
   h1: 'Hardscape & Landscaping Services in Cedar Falls',
   heroHeading:
-    'Hire A1 for retaining walls, paver patios, driveways, lawn care, and full installs built for Cedar Falls, Waterloo, and Black Hawk County.',
+    'Spring hardscape schedules fill early — hire A1 for retaining walls, paver patios, and driveways in Cedar Falls, Waterloo, and Black Hawk County.',
   introHeading: 'Hardscape and Full-Service Landscaping Menu',
   introParagraphs: [
     'This page is the hiring menu for Cedar Falls hardscape and landscaping services: retaining walls, custom patios, paver driveways, water features, lawn care, and full installs. We are locally owned in Cedar Falls, Iowa (50613) and work across Waterloo and Black Hawk County.',
@@ -51,7 +51,7 @@ export const landscapingHubPage = {
   ],
   coreServicesHeading: 'Hardscape & Landscape Services',
   coreServicesIntro:
-    'Hardscaping in Cedar Falls usually means a wall, a patio, a driveway, or a combination. From retaining walls built for freeze-thaw to custom paver patios, paver driveways, and water features, our crew focuses on work that lasts: drainage that works, quality materials, and clear written estimates.',
+    'Hardscaping in Cedar Falls usually means a wall, a patio, a driveway, or a combination. From retaining walls built for freeze-thaw to custom paver patios, paver driveways, and water features, our crew focuses on work that lasts: drainage that works, quality materials, and clear written estimates. Request a spring estimate early so walls and patio installs land on the calendar before the busy season.',
   featuredServices: [
     { label: 'Retaining Wall', href: '/retaining-wall-in-cedar-falls' },
     { label: 'Paver Patio', href: '/paver-patio-installation' },
@@ -76,11 +76,12 @@ export const landscapingHubPage = {
       imageAlt: 'Paver patio installation in a backyard',
     },
     {
-      title: 'Water Feature: Garden',
-      description: 'Backyard pond with aquatic plants and natural stone edging.',
-      href: '/cedar-falls-water-features',
-      image: '/images/water-feature-image-3.webp',
-      imageAlt: 'Water feature installation with natural stone',
+      title: 'Paver Driveway: Replacement',
+      description:
+        'Failed concrete replaced with a bordered interlocking paver drive on a vehicle-depth base built for Iowa winters.',
+      href: '/gallery/paver-driveway-replacement-cedar-falls',
+      image: '/images/driveway-after-2.webp',
+      imageAlt: 'Paver driveway replacement in Cedar Falls',
     },
     {
       title: 'Full Landscape Install: Cedar Falls & Waterloo',
@@ -230,5 +231,5 @@ export const landscapingHubPage = {
   contactIntro:
     'Call or fill out the form. We get back quickly with a free estimate.',
   closingCopy:
-    'Want a quote? The Cedar Falls and Waterloo crew handles lawn care, hardscape installs, and full landscape projects.',
+    'Want a spring hardscape quote? The Cedar Falls and Waterloo crew books retaining walls, paver patios, and driveways early — then lawn care and full landscape installs around the same calendar.',
 }

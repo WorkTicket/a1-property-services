@@ -7,7 +7,7 @@ export const siteConfig = {
   homeTitle: 'A1 Landscaping Cedar Falls, IA | A1 Property Services',
   url: 'https://a1pslandscape.com',
   description:
-    `A1 Landscaping (A1 Property Services) in Cedar Falls & Waterloo, IA. Walls, paver patios & lawn care since ${FOUNDING_YEAR}. Free quote: (319) 464-1889.`,
+    `A1 Landscaping (A1 Property Services) in Cedar Falls & Waterloo, IA. Retaining walls, paver patios & driveways since ${FOUNDING_YEAR}. Free quote: (319) 464-1889.`,
   phone: '+13194641889',
   phoneDisplay: '+1 (319) 464-1889',
   email: 'a1propertyservices0219@gmail.com',

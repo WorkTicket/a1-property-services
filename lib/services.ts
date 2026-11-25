@@ -1130,7 +1130,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'A paver driveway is one of the strongest curb appeal upgrades you can make. Unlike asphalt that softens in summer and concrete that cracks in winter, interlocking pavers flex through Iowa freeze-thaw and can be repaired one unit at a time.',
       'Driveways need a deeper base than patios. We excavate 12 to 18 inches, compact crushed aggregate in lifts, set rigid edge restraint, and lay interlocking patterns like herringbone so the surface stays level under daily vehicle traffic for decades.',
     ],
-    relatedBlogSlug: 'driveway-paver-installation',
+    relatedBlogSlug: 'paver-driveway-cost-cedar-falls',
   },
   'ponds-water-features': {
     heading: 'Custom Water Features for Cedar Falls and Waterloo Properties',

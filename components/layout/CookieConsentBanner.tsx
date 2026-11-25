@@ -30,7 +30,7 @@ export default function CookieConsentBanner() {
   useEffect(() => {
     if (consent !== null) return
     const frame = window.requestAnimationFrame(() => {
-      rejectRef.current?.focus()
+      rejectRef.current?.focus({ preventScroll: true })
     })
 
     function onKeyDown(event: KeyboardEvent) {

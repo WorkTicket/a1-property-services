@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import localFont from 'next/font/local'
 import '../styles/globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
@@ -24,30 +23,6 @@ const adsId = isValidAdsId(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
 /** Prefer Ads ID in the script URL so Google Ads scanners find AW-… in page source. */
 const googleTagId = adsId || gaId
 const googleTagsBootstrap = buildGoogleTagsBootstrap(gaId, adsId)
-
-/**
- * Self-hosted fonts (Phase 7): builds must not call fonts.google.com.
- * CI Lighthouse previously failed when next/font/google could not fetch Inter.
- */
-const playfair = localFont({
-  src: [{ path: './fonts/PlayfairDisplay-Bold.woff2', weight: '700', style: 'normal' }],
-  variable: '--font-display',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: 'Times New Roman',
-})
-
-const inter = localFont({
-  src: [
-    { path: './fonts/Inter-Regular.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/Inter-Medium.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/Inter-SemiBold.woff2', weight: '600', style: 'normal' },
-  ],
-  variable: '--font-body',
-  display: 'swap',
-  preload: false,
-  adjustFontFallback: 'Arial',
-})
 
 export const metadata: Metadata = {
   title: {
@@ -102,13 +77,8 @@ export default function RootLayout({
 }) {
   const localBusinessJsonLd = buildLocalBusinessJsonLd()
 
-  // Apply next/font CSS variables on first paint so size-adjusted fallbacks match
-  // from frame 1. @font-face files still load deferred via SitePreloaderHead
-  // (preload: false + rocket-fonts.css) so they do not compete with LCP.
-  const fontVariables = `${playfair.variable} ${inter.variable}`
-
   return (
-    <html lang="en" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <SitePreloaderHead />
         <link rel="icon" href="/images/icon.webp" type="image/webp" />

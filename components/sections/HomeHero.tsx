@@ -41,7 +41,7 @@ export default function HomeHero() {
             <HeroCopyDeferred
               eyebrow={establishedEyebrow()}
               title={"A1 Landscaping\nCedar Falls|A yard you're proud to come home to"}
-              subtitle="Paver patios, retaining walls, and full outdoor installs for Cedar Falls, Waterloo, and Black Hawk County homeowners."
+              subtitle="Spring hardscape schedules fill early — book retaining walls, paver patios, and driveways now for Cedar Falls, Waterloo, and Black Hawk County."
               evenTitleLines
               textWash
               titleMaxWidth="44rem"

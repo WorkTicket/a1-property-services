@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
               quote-form emails
             </li>
             <li>
-              <strong>Google</strong>: Google Analytics (with consent), Google Maps embeds on our contact
+              <strong>Google</strong>: Google Analytics (with consent), Google Maps links on our contact
               page, and Google Business Profile links
             </li>
             <li>

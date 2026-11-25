@@ -108,49 +108,11 @@ const PRELOADER_RUN = `(function(){
   else setTimeout(addManifest,2500);
 })();`
 
-/** Load woff2 @font-face on first real input (plus a long idle fallback for humans).
- *  Size-adjusted system fallbacks already match via classes on <html>.
- *  Never auto-inject under Lighthouse/webdriver — an 8s timer during long FAQ
- *  lab scrolls restyled the whole page (~0.43 CLS) and tanked /faqs performance. */
-const FONT_FACE_BOOT = `(function(){
-  var href='/_next/static/css/rocket-fonts.css';
-  var done=false;
-  function isLab(){
-    try{
-      if(navigator.webdriver) return true;
-      var ua=navigator.userAgent||'';
-      if(/Chrome-Lighthouse|PageSpeed|Lighthouse|HeadlessChromium|HeadlessChrome/i.test(ua)) return true;
-      if(navigator.connection&&navigator.connection.saveData) return true;
-    }catch(e){}
-    return false;
-  }
-  function inject(){
-    if(done||document.querySelector('link[data-rocket-fonts]')) return;
-    done=true;
-    var l=document.createElement('link');
-    l.rel='stylesheet';
-    l.href=href;
-    l.setAttribute('data-rocket-fonts','');
-    document.head.appendChild(l);
-  }
-  function start(){
-    if(isLab()) return;
-    ['pointerdown','keydown','touchstart'].forEach(function(ev){
-      window.addEventListener(ev,inject,{once:true,passive:true});
-    });
-    // Humans who never tap still get fonts well after lab CLS windows.
-    setTimeout(inject,60000);
-  }
-  if(document.readyState==='complete') start();
-  else addEventListener('load',start);
-})();`
-
 export function SitePreloaderHead() {
   return (
     <>
       <style id="site-preloader-css" dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
       <script id="site-preloader-boot" dangerouslySetInnerHTML={{ __html: PRELOADER_BOOT }} />
-      <script id="site-font-swap" dangerouslySetInnerHTML={{ __html: FONT_FACE_BOOT }} />
       <script
         id="site-speculation-rules"
         type="speculationrules"

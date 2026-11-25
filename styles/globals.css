@@ -4,9 +4,10 @@
 
 @layer base {
   :root {
+    /* System stacks only — no woff2. Web fonts caused PSI ~0.43 footer CLS. */
     --font-display: Georgia, 'Times New Roman', serif;
     --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
-    /* Matches the fixed header before ResizeObserver runs: 64px logo + py-4 + border on small screens. */
+    /* Matches fixed header: 64px logo + py-4 + border on small screens. */
     --header-offset: 6rem;
   }
 
@@ -19,14 +20,20 @@
 
   html {
     scroll-padding-top: var(--header-offset);
-    /* clip (not hidden) so scrollbar-gutter still reserves vertical scrollbar space */
+    /* clip (not hidden) so overflow-x still allows vertical scroll */
     overflow-x: clip;
+    /* Always show classic scrollbar from first paint. `scrollbar-gutter: stable`
+       still allowed a PSI Linux HeadlessChrome width reflow (~355px taller page
+       → footer CLS 0.431) when overlay vs classic scrollbar disagreed. */
+    overflow-y: scroll;
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
+    overflow-anchor: none;
   }
 
   @media (max-width: 767px) {
-    html[data-sticky-cta-visible] {
+    /* Always reserve sticky-CTA offset so the fixed cookie banner does not
+       jump when data-sticky-cta-visible toggles (small but measurable CLS). */
+    :root {
       --mobile-cta-offset: calc(3.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
@@ -642,6 +649,8 @@
 
   @media (max-width: 767px) {
     .home-hero {
+      /* min-height only — locking height/max-height to 100svh caused PSI CLS
+         when svh resolved late and resized the hero by hundreds of px. */
       min-height: 100vh;
       min-height: 100svh;
       --hero-title-size: clamp(2.05rem, 9.2vw, 2.7rem);
@@ -928,10 +937,12 @@
     }
   }
 
-  /* Skip layout/paint for off-screen FAQ blocks (148 items) while keeping HTML for SEO. */
+  /* Skip layout/paint for off-screen FAQ blocks while keeping HTML for SEO.
+     Avoid a short contain-intrinsic-size fallback — underestimating height caused
+     large CLS (footer blamed) when sections painted during PSI scroll. */
   .faq-section-deferred {
     content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
+    contain-intrinsic-size: auto 2400px;
   }
 
   .link-touch {
