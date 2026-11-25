@@ -45,8 +45,8 @@ Cross-links from landings’ resource links + cost/install posts.
 
 ## Production Worker version
 
-- **Worker Version:** _(fill after deploy)_
-- **Deploy date:** _(fill after deploy)_
+- **Worker Version:** `df98f02b-bd77-4408-b57b-b2e6e339f5fe`
+- **Deploy date:** 2026-11-24 (America/Chicago)
 
 ## Weekly watch (GSC)
 - Brand: `a1 property services` / `a1 landscaping`
