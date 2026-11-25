@@ -261,8 +261,8 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="min-h-[320px] overflow-hidden rounded-2xl shadow-premium-lg ring-1 ring-black/5 md:min-h-[420px]">
-              <LazyGoogleMap />
+            <div className="relative min-h-[320px] overflow-hidden rounded-2xl shadow-premium-lg ring-1 ring-black/5 md:min-h-[420px] lg:h-full">
+              <LazyGoogleMap className="absolute inset-0 h-full w-full min-h-[320px] md:min-h-[420px]" />
             </div>
           </div>
         </div>
