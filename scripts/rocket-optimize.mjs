@@ -2,17 +2,17 @@
 /**
  * WP Rocket-style post-export pass:
  * - Inline leftover render-blocking CSS (Next already inlines when inlineCss is on)
- * - Move @font-face woff2 files off the critical path
+ * - Keep @font-face in critical CSS (display:optional + size-adjusted fallbacks).
+ *   Deferring woff2 faces into a late-injected stylesheet caused ~0.43 footer CLS
+ *   on PageSpeed when lab UA detection missed and fonts restyled mid-scroll.
  * - Flatten Windows RSC files so `/privacy/__next.privacy.__PAGE__.txt` 200s
  * - Copy serve.json into out/ so local audits can apply cache headers
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const OUT = path.join(ROOT, 'out')
-const FONT_CSS_HREF = '/_next/static/css/rocket-fonts.css'
-const FONT_CSS_ABS = path.join(OUT, FONT_CSS_HREF.replace(/^\//, ''))
 
 if (!existsSync(OUT)) {
   console.error('Missing out/ — run the Next.js build first')
@@ -20,7 +20,6 @@ if (!existsSync(OUT)) {
 }
 
 const cssCache = new Map()
-const fontFaces = new Set()
 
 function walk(dir, onEntry) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -42,7 +41,6 @@ function cssFromHref(href) {
 }
 
 const STYLESHEET_RE = /<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi
-const FONT_FACE_RE = /@font-face\{[^{}]*\}/g
 
 function inlineStylesheets(html) {
   return html.replace(STYLESHEET_RE, (tag) => {
@@ -50,25 +48,10 @@ function inlineStylesheets(html) {
     if (!hrefMatch) return tag
     const css = cssFromHref(hrefMatch[1])
     if (!css) return tag
-    return `<style data-rocket-inline>${css}</style>`
+    // Force optional so any residual swap cannot late-restyle the page.
+    const safe = css.replace(/font-display:\s*(swap|auto)/gi, 'font-display:optional')
+    return `<style data-rocket-inline>${safe}</style>`
   })
-}
-
-function extractWebFonts(html) {
-  // Only rewrite real <style> blocks. Running this on the full HTML also matches
-  // @font-face text embedded in RSC __next_f payloads; removing those bytes without
-  // updating Flight `T<hex>,` length prefixes desyncs the stream and hydration
-  // throws React #412 ("Connection closed") — before/after sliders go dead.
-  return html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, (block) =>
-    block.replace(FONT_FACE_RE, (rule) => {
-      // Next may emit format("woff2") or format(\"woff2\") inside inlined CSS.
-      if (!/url\(/i.test(rule) || !/format\(\\?["']?woff2/i.test(rule)) return rule
-      // optional (not swap): if the face misses the first paint window it will not
-      // restyle later — that late restyle was a ~0.43 CLS hit on long pages (FAQs).
-      fontFaces.add(rule.replace(/font-display:\s*swap/gi, 'font-display:optional'))
-      return ''
-    }),
-  )
 }
 
 function flattenRscFiles() {
@@ -94,17 +77,12 @@ walk(OUT, (full, entry) => {
   if (!entry.isFile() || !entry.name.endsWith('.html')) return
   htmlCount++
   const original = readFileSync(full, 'utf8')
-  const next = extractWebFonts(inlineStylesheets(original))
+  const next = inlineStylesheets(original)
   if (next !== original) {
     writeFileSync(full, next)
     htmlChanged++
   }
 })
-
-if (fontFaces.size > 0) {
-  mkdirSync(path.dirname(FONT_CSS_ABS), { recursive: true })
-  writeFileSync(FONT_CSS_ABS, [...fontFaces].join(''))
-}
 
 const serveSrc = path.join(ROOT, 'serve.json')
 if (existsSync(serveSrc)) {
@@ -113,5 +91,5 @@ if (existsSync(serveSrc)) {
 
 const rscCopied = flattenRscFiles()
 console.log(
-  `rocket-optimize: updated ${htmlChanged}/${htmlCount} HTML files; extracted ${fontFaces.size} @font-face rules; flattened ${rscCopied} RSC payloads`,
+  `rocket-optimize: updated ${htmlChanged}/${htmlCount} HTML files; fonts kept critical; flattened ${rscCopied} RSC payloads`,
 )
