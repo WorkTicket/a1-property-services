@@ -18,7 +18,8 @@ module.exports = {
         'http://localhost:3000/waterloo/',
         'http://localhost:3000/paver-patio-installation/',
         'http://localhost:3000/retaining-wall-in-cedar-falls/',
-        'http://localhost:3000/cedar-falls/landscape-installation/',
+        // City hub (kept); former /cedar-falls/landscape-installation 301s away after SEO recovery.
+        'http://localhost:3000/cedar-falls/',
       ],
       numberOfRuns: 5,
       settings: {
