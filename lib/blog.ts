@@ -2,7 +2,8 @@ import { countWords, minutesFromWords } from './reading-time'
 import { newerBlogPosts } from './blog-posts-new'
 import { getBlogPostImage } from './content-images'
 import { SEO_RECOVERY_REDIRECTED_BLOG_SLUGS } from './seo-recovery-data.mjs'
-import { upgradedGuideContent } from './upgraded-guide-content'
+import { buildGuideAppend, guidePrimaryServiceSlugs } from './upgraded-guide-content'
+import { getLearnMergeSources } from './learn'
 
 export type BlogPost = {
   slug: string
@@ -1441,11 +1442,18 @@ content: [
 },
 ]
 
+const sourcePostsBySlug = new Map([
+  ...allBlogPosts.map((post) => [post.slug, { slug: post.slug, content: post.content }] as const),
+  ...getLearnMergeSources().entries(),
+])
+
+/** Kept guides keep their original body; redirected articles fold in as append-only merges. */
 export const blogPosts: BlogPost[] = allBlogPosts
   .filter((post) => !redirectedBlogSlugs.has(post.slug))
   .map((post) => {
-    const upgraded = upgradedGuideContent[post.slug]
-    return upgraded ? { ...post, content: upgraded } : post
+    if (!(post.slug in guidePrimaryServiceSlugs)) return post
+    const append = buildGuideAppend(post.slug, post.content, sourcePostsBySlug)
+    return append.length > 0 ? { ...post, content: [...post.content, ...append] } : post
   })
 
 export const blogCategories = [...new Set(blogPosts.map((p) => p.category))].sort((a, b) =>

@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
   const [lead, ...body] = post.content
   const photo = getBlogPostImage(post)
 
-  function contentLinks(text: string, max = 3) {
+  function contentLinks(text: string, max = 5) {
     return getContentSegments(text, max).map((seg, i) =>
       seg.type === 'link'
         ? <Link key={i} href={seg.url} className="text-brand-green-800 underline underline-offset-2 transition-colors hover:text-brand-gold">{seg.content}</Link>
