@@ -1,6 +1,25 @@
 /** New posts targeting high-impression, high-value service terms after a long publishing gap. */
 export const newerBlogPosts = [
   {
+    slug: 'seasonal-landscape-calendar',
+    title: 'Seasonal Landscape Calendar for Cedar Falls and Waterloo',
+    excerpt:
+      'A month-by-month landscape calendar for Iowa yards: spring cleanup, summer care, fall winterizing, and when to book hardscape.',
+    date: '2026-12-18',
+    category: 'Maintenance',
+    content: [
+      'Iowa does not give you a gentle four-season brochure. Cedar Falls and Waterloo yards go from freeze to thaw, clay mud to July heat, then leaf drop and early ice. A seasonal landscape calendar is how the A1 team plans work so beds, lawns, and hardscape get the right care at the right time — not a weekend scramble after the damage is done.',
+      'Late winter and early spring (March–April): Walk the property after the snow melts. Note heaved pavers, leaning wall sections, and low spots that held ice. Cut back dead ornamental grass and remove winter debris once the ground is firm enough to walk without packing ruts. Book spring cleanup and bed edging before crabgrass pre-emergent timing. If you need a retaining wall or patio for summer use, this is when schedules fill — call early for a free on-site estimate.',
+      'Spring install window (April–June): Soil warms, rain is useful, and plant roots take off. Ideal for shrub installation, tree planting, sod, hydroseeding, and mulch refresh. Drainage and grading work is easier before summer storms. French drains and yard regrades belong on the spring or early-fall list so water has a path before the next wet stretch. We stage materials so your driveway and neighbors stay passable.',
+      'Summer (June–August): Focus on lawn height, watering depth, and bed weed control. Mow high on cool-season grass. Deep, infrequent water beats daily light sprinkles on clay. Hardscape installs still run in summer when the clay is workable; saturated weeks pause excavation. Commercial snow contracts should already be signed before fall — do not wait for the first forecast.',
+      'Fall (September–October): The best window for lawn repair, aeration, overseeding, and most plantings. Roots establish in warm soil while tops stay cool. Fall landscaping checklists usually cover leaf cleanup, cutting back spent perennials, mulching after the ground cools, and closing water features. Winterize irrigation and pumps before a hard freeze. It is also a strong window for retaining walls and paver work before the ground locks up.',
+      'Late fall into winter (November–February): Final leaf passes, protect new plantings from salt splash where needed, and confirm commercial snow priority zones, trigger depths, and access notes. The A1 crew maps gates, dumpsters, and opening times with property managers before the first storm. Mid-winter is for planning next year’s hardscape — gather photos, drainage notes, and a rough budget so spring quotes move fast.',
+      'What we pulled into this calendar from older seasonal posts: spring cleanup sequencing, fall bed winterizing, sprinkler winterization timing, and the difference between DIY checklists and a contracted maintenance plan. Use this page as the living schedule; use our lawn care, landscape maintenance, and commercial snow pages when you are ready to hire the work.',
+      'Gallery proof from Cedar Falls jobs — retaining walls, paver patios, and lawn work — shows what “done right for this climate” looks like after a season or two. Browse the gallery, then call (319) 464-1889 or request a quote online. We typically respond within 24 hours and will put the next season’s work on a written plan.',
+    ],
+  },
+
+  {
     slug: 'spring-retaining-wall-planning-cedar-falls',
     title: 'Spring Retaining Wall Planning in Cedar Falls: When to Book and What to Prep',
     excerpt:

@@ -8,8 +8,9 @@ export function isValidAdsId(id: string | undefined): id is string {
 }
 
 /**
- * Inline bootstrap matching Google's gtag snippet, plus Consent Mode so the
- * Ads tag is present for scanners while storage stays off until accept.
+ * Inline bootstrap matching Google's gtag snippet, plus Consent Mode.
+ * Analytics defaults to granted (measurement); ad storage stays denied until accept.
+ * gtag.js loads immediately so short visits are still counted.
  */
 export function buildGoogleTagsBootstrap(gaId?: string, adsId?: string): string {
   const configs: string[] = []
@@ -25,37 +26,21 @@ export function buildGoogleTagsBootstrap(gaId?: string, adsId?: string): string 
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
   window.gtag=gtag;
-  var granted=false;
-  try{granted=localStorage.getItem('a1_cookie_consent')==='accepted';}catch(e){}
-  var s=granted?'granted':'denied';
+  var adsGranted=false;
+  try{adsGranted=localStorage.getItem('a1_cookie_consent')==='accepted';}catch(e){}
+  var ads=adsGranted?'granted':'denied';
   gtag('consent','default',{
-    ad_storage:s,
-    ad_user_data:s,
-    ad_personalization:s,
-    analytics_storage:s,
+    ad_storage:ads,
+    ad_user_data:ads,
+    ad_personalization:ads,
+    analytics_storage:'granted',
     wait_for_update:0
   });
   gtag('js',new Date());
   ${configs.join('')}
-  function loadGtag(){
-    var s=document.createElement('script');
-    s.src='https://www.googletagmanager.com/gtag/js?id=${isValidAdsId(adsId) ? adsId : gaId}';
-    s.async=true;
-    document.head.appendChild(s);
-  }
-  function startGtag(){
-    var loaded=false;
-    function load(){
-      if(loaded) return;
-      loaded=true;
-      loadGtag();
-    }
-    setTimeout(load, 12000);
-    ['pointerdown','keydown','touchstart'].forEach(function(ev){
-      window.addEventListener(ev, load, {once:true, passive:true});
-    });
-  }
-  if(document.readyState==='complete') startGtag();
-  else window.addEventListener('load',startGtag);
+  var s=document.createElement('script');
+  s.src='https://www.googletagmanager.com/gtag/js?id=${isValidAdsId(adsId) ? adsId : gaId}';
+  s.async=true;
+  document.head.appendChild(s);
 })();`
 }

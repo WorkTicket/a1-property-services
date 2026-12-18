@@ -1,0 +1,326 @@
+url,category,action,target,clicks16,impr16,pos16,clicks_last28,impr_last28,reason
+/,home,keep + strengthen,,250,21772,20.6,11,897,core/money/hub page
+/about,core,keep + strengthen,,4,354,31.4,2,61,core/money/hub page
+/blog,blog index,keep + strengthen,,1,47,22.0,0,9,core/money/hub page
+/blog/backyard-patio-design-guide,blog post,301 + merge content into guide,/paver-patio-installation,1,19,12.8,0,0,overlapping topic; fold useful content into the guide
+/blog/backyard-privacy-landscaping,blog post,301 + merge content into guide,/blog/evergreen-trees-iowa-screening,0,25,5.5,0,0,overlapping topic; fold useful content into the guide
+/blog/best-paver-patterns-patios,blog post,301 + merge content into guide,/paver-patio-installation,0,174,45.3,0,0,overlapping topic; fold useful content into the guide
+/blog/best-plants-for-iowa-landscapes,blog post,keep + upgrade as guide,/blog/best-plants-for-iowa-landscapes,12,808,14.2,0,95,pillar guide
+/blog/best-retaining-wall-materials-iowa,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,1,203,40.7,0,44,overlapping topic; fold useful content into the guide
+/blog/block-wall-vs-poured-concrete,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,1,240,13.9,0,10,overlapping topic; fold useful content into the guide
+/blog/boulder-landscaping-ideas,blog post,301 + merge content into guide,/blog/front-yard-landscaping-ideas,1,41,11.7,0,1,overlapping topic; fold useful content into the guide
+/blog/brick-paver-patio-maintenance,blog post,301 + merge content into guide,/paver-patio-installation,0,17,36.2,0,0,overlapping topic; fold useful content into the guide
+/blog/cedar-falls-landscaping-companies,blog post,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,2,8.0,0,0,overlapping topic; fold useful content into the guide
+/blog/cedar-falls-landscaping-faq,blog post,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,83,6.3,0,0,overlapping topic; fold useful content into the guide
+/blog/cedar-falls-landscaping-timeline,blog post,301 + merge content into guide,/landscaping-services-in-cedar-falls,0,8,8.1,0,0,overlapping topic; fold useful content into the guide
+/blog/cedar-falls-outdoor-spaces,blog post,keep + upgrade as guide,/blog/cedar-falls-outdoor-spaces,0,9,9.6,0,0,pillar guide
+/blog/cedar-falls-weather-landscaping,blog post,301 + merge content into guide,/blog/best-plants-for-iowa-landscapes,0,2,5.0,0,0,overlapping topic; fold useful content into the guide
+/blog/commercial-landscaping-benefits,blog post,301 + merge content into guide,/services/commercial-landscaping,0,8,39.8,0,3,overlapping topic; fold useful content into the guide
+/blog/commercial-snow-removal-cedar-falls,blog post,301 + merge content into guide,/blog/snow-removal-contracts-cedar-falls,0,7,32.9,0,1,overlapping topic; fold useful content into the guide
+/blog/common-drainage-problems-iowa,blog post,301 + merge content into guide,/blog/yard-grading-guide-iowa,1,13,9.2,0,2,overlapping topic; fold useful content into the guide
+/blog/concrete-retaining-wall-iowa,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,12,6.3,0,0,overlapping topic; fold useful content into the guide
+/blog/concrete-vs-block-retaining-walls,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,1,72,10.4,0,0,overlapping topic; fold useful content into the guide
+/blog/diy-vs-professional-landscaping,blog post,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,11,26.4,0,0,overlapping topic; fold useful content into the guide
+/blog/drainage-solutions-wet-yard,blog post,301 + merge content into guide,/blog/yard-grading-guide-iowa,0,21,36.9,0,1,overlapping topic; fold useful content into the guide
+/blog/driveway-paver-installation,blog post,301 + merge content into guide,/paver-driveway-cedar-falls,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/blog/drought-tolerant-landscaping-iowa,blog post,301 + merge content into guide,/blog/best-plants-for-iowa-landscapes,0,6,5.5,0,4,overlapping topic; fold useful content into the guide
+/blog/evergreen-trees-iowa-screening,blog post,keep + upgrade as guide,/blog/evergreen-trees-iowa-screening,30,1864,8.0,0,144,pillar guide
+/blog/fall-landscaping-checklist-iowa,blog post,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,27,8.9,0,0,overlapping topic; fold useful content into the guide
+/blog/fire-pit-ideas-cedar-falls,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,10,10.8,0,1,overlapping topic; fold useful content into the guide
+/blog/flowering-shrubs-iowa,blog post,keep + upgrade as guide,/blog/flowering-shrubs-iowa,7,571,15.2,0,34,pillar guide
+/blog/french-drain-cost-iowa,blog post,keep + upgrade as guide,/blog/french-drain-cost-iowa,6,132,5.7,2,13,pillar guide
+/blog/front-yard-landscaping-ideas,blog post,keep + upgrade as guide,/blog/front-yard-landscaping-ideas,0,13,8.2,0,0,pillar guide
+/blog/garden-walkway-lighting,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,7,14.7,0,0,overlapping topic; fold useful content into the guide
+/blog/grading-drainage-importance,blog post,301 + merge content into guide,/blog/yard-grading-guide-iowa,0,20,22.4,0,0,overlapping topic; fold useful content into the guide
+/blog/hedge-pruning-tips-iowa,blog post,301 + merge content into guide,/blog/flowering-shrubs-iowa,0,100,7.5,0,7,overlapping topic; fold useful content into the guide
+/blog/how-long-does-mulch-last,blog post,301 + merge content into guide,/blog/mulch-types-comparison-iowa,0,14,12.6,0,2,overlapping topic; fold useful content into the guide
+/blog/how-to-hire-landscaper-iowa,blog post,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,16,7.6,0,0,overlapping topic; fold useful content into the guide
+/blog/hydroseeding-vs-sod-cedar-falls,blog post,keep + upgrade as guide,/blog/hydroseeding-vs-sod-cedar-falls,0,82,10.0,0,6,pillar guide
+/blog/iowa-hardscape-materials-comparison,blog post,301 + merge content into guide,/paver-patio-installation,0,161,11.5,0,0,overlapping topic; fold useful content into the guide
+/blog/iowa-landscaping-companies-comparison,blog post,keep + upgrade as guide,/blog/iowa-landscaping-companies-comparison,1,245,10.9,0,77,pillar guide
+/blog/iowa-landscaping-mistakes,blog post,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,2,16.0,0,0,overlapping topic; fold useful content into the guide
+/blog/iowa-native-plants-landscaping,blog post,301 + merge content into guide,/blog/best-plants-for-iowa-landscapes,1,38,24.4,0,6,overlapping topic; fold useful content into the guide
+/blog/iowa-soil-types-landscaping,blog post,keep + upgrade as guide,/blog/iowa-soil-types-landscaping,3,358,8.2,0,94,pillar guide
+/blog/landscape-design-cost-cedar-falls,blog post,301 + merge content into guide,/blog/landscaping-costs-cedar-falls,0,21,6.9,0,0,overlapping topic; fold useful content into the guide
+/blog/landscape-design-principles-iowa,blog post,301 + merge content into guide,/blog/front-yard-landscaping-ideas,0,15,15.2,0,0,overlapping topic; fold useful content into the guide
+/blog/landscape-edging-ideas,blog post,301 + merge content into guide,/blog/front-yard-landscaping-ideas,0,22,6.8,0,0,overlapping topic; fold useful content into the guide
+/blog/landscape-lighting-ideas,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,2,18.5,0,0,overlapping topic; fold useful content into the guide
+/blog/landscape-planning-budget,blog post,301 + merge content into guide,/blog/landscaping-costs-cedar-falls,0,4,20.8,0,0,overlapping topic; fold useful content into the guide
+/blog/landscape-project-phases,blog post,301 + merge content into guide,/landscaping-services-in-cedar-falls,0,4,5.2,0,0,overlapping topic; fold useful content into the guide
+/blog/landscaping-costs-cedar-falls,blog post,keep + upgrade as guide,/blog/landscaping-costs-cedar-falls,1,24,4.7,0,3,pillar guide
+/blog/landscaping-near-me-cedar-falls,blog post,301 + merge content into guide,/landscaping-services-in-cedar-falls,0,12,9.5,0,0,overlapping topic; fold useful content into the guide
+/blog/landscaping-roi-iowa,blog post,301 + merge content into guide,/blog/landscaping-costs-cedar-falls,0,10,14.5,0,1,overlapping topic; fold useful content into the guide
+/blog/lawn-aeration-importance-iowa,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,76,12.3,0,6,overlapping topic; fold useful content into the guide
+/blog/lawn-care-cedar-falls-iowa,blog post,keep + upgrade as guide,/blog/lawn-care-cedar-falls-iowa,0,306,20.2,0,263,pillar guide
+/blog/lawn-disease-identification-iowa,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,2,320,9.5,0,11,overlapping topic; fold useful content into the guide
+/blog/lawn-fertilization-schedule-iowa,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,2,286,9.7,0,3,overlapping topic; fold useful content into the guide
+/blog/lawn-mowing-tips-iowa,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,106,8.8,0,0,overlapping topic; fold useful content into the guide
+/blog/lawn-repair-spring-iowa,blog post,keep + upgrade as guide,/blog/lawn-repair-spring-iowa,3,180,8.8,0,2,pillar guide
+/blog/lawn-weed-control-iowa,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,201,11.3,0,2,overlapping topic; fold useful content into the guide
+/blog/mulch-types-comparison-iowa,blog post,keep + upgrade as guide,/blog/mulch-types-comparison-iowa,0,115,8.5,0,26,pillar guide
+/blog/mulching-benefits-landscape-beds,blog post,301 + merge content into guide,/blog/mulch-types-comparison-iowa,0,1,8.0,0,0,overlapping topic; fold useful content into the guide
+/blog/natural-stone-vs-paver-patio,blog post,301 + merge content into guide,/paver-patio-installation,0,472,58.0,0,0,overlapping topic; fold useful content into the guide
+/blog/natural-stone-walkway-installation,blog post,301 + merge content into guide,/paver-patio-installation,0,31,29.9,0,1,overlapping topic; fold useful content into the guide
+/blog/outdoor-fireplace-ideas,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,5,20.6,0,0,overlapping topic; fold useful content into the guide
+/blog/outdoor-kitchen-ideas-cedar-falls,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,28,18.1,0,2,overlapping topic; fold useful content into the guide
+/blog/outdoor-living-trends-2025,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,2,7.0,0,0,overlapping topic; fold useful content into the guide
+/blog/patio-cost-guide-cedar-falls,blog post,301 + merge content into guide,/paver-patio-installation,0,5,4.2,0,1,overlapping topic; fold useful content into the guide
+/blog/paver-driveway-cost-cedar-falls,blog post,301 + merge content into guide,/paver-driveway-cedar-falls,0,3,11.3,0,3,overlapping topic; fold useful content into the guide
+/blog/paver-patio-installation-cedar-falls,blog post,301 + merge content into guide,/paver-patio-installation,0,49,57.0,0,43,overlapping topic; fold useful content into the guide
+/blog/paver-patio-maintenance-iowa,blog post,301 + merge content into guide,/paver-patio-installation,0,5,2.6,0,0,overlapping topic; fold useful content into the guide
+/blog/paver-patio-planning-guide,blog post,301 + merge content into guide,/paver-patio-installation,1,167,17.8,0,0,overlapping topic; fold useful content into the guide
+/blog/paver-patio-vs-concrete-iowa,blog post,301 + merge content into guide,/paver-patio-installation,2,141,32.8,0,46,overlapping topic; fold useful content into the guide
+/blog/perennial-flowers-iowa-gardens,blog post,keep + upgrade as guide,/blog/perennial-flowers-iowa-gardens,1,249,18.8,0,21,pillar guide
+/blog/perennial-garden-design-iowa,blog post,301 + merge content into guide,/blog/best-plants-for-iowa-landscapes,0,47,17.8,0,3,overlapping topic; fold useful content into the guide
+/blog/pergola-design-installation,blog post,301 + merge content into guide,/blog/cedar-falls-outdoor-spaces,0,9,13.2,0,0,overlapping topic; fold useful content into the guide
+/blog/pond-waterfall-installation-cedar-falls,blog post,301 + merge content into guide,/cedar-falls-water-features,0,1,1.0,0,0,overlapping topic; fold useful content into the guide
+/blog/rain-garden-installation-iowa,blog post,301 + merge content into guide,/blog/yard-grading-guide-iowa,1,32,13.5,1,13,overlapping topic; fold useful content into the guide
+/blog/retaining-wall-benefits-cedar-falls,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,134,15.4,0,31,overlapping topic; fold useful content into the guide
+/blog/retaining-wall-cost-cedar-falls,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/blog/retaining-wall-drainage-importance,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,15,4.7,0,1,overlapping topic; fold useful content into the guide
+/blog/retaining-wall-permit-guide-cedar-falls,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,16,8.4,0,0,overlapping topic; fold useful content into the guide
+/blog/rock-landscaping-ideas-iowa,blog post,301 + merge content into guide,/blog/front-yard-landscaping-ideas,0,59,8.1,0,0,overlapping topic; fold useful content into the guide
+/blog/seasonal-lawn-care-tips-iowa,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,141,11.7,0,1,overlapping topic; fold useful content into the guide
+/blog/shade-garden-plants-iowa,blog post,301 + merge content into guide,/blog/best-plants-for-iowa-landscapes,0,37,10.4,0,2,overlapping topic; fold useful content into the guide
+/blog/shrub-installation-foundation-plantings,blog post,301 + merge content into guide,/blog/flowering-shrubs-iowa,0,40,11.1,0,0,overlapping topic; fold useful content into the guide
+/blog/snow-removal-contracts-cedar-falls,blog post,keep + upgrade as guide,/blog/snow-removal-contracts-cedar-falls,1,11,8.8,0,0,pillar guide
+/blog/sod-installation-tips-iowa,blog post,301 + merge content into guide,/blog/hydroseeding-vs-sod-cedar-falls,0,29,13.7,0,0,overlapping topic; fold useful content into the guide
+/blog/spring-landscape-maintenance-checklist,blog post,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,19,12.2,0,0,overlapping topic; fold useful content into the guide
+/blog/spring-landscaping-checklist-iowa,blog post,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/blog/spring-paver-patio-driveway-planning-cedar-falls,blog post,301 + merge content into guide,/paver-patio-installation,0,3,52.7,0,3,overlapping topic; fold useful content into the guide
+/blog/spring-retaining-wall-planning-cedar-falls,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,5,15.4,0,5,overlapping topic; fold useful content into the guide
+/blog/sprinkler-system-winterization,blog post,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,52,9.2,0,1,overlapping topic; fold useful content into the guide
+/blog/step-retaining-walls-garden,blog post,301 + merge content into guide,/retaining-wall-in-cedar-falls,1,14,9.2,0,0,overlapping topic; fold useful content into the guide
+/blog/tree-diseases-iowa-identification,blog post,keep + upgrade as guide,/blog/tree-diseases-iowa-identification,2,56,10.8,0,3,pillar guide
+/blog/tree-planting-guide-cedar-falls,blog post,keep + upgrade as guide,/blog/tree-planting-guide-cedar-falls,2,9,13.4,0,0,pillar guide
+/blog/tree-removal-cedar-falls,blog post,keep + upgrade as guide,/blog/tree-removal-cedar-falls,1,59,27.4,0,34,pillar guide
+/blog/tree-stump-removal-cost,blog post,301 + merge content into guide,/blog/tree-removal-cedar-falls,0,38,6.9,0,0,overlapping topic; fold useful content into the guide
+/blog/warranty-landscaping-work-iowa,blog post,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,8,4.5,0,0,overlapping topic; fold useful content into the guide
+/blog/water-feature-maintenance-iowa,blog post,301 + merge content into guide,/cedar-falls-water-features,0,7,7.4,0,0,overlapping topic; fold useful content into the guide
+/blog/waterloo-landscaping-services,blog post,301 + merge content into guide,/waterloo,0,5,6.2,0,1,overlapping topic; fold useful content into the guide
+/blog/winter-landscaping-tips-iowa,blog post,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,17,7.8,0,0,overlapping topic; fold useful content into the guide
+/blog/winterizing-landscape-beds,blog post,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,20,9.4,0,1,overlapping topic; fold useful content into the guide
+/blog/yard-composition-fertilization,blog post,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,3,21.7,0,0,overlapping topic; fold useful content into the guide
+/blog/yard-drainage-cost-cedar-falls,blog post,301 + merge content into guide,/blog/yard-grading-guide-iowa,0,14,18.6,0,0,overlapping topic; fold useful content into the guide
+/blog/yard-grading-guide-iowa,blog post,keep + upgrade as guide,/blog/yard-grading-guide-iowa,3,29,7.8,0,1,pillar guide
+/cedar-falls,town hub,keep + strengthen,,0,514,32.1,0,116,core/money/hub page
+/cedar-falls-water-features,standalone service landing,keep + strengthen,,1,743,35.0,0,71,core/money/hub page
+/cedar-falls/commercial-landscaping,town-by-service (live),301,/cedar-falls,0,3,6.7,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/drainage,town-by-service (live),keep + upgrade (add unique local proof),,1,24,6.0,0,0,earned clicks or >=50 impressions in 16 months
+/cedar-falls/excavation,town-by-service (live),keep + upgrade (add unique local proof),,1,10,18.8,0,0,earned clicks or >=50 impressions in 16 months
+/cedar-falls/grading,town-by-service (live),keep + upgrade (add unique local proof),,1,34,17.1,0,4,earned clicks or >=50 impressions in 16 months
+/cedar-falls/hydroseeding,town-by-service (live),301,/cedar-falls,0,4,9.0,0,1,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/landscape-design,town-by-service (live),301,/cedar-falls,0,32,8.9,0,20,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/landscape-installation,town-by-service (live),301,/cedar-falls,0,3,78.3,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/landscape-maintenance,town-by-service (live),301,/cedar-falls,0,0,0,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/lawn-care,town-by-service (live),301,/cedar-falls,0,40,29.6,0,3,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/mulching,town-by-service (live),301,/cedar-falls,0,1,6.0,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/outdoor-living,town-by-service (live),301,/cedar-falls,0,6,16.8,0,1,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/preservation-restoration,town-by-service (live),301,/cedar-falls,0,4,10.5,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/residential-landscaping,town-by-service (live),301,/cedar-falls,0,3,78.0,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/rock-landscaping,town-by-service (live),301,/cedar-falls,0,6,10.2,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/shrub-installation,town-by-service (live),301,/cedar-falls,0,0,0,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/snow-removal,town-by-service (live),301,/cedar-falls,0,24,24.7,0,9,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/sod-installation,town-by-service (live),301,/cedar-falls,0,5,10.2,0,3,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/tree-planting,town-by-service (live),301,/cedar-falls,0,2,4.0,0,0,thin near-duplicate; send to town hub which covers all services
+/cedar-falls/tree-service,town-by-service (live),301,/cedar-falls,0,5,4.8,0,0,thin near-duplicate; send to town hub which covers all services
+/contact,core,keep + strengthen,,4,1764,57.1,0,47,core/money/hub page
+/denver,town hub,keep + strengthen,,2,459,30.7,0,107,core/money/hub page
+/dike,town hub,keep + strengthen,,0,130,27.7,0,24,core/money/hub page
+/dunkerton,town hub,keep + strengthen,,1,143,61.8,0,11,core/money/hub page
+/dunkerton/commercial-landscaping,town-by-service (live),301,/services/commercial-landscaping,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/drainage,town-by-service (live),301,/services/drainage,0,2,5.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/excavation,town-by-service (live),301,/services/excavation,0,8,6.0,0,2,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/grading,town-by-service (live),301,/services/grading,0,4,20.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/hydroseeding,town-by-service (live),301,/services/hydroseeding,0,4,15.8,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/landscape-design,town-by-service (live),301,/services/landscape-design,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/landscape-installation,town-by-service (live),301,/services/landscape-installation,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/landscape-maintenance,town-by-service (live),301,/services/landscape-maintenance,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/lawn-care,town-by-service (live),301,/services/lawn-care,0,11,3.2,0,2,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/mulching,town-by-service (live),301,/services/mulching,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/outdoor-living,town-by-service (live),301,/services/outdoor-living,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/preservation-restoration,town-by-service (live),301,/services/preservation-restoration,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/residential-landscaping,town-by-service (live),301,/services/residential-landscaping,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/rock-landscaping,town-by-service (live),301,/services/rock-landscaping,0,1,7.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/shrub-installation,town-by-service (live),301,/services/shrub-installation,0,1,65.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/snow-removal,town-by-service (live),301,/services/snow-removal,0,6,2.2,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/sod-installation,town-by-service (live),301,/services/sod-installation,0,2,7.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/tree-planting,town-by-service (live),301,/services/tree-planting,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/dunkerton/tree-service,town-by-service (live),keep + upgrade (add unique local proof),,1,15,8.1,0,0,earned clicks or >=50 impressions in 16 months
+/elk-run-heights,town hub,keep + strengthen,,0,145,38.7,0,18,core/money/hub page
+/elk-run-heights/commercial-landscaping,town-by-service (live),301,/services/commercial-landscaping,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/drainage,town-by-service (live),301,/services/drainage,0,2,21.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/excavation,town-by-service (live),301,/services/excavation,0,1,9.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/grading,town-by-service (live),301,/services/grading,0,1,7.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/hydroseeding,town-by-service (live),301,/services/hydroseeding,0,2,5.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/landscape-design,town-by-service (live),301,/services/landscape-design,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/landscape-installation,town-by-service (live),301,/services/landscape-installation,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/landscape-maintenance,town-by-service (live),301,/services/landscape-maintenance,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/lawn-care,town-by-service (live),301,/services/lawn-care,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/mulching,town-by-service (live),301,/services/mulching,0,2,12.0,0,1,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/outdoor-living,town-by-service (live),301,/services/outdoor-living,0,1,1.0,0,1,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/preservation-restoration,town-by-service (live),301,/services/preservation-restoration,0,3,13.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/residential-landscaping,town-by-service (live),301,/services/residential-landscaping,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/rock-landscaping,town-by-service (live),301,/services/rock-landscaping,0,1,5.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/shrub-installation,town-by-service (live),301,/services/shrub-installation,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/snow-removal,town-by-service (live),301,/services/snow-removal,0,4,2.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/sod-installation,town-by-service (live),301,/services/sod-installation,0,1,10.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/tree-planting,town-by-service (live),301,/services/tree-planting,0,4,12.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/elk-run-heights/tree-service,town-by-service (live),301,/services/tree-service,0,2,4.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale,town hub,keep + strengthen,,0,197,37.2,0,72,core/money/hub page
+/evansdale/commercial-landscaping,town-by-service (live),301,/services/commercial-landscaping,0,3,37.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/drainage,town-by-service (live),301,/services/drainage,0,1,4.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/excavation,town-by-service (live),301,/services/excavation,0,5,60.2,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/grading,town-by-service (live),keep + upgrade (add unique local proof),,1,1,2.0,0,0,earned clicks or >=50 impressions in 16 months
+/evansdale/hydroseeding,town-by-service (live),301,/services/hydroseeding,0,4,14.8,0,2,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/landscape-design,town-by-service (live),301,/services/landscape-design,0,3,28.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/landscape-installation,town-by-service (live),301,/services/landscape-installation,0,2,5.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/landscape-maintenance,town-by-service (live),301,/services/landscape-maintenance,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/lawn-care,town-by-service (live),301,/services/lawn-care,0,13,6.2,0,2,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/mulching,town-by-service (live),301,/services/mulching,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/outdoor-living,town-by-service (live),301,/services/outdoor-living,0,1,2.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/preservation-restoration,town-by-service (live),301,/services/preservation-restoration,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/residential-landscaping,town-by-service (live),301,/services/residential-landscaping,0,4,7.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/rock-landscaping,town-by-service (live),301,/services/rock-landscaping,0,1,13.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/shrub-installation,town-by-service (live),301,/services/shrub-installation,0,2,6.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/snow-removal,town-by-service (live),keep + upgrade (add unique local proof),,1,17,7.1,0,1,earned clicks or >=50 impressions in 16 months
+/evansdale/sod-installation,town-by-service (live),301,/services/sod-installation,0,3,2.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/tree-planting,town-by-service (live),301,/services/tree-planting,0,2,10.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/evansdale/tree-service,town-by-service (live),301,/services/tree-service,0,10,7.9,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/faqs,core,keep + strengthen,,0,147,17.9,0,14,core/money/hub page
+/gallery,gallery index,keep + strengthen,,6,894,19.7,0,27,core/money/hub page
+/gallery/acreage-lawn-mowing-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/attached-garage-paver-driveway-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,6,16.7,0,1,"project case study, ~0 search demand but useful proof"
+/gallery/backyard-waterfall-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/corner-landscape-bed-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/decorative-border-paver-driveway-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/failing-block-retaining-wall-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/fence-line-landscape-bed-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,1,9.0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/foundation-landscape-beds-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/front-yard-lawn-mowing-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/front-yard-retaining-wall-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/garage-side-retaining-wall-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,4,42.8,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/herringbone-brick-paver-driveway-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/hillside-retaining-wall-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/island-landscape-bed-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/koi-pond-waterfall-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/modern-farmhouse-paver-driveway-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/overgrown-front-yard-mowing-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/paver-driveway-replacement-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/paver-patio-and-stone-fire-pit-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/paver-patio-pergola-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,6,40.7,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/paver-patio-replacement-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/paver-patio-with-fire-pit-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/pond-stream-stone-bridge-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/raised-paver-patio-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/timber-wall-replacement-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/gallery/walkway-landscape-beds-cedar-falls,gallery project,keep (link as proof from service pages); optional noindex,,0,0,0,0,0,"project case study, ~0 search demand but useful proof"
+/hudson,town hub,keep + strengthen,,1,862,13.1,1,180,core/money/hub page
+/hudson/commercial-landscaping,town-by-service (live),301,/services/commercial-landscaping,0,10,10.2,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/drainage,town-by-service (live),301,/services/drainage,0,1,4.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/excavation,town-by-service (live),301,/services/excavation,0,2,31.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/grading,town-by-service (live),301,/services/grading,0,4,31.8,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/hydroseeding,town-by-service (live),301,/services/hydroseeding,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/landscape-design,town-by-service (live),301,/services/landscape-design,0,2,18.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/landscape-installation,town-by-service (live),301,/services/landscape-installation,0,9,11.9,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/landscape-maintenance,town-by-service (live),301,/services/landscape-maintenance,0,2,35.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/lawn-care,town-by-service (live),keep + upgrade (add unique local proof),,1,19,7.9,0,7,earned clicks or >=50 impressions in 16 months
+/hudson/mulching,town-by-service (live),301,/services/mulching,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/outdoor-living,town-by-service (live),301,/services/outdoor-living,0,6,33.3,0,2,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/preservation-restoration,town-by-service (live),301,/services/preservation-restoration,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/residential-landscaping,town-by-service (live),301,/services/residential-landscaping,0,6,43.5,0,1,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/rock-landscaping,town-by-service (live),301,/services/rock-landscaping,0,5,9.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/shrub-installation,town-by-service (live),301,/services/shrub-installation,0,5,53.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/snow-removal,town-by-service (live),301,/services/snow-removal,0,9,9.6,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/sod-installation,town-by-service (live),301,/services/sod-installation,0,2,24.0,0,1,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/tree-planting,town-by-service (live),301,/services/tree-planting,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/hudson/tree-service,town-by-service (live),301,/services/tree-service,0,10,6.2,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/jesup,town hub,keep + strengthen,,1,217,20.3,0,85,core/money/hub page
+/la-porte-city,town hub,keep + strengthen,,0,306,30.4,0,38,core/money/hub page
+/la-porte-city/commercial-landscaping,town-by-service (live),301,/services/commercial-landscaping,0,2,11.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/drainage,town-by-service (live),301,/services/drainage,0,3,21.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/excavation,town-by-service (live),301,/services/excavation,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/grading,town-by-service (live),301,/services/grading,0,6,31.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/hydroseeding,town-by-service (live),301,/services/hydroseeding,0,2,19.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/landscape-design,town-by-service (live),301,/services/landscape-design,0,6,7.8,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/landscape-installation,town-by-service (live),301,/services/landscape-installation,0,3,5.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/landscape-maintenance,town-by-service (live),301,/services/landscape-maintenance,0,8,8.5,0,1,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/lawn-care,town-by-service (live),301,/services/lawn-care,0,10,4.2,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/mulching,town-by-service (live),301,/services/mulching,0,0,0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/outdoor-living,town-by-service (live),301,/services/outdoor-living,0,2,38.5,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/preservation-restoration,town-by-service (live),301,/services/preservation-restoration,0,2,6.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/residential-landscaping,town-by-service (live),301,/services/residential-landscaping,0,3,6.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/rock-landscaping,town-by-service (live),301,/services/rock-landscaping,0,1,4.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/shrub-installation,town-by-service (live),301,/services/shrub-installation,0,7,47.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/snow-removal,town-by-service (live),keep + upgrade (add unique local proof),,2,33,3.2,0,13,earned clicks or >=50 impressions in 16 months
+/la-porte-city/sod-installation,town-by-service (live),301,/services/sod-installation,0,11,17.0,0,1,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/tree-planting,town-by-service (live),301,/services/tree-planting,0,1,7.0,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/la-porte-city/tree-service,town-by-service (live),301,/services/tree-service,0,12,14.3,0,0,thin near-duplicate in secondary town; send to service page (same pattern as Nov 22 exploratory batch)
+/landscaping-services-in-cedar-falls,standalone service landing,keep + strengthen,,2,900,24.5,0,166,core/money/hub page
+/learn,learn index,keep + update links after consolidation,,0,148,23.3,0,41,hub page
+/learn/best-grass-seed-for-iowa,learn article,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/learn/choosing-patio-materials,learn article,301 + merge content into guide,/paver-patio-installation,0,50,33.2,0,41,overlapping topic; fold useful content into the guide
+/learn/common-landscaping-mistakes,learn article,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,6,15.0,0,0,overlapping topic; fold useful content into the guide
+/learn/comparing-landscaping-estimates,learn article,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,1,92,16.7,0,22,overlapping topic; fold useful content into the guide
+/learn/do-i-need-a-retaining-wall,learn article,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/learn/hydroseeding-cost,learn article,301 + merge content into guide,/blog/hydroseeding-vs-sod-cedar-falls,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/learn/landscape-maintenance-expectations,learn article,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,8,13.8,0,0,overlapping topic; fold useful content into the guide
+/learn/landscaping-budget-planning,learn article,301 + merge content into guide,/blog/landscaping-costs-cedar-falls,0,129,42.2,0,36,overlapping topic; fold useful content into the guide
+/learn/landscaping-material-comparison,learn article,301 + merge content into guide,/blog/landscaping-costs-cedar-falls,0,35,21.4,0,1,overlapping topic; fold useful content into the guide
+/learn/landscaping-project-timelines,learn article,keep + upgrade as guide,/learn/landscaping-project-timelines,2,39,10.8,0,0,pillar guide
+/learn/mulch-vs-rock-landscaping,learn article,301 + merge content into guide,/blog/front-yard-landscaping-ideas,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/learn/planning-retaining-wall-project,learn article,301 + merge content into guide,/retaining-wall-in-cedar-falls,0,6,8.2,0,0,overlapping topic; fold useful content into the guide
+/learn/preparing-landscaping-consultation,learn article,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,6,6.2,0,1,overlapping topic; fold useful content into the guide
+/learn/questions-before-hiring-landscaper,learn article,301 + merge content into guide,/blog/iowa-landscaping-companies-comparison,0,151,8.3,0,103,overlapping topic; fold useful content into the guide
+/learn/seasonal-landscape-maintenance,learn article,301 + merge content into guide,/blog/seasonal-landscape-calendar,0,16,12.1,0,0,overlapping topic; fold useful content into the guide
+/learn/why-wont-grass-grow-in-my-yard,learn article,301 + merge content into guide,/blog/lawn-repair-spring-iowa,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/learn/why-yard-floods-when-it-rains,learn article,301 + merge content into guide,/blog/yard-grading-guide-iowa,0,0,0,0,0,overlapping topic; fold useful content into the guide
+/parkersburg,town hub,keep + strengthen,,0,249,52.9,0,57,core/money/hub page
+/paver-driveway-cedar-falls,standalone service landing,keep + strengthen,,0,78,17.0,0,9,core/money/hub page
+/paver-patio-installation,standalone service landing,keep + strengthen,,6,5228,39.7,0,560,core/money/hub page
+/privacy,core,keep (no SEO work),,0,141,23.4,0,7,utility page
+/resources,core,keep + update links after consolidation,,1,213,18.6,0,130,hub page
+/retaining-wall-in-cedar-falls,standalone service landing,keep + strengthen,,14,4823,31.8,0,265,core/money/hub page
+/services,services index,keep + strengthen,,5,1197,25.4,0,75,core/money/hub page
+/services/commercial-landscaping,service page,keep + strengthen,,0,10,27.6,0,1,core/money/hub page
+/services/drainage,service page,keep + strengthen,,2,53,21.5,1,40,core/money/hub page
+/services/excavation,service page,keep + strengthen,,0,6,11.2,0,0,core/money/hub page
+/services/grading,service page,keep + strengthen,,0,12,10.0,0,2,core/money/hub page
+/services/hydroseeding,service page,keep + strengthen,,2,202,27.3,0,1,core/money/hub page
+/services/landscape-design,service page,keep + strengthen,,0,34,47.8,0,0,core/money/hub page
+/services/landscape-installation,service page,keep + strengthen,,0,204,45.0,0,36,core/money/hub page
+/services/landscape-maintenance,service page,keep + strengthen,,0,355,45.5,0,86,core/money/hub page
+/services/lawn-care,service page,keep + strengthen,,2,3524,24.9,0,552,core/money/hub page
+/services/mulching,service page,keep + strengthen,,1,39,51.9,0,1,core/money/hub page
+/services/outdoor-living,service page,keep + strengthen,,0,6,64.8,0,0,core/money/hub page
+/services/preservation-restoration,service page,keep + strengthen,,1,664,20.9,0,3,core/money/hub page
+/services/residential-landscaping,service page,keep + strengthen,,0,125,49.9,0,1,core/money/hub page
+/services/rock-landscaping,service page,keep + strengthen,,0,196,30.9,0,4,core/money/hub page
+/services/shrub-installation,service page,keep + strengthen,,0,59,55.6,0,3,core/money/hub page
+/services/snow-removal,service page,keep + strengthen,,5,1033,40.9,0,203,core/money/hub page
+/services/sod-installation,service page,keep + strengthen,,0,653,46.5,0,1,core/money/hub page
+/services/tree-planting,service page,keep + strengthen,,0,91,29.8,0,1,core/money/hub page
+/services/tree-service,service page,keep + strengthen,,5,1694,16.3,0,58,core/money/hub page
+/site-map,core,keep (no SEO work),,0,0,0,0,0,utility page
+/terms,core,keep (no SEO work),,0,52,42.2,0,7,utility page
+/waterloo,town hub,keep + strengthen,,3,2599,26.9,0,732,core/money/hub page
+/waterloo/commercial-landscaping,town-by-service (live),301,/waterloo,0,31,17.6,0,4,thin near-duplicate; send to town hub which covers all services
+/waterloo/drainage,town-by-service (live),keep + upgrade (add unique local proof),,2,95,9.3,0,4,earned clicks or >=50 impressions in 16 months
+/waterloo/excavation,town-by-service (live),301,/waterloo,0,47,23.9,0,1,thin near-duplicate; send to town hub which covers all services
+/waterloo/grading,town-by-service (live),keep + upgrade (add unique local proof),,2,21,9.6,0,4,earned clicks or >=50 impressions in 16 months
+/waterloo/hydroseeding,town-by-service (live),301,/waterloo,0,11,10.1,0,4,thin near-duplicate; send to town hub which covers all services
+/waterloo/landscape-design,town-by-service (live),301,/waterloo,0,19,20.9,0,6,thin near-duplicate; send to town hub which covers all services
+/waterloo/landscape-installation,town-by-service (live),301,/waterloo,0,5,26.0,0,0,thin near-duplicate; send to town hub which covers all services
+/waterloo/landscape-maintenance,town-by-service (live),301,/waterloo,0,2,80.0,0,0,thin near-duplicate; send to town hub which covers all services
+/waterloo/lawn-care,town-by-service (live),301,/waterloo,0,28,26.0,0,4,thin near-duplicate; send to town hub which covers all services
+/waterloo/mulching,town-by-service (live),301,/waterloo,0,8,8.0,0,3,thin near-duplicate; send to town hub which covers all services
+/waterloo/outdoor-living,town-by-service (live),keep + upgrade (add unique local proof),,0,95,11.8,0,41,earned clicks or >=50 impressions in 16 months
+/waterloo/preservation-restoration,town-by-service (live),301,/waterloo,0,4,6.5,0,0,thin near-duplicate; send to town hub which covers all services
+/waterloo/residential-landscaping,town-by-service (live),301,/waterloo,0,4,9.0,0,0,thin near-duplicate; send to town hub which covers all services
+/waterloo/rock-landscaping,town-by-service (live),301,/waterloo,0,10,6.8,0,0,thin near-duplicate; send to town hub which covers all services
+/waterloo/shrub-installation,town-by-service (live),301,/waterloo,0,0,0,0,0,thin near-duplicate; send to town hub which covers all services
+/waterloo/snow-removal,town-by-service (live),301,/waterloo,0,36,15.9,0,4,thin near-duplicate; send to town hub which covers all services
+/waterloo/sod-installation,town-by-service (live),301,/waterloo,0,10,17.1,0,1,thin near-duplicate; send to town hub which covers all services
+/waterloo/tree-planting,town-by-service (live),keep + upgrade (add unique local proof),,1,3,6.7,0,0,earned clicks or >=50 impressions in 16 months
+/waterloo/tree-service,town-by-service (live),keep + upgrade (add unique local proof),,1,44,42.8,0,0,earned clicks or >=50 impressions in 16 months
+/waverly,town hub,keep + strengthen,,1,950,13.7,0,167,core/money/hub page

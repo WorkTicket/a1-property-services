@@ -1,9 +1,11 @@
 import { readFileSync, writeFileSync } from 'fs'
 import path from 'path'
+import { SEO_RECOVERY_REDIRECTED_BLOG_SLUGS } from '../lib/seo-recovery-data.mjs'
 
 const SITE_URL = 'https://a1pslandscape.com'
 const SITE_NAME = 'A1 Property Services'
 const SITE_DESC = 'Landscaping, retaining walls, paver patios, and lawn care in Cedar Falls, Waterloo, and Black Hawk County, Iowa.'
+const redirectedBlogSlugs = new Set(SEO_RECOVERY_REDIRECTED_BLOG_SLUGS)
 
 function extractPosts(src) {
   const posts = []
@@ -30,6 +32,7 @@ function loadBlogPosts() {
     const src = readFileSync(path.resolve(file), 'utf8')
     for (const post of extractPosts(src)) {
       if (seen.has(post.slug)) continue
+      if (redirectedBlogSlugs.has(post.slug)) continue
       seen.add(post.slug)
       posts.push(post)
     }

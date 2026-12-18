@@ -79,8 +79,8 @@ export default function CookieConsentBanner() {
             We use cookies
           </p>
           <p id="cookie-consent-desc" className="mt-1 text-sm leading-relaxed text-brand-body">
-            We use essential cookies to run this site and, with your consent, analytics cookies to
-            understand how visitors use a1pslandscape.com.{' '}
+            We use essential cookies and privacy-friendly analytics (Google Analytics 4) to understand
+            how visitors use a1pslandscape.com. Advertising cookies stay off unless you accept them.{' '}
             <Link
               href="/privacy"
               prefetch={false}
@@ -99,7 +99,7 @@ export default function CookieConsentBanner() {
             }}
             className="btn-ghost-dark btn-sm min-h-11"
           >
-            Reject non-essential
+            Reject ads cookies
           </button>
           <button
             type="button"
@@ -108,7 +108,7 @@ export default function CookieConsentBanner() {
             }}
             className="btn-primary btn-sm min-h-11"
           >
-            Accept analytics
+            Accept ads cookies
           </button>
         </div>
       </div>

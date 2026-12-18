@@ -157,9 +157,11 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
             <FadeIn className="flex items-end justify-between gap-4">
               <div>
                 <p className="section-eyebrow">Recent Work</p>
-                <h2 className="section-heading mt-4">Before &amp; After</h2>
+                <h2 className="section-heading mt-4">
+                  {proofProjects.some((p) => p.before) ? 'Before & After' : 'Recent Projects'}
+                </h2>
                 <p className="stack-lead max-w-xl text-brand-body">
-                  Real {serviceName.toLowerCase()} projects in Cedar Falls and Waterloo. Drag to compare, then open the project.
+                  Real {serviceName.toLowerCase()} work from Cedar Falls jobs. Open a project for materials and how we built it.
                 </p>
               </div>
               <Button href="/gallery" variant="outline" size="sm" className="hidden sm:inline-flex">

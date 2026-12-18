@@ -1,22 +1,24 @@
-/** Business founded December 10, 2014: increments each year on that date. */
-export const FOUNDING_YEAR = 2014
+/**
+ * Anniversary helpers used for project-count increments only.
+ * Do not surface a founding year, "EST. YYYY", or "X Years" on public pages.
+ */
 const ANNIVERSARY_MONTH = 11 // December (0-indexed)
 const ANNIVERSARY_DAY = 10
 
 export function establishedEyebrow(): string {
-  return `CEDAR FALLS · IOWA · EST. ${FOUNDING_YEAR}`
+  return 'CEDAR FALLS · WATERLOO · IOWA'
 }
 
 export function servingSinceLabel(): string {
-  return `Serving Since ${FOUNDING_YEAR}`
+  return 'Locally Owned & Operated'
 }
 
 export function sinceYearPhrase(): string {
-  return `since ${FOUNDING_YEAR}`
+  return 'for years'
 }
 
 export function startedInYearPhrase(): string {
-  return `started in ${FOUNDING_YEAR}`
+  return 'has been building yards'
 }
 
 export function getYearsSinceAnniversary(referenceYear: number, now: Date = new Date()): number {
@@ -31,22 +33,18 @@ export function getYearsSinceAnniversary(referenceYear: number, now: Date = new 
   return years
 }
 
-export function getYearsInBusiness(now: Date = new Date()): number {
-  return getYearsSinceAnniversary(FOUNDING_YEAR, now)
+export function yearsInBusinessLabel(_now?: Date): string {
+  return 'Local Crew'
 }
 
-export function yearsInBusinessLabel(now?: Date): string {
-  return `${getYearsInBusiness(now)} Years`
+export function yearsExperienceLabel(_now?: Date): string {
+  return 'Local Experience'
 }
 
-export function yearsExperienceLabel(now?: Date): string {
-  return `${getYearsInBusiness(now)} Years Experience`
+export function yearsInBusinessPhrase(_now?: Date): string {
+  return 'years of local work'
 }
 
-export function yearsInBusinessPhrase(now?: Date): string {
-  return `${getYearsInBusiness(now)} years`
-}
-
-export function yearsInBusinessOverPhrase(now?: Date): string {
-  return `over ${getYearsInBusiness(now)} years`
+export function yearsInBusinessOverPhrase(_now?: Date): string {
+  return 'years'
 }

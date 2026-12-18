@@ -203,7 +203,7 @@ export const landscapingHubPage = {
     {
       question: 'Who is the best landscaper near me in Cedar Falls?',
       answer:
-        'Look for a licensed local crew with Iowa freeze-thaw experience, clear written estimates, and strong Google reviews. A1 Property Services is based in Cedar Falls, licensed and insured since 2014, and serves Waterloo and Black Hawk County.',
+        'Look for a licensed local crew with Iowa freeze-thaw experience, clear written estimates, and strong Google reviews. A1 Property Services is based in Cedar Falls, licensed and insured, and serves Waterloo and Black Hawk County.',
     },
     {
       question: 'Do you serve Cedar Falls, Waterloo, and Black Hawk County?',

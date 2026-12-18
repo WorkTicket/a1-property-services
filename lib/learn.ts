@@ -1,5 +1,6 @@
 import { countWords, minutesFromWords } from './reading-time'
 import { commercialLearnArticles } from './learn-commercial'
+import { SEO_RECOVERY_REDIRECTED_LEARN_SLUGS } from './seo-recovery-data.mjs'
 
 export type LearnArticle = {
   slug: string
@@ -42,7 +43,7 @@ export function getRelatedLearnArticles(slug: string, limit = 4): LearnArticle[]
     .map((entry) => entry.item)
 }
 
-export const learnArticles: LearnArticle[] = [
+const allLearnArticles: LearnArticle[] = [
   ...commercialLearnArticles,
   {
     slug: 'comparing-landscaping-estimates',
@@ -583,3 +584,8 @@ export const learnArticles: LearnArticle[] = [
     relatedFaqs: ['Do you offer free estimates?', 'How do I maintain my landscape?'],
   },
 ] as LearnArticle[]
+
+/** Learn articles kept after SEO recovery consolidation (url-actions.csv). */
+export const learnArticles: LearnArticle[] = allLearnArticles.filter(
+  (article) => !SEO_RECOVERY_REDIRECTED_LEARN_SLUGS.includes(article.slug),
+)

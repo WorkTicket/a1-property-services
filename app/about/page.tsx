@@ -11,19 +11,13 @@ import EstimateSection from '@/components/sections/EstimateSection'
 import PageHero from '@/components/motion/PageHero'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
-import {
-  getYearsInBusiness,
-  yearsInBusinessOverPhrase,
-  yearsInBusinessPhrase,
-  startedInYearPhrase,
-} from '@/lib/years-in-business'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const years = getYearsInBusiness()
   return generatePageMetadata({
     title: 'About Us',
-    description: `Meet A1 Property Services, Cedar Falls and Waterloo landscaping and hardscaping experts with ${years} years serving Black Hawk County, Iowa.`,
+    description:
+      'Meet A1 Property Services, the Cedar Falls and Waterloo landscaping and hardscaping crew serving Black Hawk County, Iowa.',
     path: '/about',
   })
 }
@@ -54,7 +48,8 @@ const values = [
 export default function AboutPage() {
   const pageSchema = webPageJsonLd({
     name: 'About Us | A1 Property Services',
-    description: `Meet A1 Property Services, Cedar Falls and Waterloo landscaping and hardscaping experts with ${yearsInBusinessPhrase()} serving Black Hawk County, Iowa.`,
+    description:
+      'Meet A1 Property Services, the Cedar Falls and Waterloo landscaping and hardscaping crew serving Black Hawk County, Iowa.',
     path: '/about',
     about: 'Landscaping Company',
   })
@@ -80,7 +75,7 @@ export default function AboutPage() {
         imageAlt="A1 Property Services team in Cedar Falls, Iowa"
         eyebrow="Our Story"
         title="Cedar Falls Landscaping|Built on Trust"
-        subtitle={`For ${yearsInBusinessOverPhrase()}, A1 Property Services has been building and maintaining yards across Cedar Falls, Waterloo, and Black Hawk County.`}
+        subtitle="A1 Property Services builds and maintains yards across Cedar Falls, Waterloo, and Black Hawk County — the same local crew on every job."
       />
 
       <section className="section bg-white">
@@ -102,11 +97,10 @@ export default function AboutPage() {
               <p className="section-eyebrow">Who We Are</p>
               <h2 className="section-heading mt-4">Same Crew. Same Town.</h2>
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
-                A1 Property Services {startedInYearPhrase()} because Cedar Falls and Waterloo homeowners needed a crew
-                they could count on. We&apos;re still here, still doing the work — retaining walls, paver patios, full
-                yard installs, and seasonal maintenance, with the equipment and experience to get it done right the
-                first time. Across Cedar Falls, Waterloo, and Black Hawk County, you&apos;re hiring neighbors who care
-                how your yard looks when we drive past it.
+                A1 Property Services is the Cedar Falls crew homeowners and property managers call for retaining walls,
+                paver patios, full yard installs, and seasonal maintenance. You get the same A1 team on the job —
+                licensed, insured, and careful about how your yard looks when we drive past it across Waterloo and
+                Black Hawk County.
               </p>
               <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href="#estimate" trackLabel="About Quote">

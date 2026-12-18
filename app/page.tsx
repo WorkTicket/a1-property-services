@@ -14,7 +14,6 @@ import HomeServices from '@/components/sections/HomeServices'
 import EstimateSection from '@/components/sections/EstimateSection'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 import LazyGoogleMap from '@/components/ui/LazyGoogleMap'
-import { startedInYearPhrase } from '@/lib/years-in-business'
 import StatsBar from '@/components/sections/StatsBar'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import FaqAccordion from '@/components/ui/FaqAccordion'
@@ -106,15 +105,16 @@ export default function HomePage() {
 
       <HomeServices />
 
-      {/* BEFORE & AFTER GALLERY */}
+      {/* REAL PROJECT PROOF — wall/water before pairs only (other category befores were AI) */}
       <section className="section bg-brand-stone">
         <div className="section-inner">
           <FadeIn className="flex items-end justify-between">
             <div>
               <p className="section-eyebrow">Our Work</p>
-              <h2 className="section-heading mt-4">Before &amp; After</h2>
+              <h2 className="section-heading mt-4">Real Cedar Falls Projects</h2>
               <p className="stack-lead max-w-xl text-lg leading-relaxed text-brand-body">
-                Drag the slider to compare, then open a project to see materials and how we built it.
+                Retaining walls and water features from jobs we built. Open a gallery story for the process,
+                materials, and result.
               </p>
             </div>
             <Button href="/gallery" variant="outline" size="sm" className="hidden sm:inline-flex">
@@ -142,9 +142,10 @@ export default function HomePage() {
                 A Local Landscaping Crew in Cedar Falls &amp; Waterloo
               </h2>
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
-                A1 Property Services {startedInYearPhrase()} to do good work and keep showing up — retaining walls,
-                paver patios, full yard installs, and seasonal maintenance for Cedar Falls, Waterloo, and Black Hawk
-                County. When you hire us, you&rsquo;re hiring neighbors who care how your yard looks when we drive past it.
+                A1 Property Services is the Cedar Falls crew that builds retaining walls, paver patios, full yard
+                installs, and seasonal maintenance for Waterloo and Black Hawk County. When you hire us, you&rsquo;re
+                hiring neighbors who care how your yard looks when we drive past it — the same A1 team you see on
+                the job, not a rotating subcontractor list.
               </p>
               <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href={QUOTE_HREF}>

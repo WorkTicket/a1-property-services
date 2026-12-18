@@ -161,14 +161,14 @@ export default async function ServicePage({ params }: Props) {
         imageAlt={contentImageAlt ?? heroImageAlt}
         relatedBlogHref={extended?.relatedBlogSlug ? `/blog/${extended.relatedBlogSlug}` : undefined}
         relatedBlogLabel={
-          extended?.relatedBlogSlug === 'commercial-snow-removal-cedar-falls'
-            ? 'Commercial snow removal buying guide'
-            : extended?.relatedBlogSlug === 'retaining-wall-cost-cedar-falls'
-              ? 'Retaining wall cost guide for Cedar Falls'
-              : extended?.relatedBlogSlug === 'landscape-design-cost-cedar-falls'
-                ? 'Landscape design cost guide for Cedar Falls'
-                : extended?.relatedBlogSlug === 'yard-drainage-cost-cedar-falls'
-                  ? 'Yard drainage cost guide for Cedar Falls'
+          extended?.relatedBlogSlug === 'snow-removal-contracts-cedar-falls'
+            ? 'Commercial snow removal contracts guide'
+            : extended?.relatedBlogSlug === 'landscaping-costs-cedar-falls'
+              ? 'Landscaping cost guide for Cedar Falls'
+              : extended?.relatedBlogSlug === 'cedar-falls-outdoor-spaces'
+                ? 'Outdoor living ideas for Cedar Falls'
+                : extended?.relatedBlogSlug === 'yard-grading-guide-iowa'
+                  ? 'Yard grading and drainage guide for Iowa'
                   : extended?.relatedBlogSlug
                     ? 'Related guide'
                     : undefined
