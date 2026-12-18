@@ -116,7 +116,8 @@ export default function HomePage() {
               lawn care, and commercial snow included.
             </p>
           </FadeIn>
-          <StaggerContainer className="stack-content grid gap-8 md:grid-cols-4">
+          {/* Static grid — avoid client stagger motion on the LCP-critical homepage path. */}
+          <div className="stack-content grid gap-8 md:grid-cols-4">
             {[
               {
                 step: '01',
@@ -139,13 +140,13 @@ export default function HomePage() {
                 desc: 'We review the finished work with you before we leave the site.',
               },
             ].map((item) => (
-              <StaggerItem key={item.step}>
+              <div key={item.step}>
                 <p className="font-display text-sm font-bold tracking-widest text-brand-gold">{item.step}</p>
                 <h3 className="mt-2 font-display text-xl font-bold text-brand-dark">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-brand-body">{item.desc}</p>
-              </StaggerItem>
+              </div>
             ))}
-          </StaggerContainer>
+          </div>
           <FadeIn className="stack-cta text-center">
             <Button href={QUOTE_HREF}>{CTA_COPY.quote}</Button>
           </FadeIn>
