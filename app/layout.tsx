@@ -20,8 +20,8 @@ const gaId = isValidGaId(process.env.NEXT_PUBLIC_GA_ID) ? process.env.NEXT_PUBLI
 const adsId = isValidAdsId(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
   ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
   : undefined
-/** Prefer Ads ID in the script URL so Google Ads scanners find AW-… in page source. */
-const googleTagId = adsId || gaId
+/** Either ID keeps the bootstrap in the layout; loader URL prefers GA4 inside the bootstrap. */
+const googleTagId = gaId || adsId
 const googleTagsBootstrap = buildGoogleTagsBootstrap(gaId, adsId)
 
 export const metadata: Metadata = {
@@ -91,8 +91,7 @@ export default function RootLayout({
         <meta name="language" content="English" />
         {googleTagId && googleTagsBootstrap ? (
           <>
-            {/* Google tag URL is injected after load so it does not compete with LCP.
-                AW-/G- IDs remain in page source via the inline bootstrap below. */}
+            {/* Consent + config inline; gtag.js network fetch starts on window load. */}
             <script
               id="google-tags-bootstrap"
               dangerouslySetInnerHTML={{ __html: googleTagsBootstrap }}

@@ -29,6 +29,8 @@ export function setCookieConsent(value: CookieConsent) {
 /**
  * Sync Google Consent Mode after the banner choice.
  * Analytics stays granted; only ad storage flips with accept/reject.
+ * Ads `gtag('config', AW-…)` is deferred until accept so the Ads bundle
+ * is not downloaded on first visit (Consent Mode alone still pulled it).
  */
 export function applyGtagConsent(value: CookieConsent) {
   if (typeof window === 'undefined') return
@@ -40,6 +42,12 @@ export function applyGtagConsent(value: CookieConsent) {
     ad_personalization: ads,
     analytics_storage: 'granted',
   })
+  if (value === 'accepted') {
+    const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
+    if (typeof adsId === 'string' && /^AW-\d+$/i.test(adsId)) {
+      window.gtag('config', adsId)
+    }
+  }
 }
 
 /** GA4 measurement is on by default; ads still need accept. */
