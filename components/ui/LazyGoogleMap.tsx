@@ -1,6 +1,7 @@
 import { siteConfig } from '@/lib/metadata'
-import { siteImages } from '@/lib/images'
 import { cn } from '@/lib/utils'
+
+const LOCATION_MAP_SRC = '/images/location-map.webp'
 
 type LazyGoogleMapProps = {
   title?: string
@@ -29,7 +30,7 @@ export default function LazyGoogleMap({
       aria-label={`Open ${title} in Google Maps`}
     >
       <img
-        src={siteImages.locationMap}
+        src={LOCATION_MAP_SRC}
         alt={`Map showing ${label}`}
         width={960}
         height={640}

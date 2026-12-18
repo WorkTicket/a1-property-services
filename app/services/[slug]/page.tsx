@@ -24,7 +24,7 @@ import ServiceIntroSection from '@/components/sections/ServiceIntroSection'
 import ServiceDetailSections from '@/components/sections/ServiceDetailSections'
 import CtaBanner from '@/components/sections/CtaBanner'
 import EstimateSection from '@/components/sections/EstimateSection'
-import GalleryGrid from '@/components/sections/GalleryGrid'
+import LazyGalleryGrid from '@/components/gallery/LazyGalleryGrid'
 import PageHero from '@/components/motion/PageHero'
 import PageBreadcrumbs from '@/components/ui/PageBreadcrumbs'
 import ServiceIcon from '@/components/ui/ServiceIcon'
@@ -196,7 +196,7 @@ export default async function ServicePage({ params }: Props) {
               See real {service.name.toLowerCase()} work completed for Cedar Falls, Waterloo, and Black Hawk County homeowners.
             </p>
             <div className="mt-10">
-              <GalleryGrid projects={galleryProjects} />
+              <LazyGalleryGrid projects={galleryProjects} />
             </div>
             <div className="mt-8 text-center">
               <Button href="/gallery" variant="outline">

@@ -21,10 +21,12 @@ import { siteConfig } from '@/lib/metadata'
 import { CTA_COPY, quoteHrefForPath } from '@/lib/cta'
 import LogoMark from '@/components/ui/LogoMark'
 import Button from '@/components/ui/Button'
-import StickyCtaBar from '@/components/layout/StickyCtaBar'
 import { allServices, type Service, getServicePageHref, getLegacyLandingPageHref, serviceNavGroups, RANKING_LANDING_PATHS } from '@/lib/services'
 import { trackNavigation } from '@/lib/analytics'
 import type { MegaMenuColumnItem } from '@/components/layout/NavbarMegaMenu'
+
+/** Only needed when the mobile drawer opens — keep out of first-load Navbar graph. */
+const StickyCtaBar = dynamic(() => import('@/components/layout/StickyCtaBar'), { ssr: false })
 
 const MegaMenuPanel = dynamic(() => import('@/components/layout/NavbarMegaMenu'), {
   ssr: false,

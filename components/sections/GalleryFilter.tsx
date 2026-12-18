@@ -11,7 +11,7 @@ import { CTA_COPY } from '@/lib/cta'
 import { trackGalleryFilter, trackCtaClick } from '@/lib/analytics'
 import Button from '@/components/ui/Button'
 import FadeIn from '@/components/motion/FadeIn'
-import GalleryGrid from '@/components/sections/GalleryGrid'
+import LazyGalleryGrid from '@/components/gallery/LazyGalleryGrid'
 
 export default function GalleryFilter() {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all')
@@ -57,7 +57,7 @@ export default function GalleryFilter() {
 
         <div key={activeCategory} className="stack-content">
           {filtered.length > 0 ? (
-            <GalleryGrid projects={filtered} />
+            <LazyGalleryGrid projects={filtered} />
           ) : (
             <p className="text-center text-brand-muted">
               No projects in this category yet.
