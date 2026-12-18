@@ -1093,7 +1093,8 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     heading: 'Lawn Care and Mowing Programs in Cedar Falls, Iowa',
     paragraphs: [
       'Lawn care on this page means the turf program: weekly mowing at Iowa height, seasonal aeration, timed fertilization, and weed control before crabgrass owns the lawn. Black Hawk County clay and freeze-thaw need that calendar, not a one-off cut.',
-      'We set the schedule for your turf type, soil, and sun across College Hill, North Cedar, Waterloo, and nearby routes. Bed pruning, mulching, and property-wide spring or fall cleanup belong on landscape maintenance when you need both.',
+      'We set the schedule for your turf type, soil, and sun across College Hill, North Cedar, Waterloo, and nearby routes. Gallery lawn after shots show the finish quality we deliver on real Cedar Falls lots — your estimate covers square footage and obstacles, not a one-size route price.',
+      'Peggy G. wrote on Google that A1 has been a valuable resource for years, including lawn care. Bed pruning, mulching, and property-wide spring or fall cleanup belong on landscape maintenance when you need both.',
     ],
   },
   'preservation-restoration': {
@@ -1107,7 +1108,8 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     heading: 'Safe, Professional Tree Service in Cedar Falls, Waterloo, and Black Hawk County',
     paragraphs: [
       'Mature trees add shade, privacy, and property value, but they also need skilled care. We provide pruning, hazard removal, stump grinding, and disease management with equipment sized for residential properties and crews trained for safe work around structures.',
-      'Our tree service includes crown thinning and deadwood removal to reduce storm risk, stump grinding after removals, and diagnosis of common Iowa tree pests and diseases. We recommend the right treatment or removal before small problems become expensive emergencies.',
+      'Our tree service includes crown thinning and deadwood removal to reduce storm risk, stump grinding after removals, and diagnosis of common Iowa tree pests and diseases. For large or historic trees near homes and lines, we will tell you plainly when a certified arborist should weigh in before cutting starts.',
+      'Peggy G. mentioned planting trees among the work A1 has handled over the years on Google. Call with photos and access notes so we can plan the drop zone before we arrive.',
     ],
   },
   'landscape-maintenance': {
@@ -1183,8 +1185,10 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     heading: 'Outdoor Living Spaces Designed for Iowa Evenings',
     paragraphs: [
       'A good outdoor living space gets you outside more. Paver patios give you a solid base. Fire pits add warmth on cool evenings. Outdoor kitchens with built-in grills, counter space, and storage make cooking outside part of the routine, not a special occasion.',
-      'We think about how cooking, dining, and lounging areas connect. Lighting, plantings, and hardscape finishes are worked in so the space feels like part of the house, not an afterthought. From a small fire pit patio to a full outdoor kitchen with a pergola, we build spaces people use.',
+      'We think about how cooking, dining, and lounging areas connect. Lighting, plantings, and hardscape finishes are worked in so the space feels like part of the house, not an afterthought. Gallery stories — raised paver patio, patio with fire pit — show how grade, drainage, and seating work on real Cedar Falls lots.',
+      'Ashley K. wrote on Google that after comparing estimates they settled on A1 and could not have been happier. From a small fire pit patio to a full outdoor kitchen with a pergola, we build spaces people use.',
     ],
+    relatedBlogSlug: 'cedar-falls-outdoor-spaces',
   },
   'excavation': {
     heading: 'Excavation for Local Landscape Jobs',
@@ -1232,7 +1236,8 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
     heading: 'Commercial Landscape Maintenance for Cedar Falls and Waterloo',
     paragraphs: [
       'Commercial landscaping here means kept grounds: office parks, retail fronts, HOAs, apartments, and industrial lots that need mowing, bed care, and seasonal work on a written schedule across Cedar Falls, Waterloo, and Black Hawk County.',
-      'One schedule, one invoice, one call for growing-season maintenance and hardscape add-ons. Winter plowing and ice management are scoped on the commercial snow removal page so property managers are not mixing summer grounds with storm contracts.',
+      'Benefits property managers notice: consistent curb appeal for tenants and customers, one point of contact instead of juggling vendors, and documentation that matches insurance and HOA expectations. Hardscape add-ons at entries and common areas can ride the same relationship.',
+      'One schedule, one invoice, one call for growing-season maintenance. Winter plowing and ice management are scoped on the commercial snow removal page so summer grounds and storm contracts stay separate.',
     ],
     relatedBlogSlug: 'snow-removal-contracts-cedar-falls',
   },
@@ -1320,7 +1325,7 @@ export const serviceBenefits: Record<string, string[]> = {
   ],
   'snow-removal': [
     'Commercial parking lots, entries, and walkways on priority routes',
-    'Residential driveways, sidewalks, and steps on seasonal contracts',
+    'Dumpster pads, docks, and ADA routes mapped before the first storm',
     'Pre-treatment and ice management where the contract includes it',
     'Clear quote path for property managers: location, access, and scope',
   ],

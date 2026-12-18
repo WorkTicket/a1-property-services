@@ -2,6 +2,7 @@ import { countWords, minutesFromWords } from './reading-time'
 import { newerBlogPosts } from './blog-posts-new'
 import { getBlogPostImage } from './content-images'
 import { SEO_RECOVERY_REDIRECTED_BLOG_SLUGS } from './seo-recovery-data.mjs'
+import { upgradedGuideContent } from './upgraded-guide-content'
 
 export type BlogPost = {
   slug: string
@@ -1440,7 +1441,12 @@ content: [
 },
 ]
 
-export const blogPosts: BlogPost[] = allBlogPosts.filter((post) => !redirectedBlogSlugs.has(post.slug))
+export const blogPosts: BlogPost[] = allBlogPosts
+  .filter((post) => !redirectedBlogSlugs.has(post.slug))
+  .map((post) => {
+    const upgraded = upgradedGuideContent[post.slug]
+    return upgraded ? { ...post, content: upgraded } : post
+  })
 
 export const blogCategories = [...new Set(blogPosts.map((p) => p.category))].sort((a, b) =>
   a.localeCompare(b),

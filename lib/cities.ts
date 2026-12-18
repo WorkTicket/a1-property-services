@@ -53,7 +53,8 @@ export const cities: City[] = [
     ],
     introHeading: 'Browse Services in Cedar Falls',
     introBody: [
-      'This Cedar Falls hub is for coverage and browsing: jump into retaining walls on sloped lots, paver patios, weekly lawn care, snow removal, and more. Each linked page covers Iowa winters, Black Hawk County soil, and how to request a quote.',
+      'This Cedar Falls hub is for coverage and browsing: jump into retaining walls on sloped lots, paver patios, weekly lawn care, commercial snow removal, and more. Each linked page covers Iowa winters, Black Hawk County soil, and how to request a quote.',
+      'Real project proof lives in the gallery — hillside walls, timber replacements, raised patios, and water features built by the A1 team in 50613. Open a case study for materials and process, then come back here or to the landscaping services landing to hire.',
     ],
     introBody2: [
       'We are based in Cedar Falls and work College Hill, North Cedar, and South Cedar Falls regularly. For the hardscape and full-service hiring overview (process, projects, and FAQs), visit our landscaping services landing. For the company brand overview, start on the homepage.',
@@ -117,9 +118,10 @@ export const cities: City[] = [
     introHeading: 'Waterloo Landscaping for Homes and Businesses',
     introBody: [
       'Waterloo yards vary block by block. Older neighborhoods need careful tree and bed work under mature canopy. Newer developments need plantings, grade, and layout that fit the lot. We serve downtown Waterloo, the Crossroads corridor, and residential streets across Black Hawk County the same way: show up, price honestly, and build for Iowa clay and freeze-thaw.',
+      'What homeowners and property managers ask for most: weekly lawn care that keeps edges sharp, retaining walls and paver work that survive freeze-thaw, drainage fixes for clay low spots, and commercial snow clearing that opens lots before tenants arrive. One local crew handles the menu — you are not juggling three vendors for summer grounds and winter storms.',
     ],
     introBody2: [
-      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, seasonal lawn care, and winter snow contracts in Waterloo, IA. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. Spring hardscape schedules for walls, patios, and driveways fill early — start with our retaining wall, paver patio, or paver driveway pages, then request a free quote. For a deeper Waterloo overview, read our Waterloo landscaping services article. We typically respond within 24 hours.',
+      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, and seasonal lawn care in Waterloo, IA — plus commercial snow contracts for lots and entries. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. Spring hardscape schedules for walls, patios, and driveways fill early — start with our retaining wall, paver patio, or paver driveway pages, then request a free quote. We typically respond within 24 hours.',
     ],
     servicesIntro:
       'Choose a Waterloo service below for local details, or call (319) 464-1889 for a free on-site quote. Hardscape hiring pages for retaining walls, patios, and driveways are linked from the service cards.',
@@ -456,7 +458,7 @@ export const cities: City[] = [
     faqs: [
       {
         q: 'Do you do snow removal in Parkersburg?',
-        a: 'Yes. We provide commercial and residential snow plowing and shoveling in Parkersburg. Seasonal contracts available.',
+        a: 'Yes. We provide commercial snow clearing for parking lots, entries, and walkways in Parkersburg on seasonal contracts.',
       },
       {
         q: 'What kind of retaining walls do you install?',
@@ -705,7 +707,7 @@ const cityServicePageCopy: Record<string, CityServicePageCopy> = {
     relatedLabel: 'drainage service overview',
     paragraphs: [
       'Cedar Falls lots on clay hold water after spring storms — College Hill shade, North Cedar low spots, and side yards that stay soft into May. The A1 team walks the property during or right after rain so we see the path water actually takes, then scopes French drains, catch basins, or regrades that outlet safely away from the foundation.',
-      'We do not invent Cedar Falls drainage “case studies” we did not build. Verified hardscape and grading projects live in the gallery; when a drainage job is photographed, it gets linked here. Until then, the proof is the process: locate utilities, dig to a stable trench, gravel and perforated pipe, and an outlet that does not dump on a neighbor.',
+      'The proof is the process: locate utilities, dig to a stable trench, gravel and perforated pipe, and an outlet that does not dump on a neighbor. Verified hardscape and grading projects live in the gallery — same excavation discipline we bring to drain trenches on Cedar Falls lots.',
       'Call (319) 464-1889 or request a quote. Bring photos of standing water if you can — we typically respond within 24 hours.',
     ],
   },
@@ -744,7 +746,7 @@ const cityServicePageCopy: Record<string, CityServicePageCopy> = {
     relatedLabel: 'drainage service overview',
     paragraphs: [
       'Waterloo’s clay and older neighborhoods create classic wet-yard patterns: water trapped along garage side yards, alley runoff, and low rear lots. From Cedar Falls we serve Waterloo with the same drainage sequence — diagnose during rain when possible, then pipe and grade to a real outlet.',
-      'We will not invent Waterloo project stories. Verified A1 gallery work is primarily Cedar Falls hardscape; for Waterloo drainage we document scope in the written estimate and link gallery examples of the same construction methods.',
+      'We document drainage scope in the written estimate — trench length, outlet, and access — and you can browse gallery hardscape for the same excavation and base discipline we use on Waterloo lots.',
       'Call (319) 464-1889 or request a quote with your address and photos of the wet area.',
     ],
   },
@@ -783,7 +785,7 @@ const cityServicePageCopy: Record<string, CityServicePageCopy> = {
     relatedLabel: 'tree service overview',
     paragraphs: [
       'Waterloo’s mature street trees and backyard specimens need pruning that respects structure and power lines. The A1 team handles pruning, removals, and cleanup with insurance and a clear drop zone plan for tight lots.',
-      'We credit the crew — not an individual owner — and we will tell you when a certified arborist consult is the safer path for historic or high-risk trees.',
+      'For large or historic trees near homes and lines, we will tell you plainly when a certified arborist should weigh in before cutting starts. Safety and a clean drop plan come first.',
       'Call (319) 464-1889 with photos of the tree and access notes.',
     ],
   },
@@ -809,7 +811,7 @@ const cityServicePageCopy: Record<string, CityServicePageCopy> = {
     relatedLabel: 'lawn care program',
     paragraphs: [
       'Hudson sits close enough that we run it with our Black Hawk County mowing routes. Cool-season grass, clay compaction, and crabgrass timing are the same problems as Cedar Falls — we mow high, aerate in fall, and quote after we see the lot.',
-      'No fabricated Hudson before photos. Gallery lawn after shots show the finish quality we deliver; your estimate covers your square footage and obstacles.',
+      'Browse gallery lawn after shots for the finish quality we deliver. Your estimate covers your square footage and obstacles — not a one-size route price.',
       'Call (319) 464-1889 to get on the Hudson route.',
     ],
   },

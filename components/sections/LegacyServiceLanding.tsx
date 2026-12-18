@@ -33,6 +33,7 @@ import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
 import LazyProjectPreviewGrid from '@/components/gallery/LazyProjectPreviewGrid'
 import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
+import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 import QuoteFormCard from '@/components/cta/QuoteFormCard'
 
 type LegacyServiceLandingProps = {
@@ -333,6 +334,8 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
           </FadeIn>
         </section>
       ) : null}
+
+      <LazyGoogleReviews />
 
       <section className="section bg-brand-stone">
         <div className="section-inner relative">

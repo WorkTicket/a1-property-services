@@ -31,6 +31,7 @@ import ServiceIcon from '@/components/ui/ServiceIcon'
 import FadeIn from '@/components/motion/FadeIn'
 import FaqAccordion from '@/components/ui/FaqAccordion'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
+import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -251,16 +252,22 @@ export default async function ServicePage({ params }: Props) {
 
       <HubPagePromo />
 
+      {['lawn-care', 'tree-service', 'snow-removal', 'outdoor-living', 'commercial-landscaping'].includes(
+        service.slug,
+      ) ? (
+        <LazyGoogleReviews />
+      ) : null}
+
       <EstimateSection
         formLocation={`Service ${service.name}`}
         heading={
           service.slug === 'snow-removal'
-            ? 'Get a Commercial or Residential Snow Quote'
+            ? 'Get a Commercial Snow Quote'
             : `Get a Free ${service.name} Quote`
         }
         description={
           service.slug === 'snow-removal'
-            ? 'Property managers: include address, site type, access notes, and which surfaces must be clear by opening. Homeowners: tell us driveway and walkway needs. We follow up with a seasonal contract quote.'
+            ? 'Property managers: include address, site type, access notes, and which surfaces must be clear by opening. We follow up with a seasonal commercial contract quote.'
             : `Tell us about your ${service.name.toLowerCase()} project. We'll follow up with a clear on-site estimate. No pressure.`
         }
         defaultService={service.slug}

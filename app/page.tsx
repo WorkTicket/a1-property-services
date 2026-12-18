@@ -105,6 +105,53 @@ export default function HomePage() {
 
       <HomeServices />
 
+      {/* HOW WE WORK */}
+      <section className="section bg-white">
+        <div className="section-inner">
+          <FadeIn className="text-center">
+            <p className="section-eyebrow">Process</p>
+            <h2 className="section-heading mt-4">From Quote to Walkthrough</h2>
+            <p className="stack-lead mx-auto max-w-2xl text-lg leading-relaxed text-brand-body">
+              The same A1 crew scopes the job, builds it, and walks it with you — retaining walls, patios,
+              lawn care, and commercial snow included.
+            </p>
+          </FadeIn>
+          <StaggerContainer className="stack-content grid gap-8 md:grid-cols-4">
+            {[
+              {
+                step: '01',
+                title: 'On-site estimate',
+                desc: 'We walk your Cedar Falls or Waterloo property, talk through goals, and put scope in writing.',
+              },
+              {
+                step: '02',
+                title: 'Clear plan',
+                desc: 'Materials, drainage, and timeline — no surprise extras buried in fine print.',
+              },
+              {
+                step: '03',
+                title: 'Build for Iowa',
+                desc: 'Compacted bases, drained walls, and plantings sized for clay and freeze-thaw.',
+              },
+              {
+                step: '04',
+                title: 'Walkthrough',
+                desc: 'We review the finished work with you before we leave the site.',
+              },
+            ].map((item) => (
+              <StaggerItem key={item.step}>
+                <p className="font-display text-sm font-bold tracking-widest text-brand-gold">{item.step}</p>
+                <h3 className="mt-2 font-display text-xl font-bold text-brand-dark">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-body">{item.desc}</p>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+          <FadeIn className="stack-cta text-center">
+            <Button href={QUOTE_HREF}>{CTA_COPY.quote}</Button>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* REAL PROJECT PROOF — wall/water before pairs only (other category befores were AI) */}
       <section className="section bg-brand-stone">
         <div className="section-inner">
@@ -113,8 +160,8 @@ export default function HomePage() {
               <p className="section-eyebrow">Our Work</p>
               <h2 className="section-heading mt-4">Real Cedar Falls Projects</h2>
               <p className="stack-lead max-w-xl text-lg leading-relaxed text-brand-body">
-                Retaining walls and water features from jobs we built. Open a gallery story for the process,
-                materials, and result.
+                Retaining walls and water features from jobs we built — real before and after pairs. Open a
+                gallery story for materials and how we built it.
               </p>
             </div>
             <Button href="/gallery" variant="outline" size="sm" className="hidden sm:inline-flex">
@@ -125,6 +172,18 @@ export default function HomePage() {
           <div className="stack-content">
             <LazyProjectPreviewGrid projects={homepageGalleryPreview} columns={3} />
           </div>
+
+          <FadeIn className="stack-cta flex flex-wrap justify-center gap-3 text-sm" delay={0.05}>
+            <Button href="/gallery/hillside-retaining-wall-cedar-falls" variant="outline" size="sm">
+              Hillside wall story
+            </Button>
+            <Button href="/gallery/koi-pond-waterfall-cedar-falls" variant="outline" size="sm">
+              Koi pond story
+            </Button>
+            <Button href="/gallery/raised-paver-patio-cedar-falls" variant="outline" size="sm">
+              Raised patio story
+            </Button>
+          </FadeIn>
 
           <FadeIn className="stack-cta text-center sm:hidden" delay={0.1}>
             <Button href="/gallery" variant="outline" size="sm">View Full Gallery &rarr;</Button>

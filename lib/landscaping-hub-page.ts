@@ -47,7 +47,8 @@ export const landscapingHubPage = {
   introHeading: 'Hardscape and Full-Service Landscaping Menu',
   introParagraphs: [
     'This page is the hiring menu for Cedar Falls hardscape and landscaping services: retaining walls, custom patios, paver driveways, water features, lawn care, and full installs. We are locally owned in Cedar Falls, Iowa (50613) and work across Waterloo and Black Hawk County.',
-    'We plan every project around Iowa clay, freeze-thaw, and how water moves across Black Hawk County lots, from College Hill and North Cedar in Cedar Falls to downtown Waterloo and the Crossroads area. Licensed, insured, and rated 5 stars by local customers. Browse the city service hub for coverage links, or the homepage for the company overview.',
+    'We plan every project around Iowa clay, freeze-thaw, and how water moves across Black Hawk County lots, from College Hill and North Cedar in Cedar Falls to downtown Waterloo and the Crossroads area. Licensed, insured, and rated 5 stars by local customers — John D. called out a fast, reliable retaining wall job on Google; Ashley K. said they compared estimates and could not have been happier. Browse the city service hub for coverage links, or the homepage for the company overview.',
+    'Typical phases: free on-site estimate, written scope and materials, excavation and base, hardscape or planting, finish grade and walkthrough. Bed refreshes can finish in a day or two. Patios and walls often take one to two weeks on site. Full yard packages may phase across several weeks — see our landscaping project timelines guide for weather buffers and seasonal booking.',
   ],
   coreServicesHeading: 'Hardscape & Landscape Services',
   coreServicesIntro:

@@ -445,36 +445,36 @@ const allLearnArticles: LearnArticle[] = [
       {
         heading: 'Factors that affect project timelines',
         paragraphs: [
-          'Landscaping project timelines depend on several variables: the size and complexity of the work, site conditions, weather, material availability, and contractor schedule. A simple project like mulching beds can be done in a day. A full yard redo with grading, hardscape, and planting may take several weeks. Understanding what affects the timeline helps you plan realistically.',
-          'Weather is the biggest variable in Iowa. Spring rains can delay excavation and planting. Extreme heat can make it unsafe for crews to work. Winter limits what can be done. Most contractors build weather buffers into their schedules, but extended wet periods can push timelines out significantly.',
+          'Landscaping timelines in Cedar Falls and Waterloo depend on scope, access, clay moisture, material lead times, and crew schedule. A bed refresh can finish in a day. A wall-plus-patio package can take weeks. The A1 team puts a written sequence in the estimate so you know what happens between the first dig and the final walkthrough.',
+          'Weather is the biggest variable in Iowa. Spring rains delay excavation. Saturated clay will not compact. Extreme heat slows crews for safety. We build buffers into schedules; extended wet stretches still push dates. Frozen ground pauses hardscape until thaw.',
         ],
       },
       {
         heading: 'Small project timelines',
         paragraphs: [
-          'Smaller projects typically move quickly. A landscape bed refresh with weeding, edging, planting, and mulching usually takes one to two days. Lawn care services like aeration and overseeding can be completed in a few hours. Tree and shrub planting for a single specimen or small group takes a day or less.',
-          'Even small projects benefit from being scheduled in advance. Spring and fall are the busiest seasons, and contractors book up weeks or months ahead. Planning ahead ensures you get the timing you want rather than waiting for an opening.',
+          'Bed refresh with weeding, edging, planting, and mulching is usually one to two days. Aeration and overseeding take a few hours on a typical lot. A single tree or small shrub group is often a same-day plant with mulch rings and watering instructions.',
+          'Spring and fall still book out. Even small jobs should be scheduled ahead if you want a specific week before a graduation or sale.',
         ],
       },
       {
         heading: 'Medium project timelines',
         paragraphs: [
-          'Medium-sized projects like paver patios, retaining walls, and drainage installations typically take one to two weeks. A standard paver patio involves site preparation, excavation, base installation, compacting, paver laying, cutting, edge restraint, joint sand, and sealing. Each step has curing and settling time requirements that cannot be rushed.',
-          'A retaining wall project includes excavation, base preparation, drainage installation, block placement, backfilling, and grading. The timeline depends on wall height and length. A 40-foot-long, 3-foot-high wall typically takes about a week. Taller walls with engineered plans take longer due to additional reinforcement and inspection requirements.',
+          'Paver patios, retaining walls, and drainage installs typically take one to two weeks once on site. A patio includes excavation, compacted base, edge restraint, laying, cutting, and joint sand — steps you cannot rush without inviting heave. A forty-foot, three-foot wall is often about a week; taller engineered walls need more time for reinforcement and inspections.',
+          'Phases on Cedar Falls and Waterloo lots often look like: walkthrough and quote, material order, excavate and base, build face or field, backfill and finish grade, then a walkthrough. Gallery wall and patio projects show that sequence in finished form.',
         ],
       },
       {
         heading: 'Large project timelines',
         paragraphs: [
-          'Large-scale projects involving multiple elements like a full landscape design with patios, retaining walls, planting, irrigation, and lighting can take three to six weeks or more. These projects are often phased, with hardscape work completed first, followed by grading, then planting and finishing details.',
-          'The timeline for large projects depends heavily on how many elements are included and how complex the site conditions are. A property with poor drainage that requires extensive grading and drainage systems will take longer. A straightforward lot with good existing conditions moves faster. Your contractor should provide a detailed timeline as part of the proposal.',
+          'Full yard work with walls, patio, planting, and lighting can take three to six weeks or more and is often phased — hardscape and drainage first, planting after grades settle. Poor drainage that needs regrades and pipe stretches the calendar more than a clean lot with good access.',
+          'Ask for a timeline in the proposal with weather contingencies. If you need the space for a date-certain event, book backward from that date and leave buffer.',
         ],
       },
       {
-        heading: 'Seasonal timing considerations',
+        heading: 'Seasonal timing and how to hire',
         paragraphs: [
-          'Spring and fall are the busiest seasons for landscaping in Iowa. Most homeowners want their projects completed before summer entertaining or before winter sets in. Contractors book their schedules months in advance during these seasons. If you have flexibility on timing, scheduling for early summer or late fall may get you on the calendar faster.',
-          'Some projects can be done year-round. Hardscape installation can continue in cooler weather as long as the ground is not frozen. Planting is best done in spring or fall when temperatures are moderate. Starting the planning process early, even in winter, gives you the best chance of getting your preferred timeline.',
+          'Spring and fall are the busiest. Hardscape can run in cooler weather when the ground is workable. Planting prefers moderate temperatures. Winter planning locks spring slots before the rush.',
+          'When you are ready to hire, start on our landscaping services hub for the full menu — Landscape Installation, Paver Patios, and Retaining Walls included — then request a free on-site estimate. Call (319) 464-1889 — we typically respond within 24 hours.',
         ],
       },
     ],

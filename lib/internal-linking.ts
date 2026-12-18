@@ -9,6 +9,7 @@ import {
   projectsForCity,
   type CityMarketTier,
 } from '@/lib/location-service-registry'
+import { guideHubLinkSlugs, guidePrimaryServiceSlugs } from '@/lib/upgraded-guide-content'
 
 export const landscapingHubPath = '/landscaping-services-in-cedar-falls'
 export const landscapingHubAnchor = 'landscaping services'
@@ -384,7 +385,36 @@ export function getServicesForBlog(blogSlug: string, limit = 3): LinkedContent[]
   const post = blogPosts.find(p => p.slug === blogSlug)
   if (!post) return []
 
+  const primarySlugs = guidePrimaryServiceSlugs[blogSlug] ?? []
+  const primaryLinks = primarySlugs
+    .map((slug) => allServices.find((service) => service.slug === slug))
+    .filter((service): service is Service => Boolean(service))
+    .map((service) =>
+      toLinked({
+        type: 'service',
+        slug: service.slug,
+        title: service.name,
+        excerpt: service.shortDesc,
+        url: serviceUrl(service.slug),
+        relevance: 10,
+      }),
+    )
+
+  const hubLinks: LinkedContent[] = guideHubLinkSlugs.has(blogSlug)
+    ? [
+        toLinked({
+          type: 'service',
+          slug: 'landscaping-services-hub',
+          title: 'Landscaping services',
+          excerpt: 'Full hiring menu for Cedar Falls hardscape and landscaping.',
+          url: landscapingHubPath,
+          relevance: 9,
+        }),
+      ]
+    : []
+
   const postText = (post.title + ' ' + post.excerpt + ' ' + post.content.join(' ')).toLowerCase()
+  const already = new Set([...primaryLinks, ...hubLinks].map((item) => item.slug))
 
   const scored = allServices.map(service => {
     const serviceTerms = (service.name + ' ' + service.shortDesc + ' ' + service.longDesc).toLowerCase()
@@ -393,18 +423,21 @@ export function getServicesForBlog(blogSlug: string, limit = 3): LinkedContent[]
     return { service, score: overlap + directMatch }
   })
 
-  return scored
-    .filter(s => s.score > 0)
+  const scoredLinks = scored
+    .filter((s) => s.score > 0 && !already.has(s.service.slug))
     .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(s => toLinked({
-      type: 'service',
-      slug: s.service.slug,
-      title: s.service.name,
-      excerpt: s.service.shortDesc,
-      url: serviceUrl(s.service.slug),
-      relevance: s.score,
-    }))
+    .map((s) =>
+      toLinked({
+        type: 'service',
+        slug: s.service.slug,
+        title: s.service.name,
+        excerpt: s.service.shortDesc,
+        url: serviceUrl(s.service.slug),
+        relevance: s.score,
+      }),
+    )
+
+  return [...primaryLinks, ...hubLinks, ...scoredLinks].slice(0, limit)
 }
 
 export function getBlogsForBlog(blogSlug: string, limit = 3): LinkedContent[] {
@@ -771,12 +804,14 @@ export function getContentSegments(
   const candidates = getContextualLinks(content, maxLinks, excludeSlugs)
   if (candidates.length === 0) return [{ type: 'text', content }]
 
+  const contentLower = content.toLowerCase()
   const matches: { index: number; text: string; candidate: LinkedContent }[] = []
 
   for (const candidate of candidates) {
-    const idx = content.indexOf(candidate.title)
+    const needle = candidate.title.toLowerCase()
+    const idx = contentLower.indexOf(needle)
     if (idx !== -1) {
-      matches.push({ index: idx, text: candidate.title, candidate })
+      matches.push({ index: idx, text: content.slice(idx, idx + candidate.title.length), candidate })
     }
   }
 
@@ -786,6 +821,7 @@ export function getContentSegments(
   let lastIndex = 0
 
   for (const match of matches) {
+    if (match.index < lastIndex) continue
     if (match.index > lastIndex) {
       result.push({ type: 'text', content: content.slice(lastIndex, match.index) })
     }
@@ -808,6 +844,22 @@ export function getContextualLinks(
   const contentLower = content.toLowerCase()
   const candidates: LinkedContent[] = []
   const excluded = new Set(excludeSlugs)
+
+  if (
+    !excluded.has('landscaping-services-hub') &&
+    (contentLower.includes(landscapingHubAnchor) || contentLower.includes('landscaping services hub'))
+  ) {
+    candidates.push(
+      toLinked({
+        type: 'service',
+        slug: 'landscaping-services-hub',
+        title: landscapingHubAnchor,
+        excerpt: 'Full hiring menu for Cedar Falls hardscape and landscaping.',
+        url: landscapingHubPath,
+        relevance: 7,
+      }),
+    )
+  }
 
   for (const service of allServices) {
     if (excluded.has(service.slug)) continue
