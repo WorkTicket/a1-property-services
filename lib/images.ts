@@ -746,31 +746,51 @@ export function getCityWhyImage(slug: string): CityContentImage {
 export { siteImages, galleryProjects }
 
 /** Homepage before/after preview — hardscape mix (wall, patio, driveway); keep ≤3. */
-const homepageGalleryPreviewIds = ['wall-2', 'patio-ba-4', 'driveway-ba-2'] as const
+/** Only wall + water pairs use real before shots; patio/driveway/mowing/landscape befores were AI. */
+const homepageGalleryPreviewIds = ['wall-2', 'wall-3', 'water-1'] as const
 export const homepageGalleryPreview: GalleryBeforeAfterProject[] = homepageGalleryPreviewIds
   .map((id) => galleryProjects.find((p) => p.id === id))
   .filter((p): p is GalleryBeforeAfterProject => Boolean(p && !p.showcase && p.before))
 
 export const hubGalleryPreview: GalleryBeforeAfterProject[] = galleryProjects.filter(
   (p): p is GalleryBeforeAfterProject =>
-    !p.showcase && Boolean(p.before) && ['wall-1', 'patio-2', 'water-1'].includes(p.id),
+    !p.showcase && Boolean(p.before) && ['wall-1', 'wall-4', 'water-1'].includes(p.id),
 )
 
 const landingProofIds: Record<string, string[]> = {
+  // Wall + water: real before/after pairs. Patio/driveway: after-only showcase IDs (no AI befores).
   'retaining-walls': ['wall-1', 'wall-4', 'wall-2'],
   'paver-patio': ['patio-2', 'patio-1', 'patio-ba-3'],
   'paver-driveway': ['driveway-ba-2', 'driveway-ba-1', 'driveway-ba-3'],
   'ponds-water-features': ['water-1', 'water-2', 'water-3'],
 }
 
-/** Before/after projects for legacy service landing proof sections. */
-export function getLandingProofProjects(serviceSlug: string): GalleryBeforeAfterProject[] {
+const REAL_BEFORE_AFTER_IDS = new Set([
+  'wall-1',
+  'wall-2',
+  'wall-3',
+  'wall-4',
+  'wall-5',
+  'water-1',
+  'water-2',
+  'water-3',
+])
+
+/**
+ * Proof projects for legacy service landings.
+ * Wall/water keep real before/after pairs; patio/driveway show after photos only
+ * (AI-generated befores are stripped so they are not presented as real evidence).
+ */
+export function getLandingProofProjects(serviceSlug: string): GalleryProject[] {
   const ids = landingProofIds[serviceSlug]
   if (!ids) return []
-  return galleryProjects.filter(
-    (p): p is GalleryBeforeAfterProject =>
-      !p.showcase && Boolean(p.before) && ids.includes(p.id),
-  )
+  return galleryProjects
+    .filter((p) => ids.includes(p.id))
+    .map((p) => {
+      if (REAL_BEFORE_AFTER_IDS.has(p.id) && p.before) return p
+      const { before: _aiBefore, ...afterOnly } = p
+      return afterOnly
+    })
 }
 
 export function getServiceHeroImage(slug: string): string | undefined {

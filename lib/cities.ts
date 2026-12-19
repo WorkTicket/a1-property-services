@@ -53,7 +53,8 @@ export const cities: City[] = [
     ],
     introHeading: 'Browse Services in Cedar Falls',
     introBody: [
-      'This Cedar Falls hub is for coverage and browsing: jump into retaining walls on sloped lots, paver patios, weekly lawn care, snow removal, and more. Each linked page covers Iowa winters, Black Hawk County soil, and how to request a quote.',
+      'This Cedar Falls hub is for coverage and browsing: jump into retaining walls on sloped lots, paver patios, weekly lawn care, commercial snow removal, and more. Each linked page covers Iowa winters, Black Hawk County soil, and how to request a quote.',
+      'Real project proof lives in the gallery — hillside walls, timber replacements, raised patios, and water features built by the A1 team in 50613. Open a case study for materials and process, then come back here or to the landscaping services landing to hire.',
     ],
     introBody2: [
       'We are based in Cedar Falls and work College Hill, North Cedar, and South Cedar Falls regularly. For the hardscape and full-service hiring overview (process, projects, and FAQs), visit our landscaping services landing. For the company brand overview, start on the homepage.',
@@ -117,9 +118,10 @@ export const cities: City[] = [
     introHeading: 'Waterloo Landscaping for Homes and Businesses',
     introBody: [
       'Waterloo yards vary block by block. Older neighborhoods need careful tree and bed work under mature canopy. Newer developments need plantings, grade, and layout that fit the lot. We serve downtown Waterloo, the Crossroads corridor, and residential streets across Black Hawk County the same way: show up, price honestly, and build for Iowa clay and freeze-thaw.',
+      'What homeowners and property managers ask for most: weekly lawn care that keeps edges sharp, retaining walls and paver work that survive freeze-thaw, drainage fixes for clay low spots, and commercial snow clearing that opens lots before tenants arrive. One local crew handles the menu — you are not juggling three vendors for summer grounds and winter storms.',
     ],
     introBody2: [
-      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, seasonal lawn care, and winter snow contracts in Waterloo, IA. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. Spring hardscape schedules for walls, patios, and driveways fill early — start with our retaining wall, paver patio, or paver driveway pages, then request a free quote. For a deeper Waterloo overview, read our Waterloo landscaping services article. We typically respond within 24 hours.',
+      'Residential lawns, commercial properties, retaining walls, paver patios, full yard installs, and seasonal lawn care in Waterloo, IA — plus commercial snow contracts for lots and entries. Crews are based minutes away in Cedar Falls, so we can walk your Waterloo property quickly. Spring hardscape schedules for walls, patios, and driveways fill early — start with our retaining wall, paver patio, or paver driveway pages, then request a free quote. We typically respond within 24 hours.',
     ],
     servicesIntro:
       'Choose a Waterloo service below for local details, or call (319) 464-1889 for a free on-site quote. Hardscape hiring pages for retaining walls, patios, and driveways are linked from the service cards.',
@@ -456,7 +458,7 @@ export const cities: City[] = [
     faqs: [
       {
         q: 'Do you do snow removal in Parkersburg?',
-        a: 'Yes. We provide commercial and residential snow plowing and shoveling in Parkersburg. Seasonal contracts available.',
+        a: 'Yes. We provide commercial snow clearing for parking lots, entries, and walkways in Parkersburg on seasonal contracts.',
       },
       {
         q: 'What kind of retaining walls do you install?',
@@ -541,7 +543,7 @@ export const cities: City[] = [
       'grundy county landscaping',
       'landscaper dike',
     ],
-    introHeading: 'Dike Landscaping Since 2014',
+    introHeading: 'Dike Landscaping from Cedar Falls',
     introBody: [
       'Dike homeowners want their yards looking good without having to chase contractors. We make it easy. One call gets you on the schedule for mowing, trimming, seasonal cleanups, or a full hardscape project. We handle the details so you do not have to.',
     ],
@@ -694,44 +696,175 @@ export type CityServicePageCopy = {
   relatedLabel?: string
 }
 
+/** Authored local proof for SEO-recovery keep list (url-actions.csv). */
 const cityServicePageCopy: Record<string, CityServicePageCopy> = {
-  'cedar-falls/lawn-care': {
-    title: 'Cedar Falls Lawn Care | College Hill to North Cedar',
+  'cedar-falls/drainage': {
+    title: 'Drainage Solutions in Cedar Falls, IA',
     description:
-      'Weekly lawn care for Cedar Falls neighborhoods: College Hill, North Cedar, and South Cedar Falls. Mowing, aeration, and weed control. Call (319) 464-1889.',
-    heading: 'Lawn Care for Cedar Falls Neighborhoods',
+      'French drains, regrading, and downspout fixes for Cedar Falls clay yards. Real A1 process from site walk to outlet. Call (319) 464-1889.',
+    heading: 'Cedar Falls Drainage That Moves Water Off Clay',
+    relatedHref: '/services/drainage',
+    relatedLabel: 'drainage service overview',
+    paragraphs: [
+      'Cedar Falls lots on clay hold water after spring storms — College Hill shade, North Cedar low spots, and side yards that stay soft into May. The A1 team walks the property during or right after rain so we see the path water actually takes, then scopes French drains, catch basins, or regrades that outlet safely away from the foundation.',
+      'The proof is the process: locate utilities, dig to a stable trench, gravel and perforated pipe, and an outlet that does not dump on a neighbor. Verified hardscape and grading projects live in the gallery — same excavation discipline we bring to drain trenches on Cedar Falls lots.',
+      'Call (319) 464-1889 or request a quote. Bring photos of standing water if you can — we typically respond within 24 hours.',
+    ],
+  },
+  'cedar-falls/excavation': {
+    title: 'Excavation in Cedar Falls, IA',
+    description:
+      'Site excavation and spoil handling for Cedar Falls patios, walls, and drainage. Licensed crew, clear scope. Call (319) 464-1889.',
+    heading: 'Cedar Falls Excavation for Hardscape and Drainage',
+    relatedHref: '/services/excavation',
+    relatedLabel: 'excavation service overview',
+    paragraphs: [
+      'Most Cedar Falls hardscape starts with dirt. Patios, retaining walls, and French drains need clean cuts in clay that does not forgive a shallow base. Our crew excavates to the depth the design needs, stages spoil so your drive stays usable, and preps the pad for compacted aggregate — the same sequence you see behind our gallery wall and patio after photos.',
+      'This page is for homeowners and builders who need excavation scoped with the finish work, not a mystery dirt pile. We call locates, protect trees and utilities we can see, and haul what you do not want left on site.',
+      'Call (319) 464-1889 for an on-site estimate. We will walk grades and access before quoting.',
+    ],
+  },
+  'cedar-falls/grading': {
+    title: 'Yard Grading in Cedar Falls, IA',
+    description:
+      'Laser-aided grading for Cedar Falls yards that pond near the house. Positive drainage without guessing. Call (319) 464-1889.',
+    heading: 'Cedar Falls Grading for Positive Drainage',
+    relatedHref: '/services/grading',
+    relatedLabel: 'grading service overview',
+    paragraphs: [
+      'Flat-looking Cedar Falls yards still push water toward basements when the fall is wrong. We cut and fill so finish grades shed away from the foundation, then compact where lawns or hardscape will sit. Gallery wall and patio projects in town start with this step even when the photo only shows the finished face.',
+      'If standing water is the complaint, grading and drainage often travel together. We will tell you honestly when a French drain is needed versus a simple regrade.',
+      'Request a free quote or call (319) 464-1889. Best visits are during or after rain so the problem is visible.',
+    ],
+  },
+  'waterloo/drainage': {
+    title: 'Drainage Solutions in Waterloo, IA',
+    description:
+      'Waterloo drainage for wet yards and foundation runoff: French drains, catch basins, and regrades. Call (319) 464-1889.',
+    heading: 'Waterloo Drainage Built for Clay and Storm Surges',
+    relatedHref: '/services/drainage',
+    relatedLabel: 'drainage service overview',
+    paragraphs: [
+      'Waterloo’s clay and older neighborhoods create classic wet-yard patterns: water trapped along garage side yards, alley runoff, and low rear lots. From Cedar Falls we serve Waterloo with the same drainage sequence — diagnose during rain when possible, then pipe and grade to a real outlet.',
+      'We document drainage scope in the written estimate — trench length, outlet, and access — and you can browse gallery hardscape for the same excavation and base discipline we use on Waterloo lots.',
+      'Call (319) 464-1889 or request a quote with your address and photos of the wet area.',
+    ],
+  },
+  'waterloo/grading': {
+    title: 'Yard Grading in Waterloo, IA',
+    description:
+      'Yard grading in Waterloo to move water off foundations and level pads for lawns or patios. Call (319) 464-1889.',
+    heading: 'Waterloo Grading That Holds Through Freeze-Thaw',
+    relatedHref: '/services/grading',
+    relatedLabel: 'grading service overview',
+    paragraphs: [
+      'Waterloo lots settle and leave low spots that kill grass and feed basements. Our grading work uses compacted fill and finish falls that match how you will use the yard — lawn, patio pad, or driveway approach.',
+      'Pair grading with drainage when subsurface water is the real issue. We scope both on one visit so you are not hiring twice.',
+      'Call (319) 464-1889 for a Waterloo site walk.',
+    ],
+  },
+  'waterloo/outdoor-living': {
+    title: 'Outdoor Living in Waterloo, IA',
+    description:
+      'Paver patios, fire features, and outdoor living spaces for Waterloo homes, built for Iowa winters. Call (319) 464-1889.',
+    heading: 'Outdoor Living Spaces for Waterloo Yards',
+    relatedHref: '/services/outdoor-living',
+    relatedLabel: 'outdoor living overview',
+    paragraphs: [
+      'Outdoor living in Waterloo means a patio you can use in the short Iowa season — deep base, real edge restraint, and drainage so the surface does not heave. Browse our Cedar Falls paver patio gallery stories for materials and process; we build the same way for Waterloo lots.',
+      'Fire pits, seat walls, and lighting get planned with the patio so utilities and footings are not afterthoughts.',
+      'Call (319) 464-1889 or request a quote. Bring inspiration photos and how you cook or sit outside.',
+    ],
+  },
+  'waterloo/tree-service': {
+    title: 'Tree Service in Waterloo, IA',
+    description:
+      'Tree pruning, removal, and storm cleanup for Waterloo properties from the A1 Cedar Falls crew. Call (319) 464-1889.',
+    heading: 'Tree Service for Waterloo Properties',
+    relatedHref: '/services/tree-service',
+    relatedLabel: 'tree service overview',
+    paragraphs: [
+      'Waterloo’s mature street trees and backyard specimens need pruning that respects structure and power lines. The A1 team handles pruning, removals, and cleanup with insurance and a clear drop zone plan for tight lots.',
+      'For large or historic trees near homes and lines, we will tell you plainly when a certified arborist should weigh in before cutting starts. Safety and a clean drop plan come first.',
+      'Call (319) 464-1889 with photos of the tree and access notes.',
+    ],
+  },
+  'waterloo/tree-planting': {
+    title: 'Tree Planting in Waterloo, IA',
+    description:
+      'Right-tree, right-place planting for Waterloo yards: species that handle Iowa winters and clay. Call (319) 464-1889.',
+    heading: 'Tree Planting for Waterloo Yards',
+    relatedHref: '/services/tree-planting',
+    relatedLabel: 'tree planting overview',
+    paragraphs: [
+      'New Waterloo plantings fail when the hole is a clay bathtub or the species cannot take salt and wind. We plant with proper depth, backfill, mulch rings, and staking only when needed — timed for spring or fall.',
+      'Ask about species that match your sun, utilities, and mature width so you are not cutting a tree off the house in ten years.',
+      'Call (319) 464-1889 to schedule a planting plan.',
+    ],
+  },
+  'hudson/lawn-care': {
+    title: 'Lawn Care in Hudson, IA',
+    description:
+      'Hudson lawn care from the Cedar Falls A1 crew: mowing height, weed timing, and fall fertility for clay. Call (319) 464-1889.',
+    heading: 'Hudson Lawn Care on a Local Route',
     relatedHref: '/services/lawn-care',
-    relatedLabel: 'full lawn care program',
+    relatedLabel: 'lawn care program',
     paragraphs: [
-      'Lawn care in Cedar Falls is neighborhood work. College Hill lots sit under mature trees. North Cedar yards take more sun. South Cedar Falls clay holds water after a storm. We mow at Iowa height, aerate in fall, and time weed control so crabgrass does not own the lawn by July.',
-      'This page is for Cedar Falls homes that want a local crew on a weekly route, not a one-size program copied from another city. Here we cover how we actually run mowing routes in 50613.',
-      'Call (319) 464-1889 or request a quote. We will look at the grass you have, not a brochure mix, and tell you whether you need mowing only or a full-season program.',
+      'Hudson sits close enough that we run it with our Black Hawk County mowing routes. Cool-season grass, clay compaction, and crabgrass timing are the same problems as Cedar Falls — we mow high, aerate in fall, and quote after we see the lot.',
+      'Browse gallery lawn after shots for the finish quality we deliver. Your estimate covers your square footage and obstacles — not a one-size route price.',
+      'Call (319) 464-1889 to get on the Hudson route.',
     ],
   },
-  'cedar-falls/snow-removal': {
-    title: 'Snow Removal in Cedar Falls | Local Coverage',
+  'evansdale/snow-removal': {
+    title: 'Commercial Snow Removal in Evansdale, IA',
     description:
-      'Cedar Falls snow removal for driveways, walkways, and commercial lots. Seasonal contracts. For commercial quotes, see our main snow page. Call (319) 464-1889.',
-    heading: 'Snow Removal Coverage in Cedar Falls',
+      'Commercial snow removal for Evansdale lots, entries, and walkways on seasonal contract. Call (319) 464-1889.',
+    heading: 'Evansdale Commercial Snow Removal',
     relatedHref: '/services/snow-removal',
-    relatedLabel: 'commercial snow removal quote path',
+    relatedLabel: 'commercial snow contracts',
     paragraphs: [
-      'This Cedar Falls page covers local snow and ice work for homes and businesses in 50613: driveways, walkways, entries, and parking areas on seasonal contracts.',
-      'Property managers pricing commercial lots, priority routes, and ice management should use our main commercial snow removal page for the quote checklist (address, site type, access, and opening requirements).',
-      'Call (319) 464-1889 or request a quote. We typically respond within 24 hours and will confirm route availability before the first storm.',
+      'Evansdale commercial sites need predictable opening times after Iowa storms. A1 provides contracted commercial snow removal — parking lots, entries, and walkways — with priority routing from our Cedar Falls shop.',
+      'Send address, access notes, and which surfaces must be clear by opening. We quote seasonal commercial contracts before the first storm.',
+      'Call (319) 464-1889 or request a commercial quote online.',
     ],
   },
-  'waterloo/snow-removal': {
-    title: 'Snow Removal in Waterloo, IA | Local Coverage',
+  'evansdale/grading': {
+    title: 'Yard Grading in Evansdale, IA',
     description:
-      'Waterloo snow removal for driveways, walkways, and commercial lots. Seasonal contracts. Commercial quotes start on our main snow page. Call (319) 464-1889.',
-    heading: 'Snow Removal Coverage in Waterloo',
-    relatedHref: '/services/snow-removal',
-    relatedLabel: 'commercial snow removal quote path',
+      'Evansdale yard grading to fix ponding and prep pads for lawn or hardscape. Call (319) 464-1889.',
+    heading: 'Evansdale Grading and Drainage Prep',
+    relatedHref: '/services/grading',
+    relatedLabel: 'grading service overview',
     paragraphs: [
-      'This Waterloo page covers local winter clearing for downtown, Crossroads-area commercial sites, and residential streets across the city: driveways, walkways, entries, and parking areas on seasonal contracts.',
-      'For commercial snow removal scope, priority routing, and what to send for a property-manager quote, use the main snow removal service page. Keep this page for Waterloo coverage context.',
-      'Call (319) 464-1889 or request a quote. We typically respond within 24 hours so you can lock a contract before winter demand peaks.',
+      'Evansdale lots often need a clean fall away from slabs and garages. We grade and compact so water leaves the structure and the lawn can dry between storms.',
+      'When subsurface water remains, we pair grading with drainage on one scope.',
+      'Call (319) 464-1889 for a site visit.',
+    ],
+  },
+  'dunkerton/tree-service': {
+    title: 'Tree Service in Dunkerton, IA',
+    description:
+      'Tree pruning and removal for Dunkerton properties, served from Cedar Falls by the A1 crew. Call (319) 464-1889.',
+    heading: 'Dunkerton Tree Service from Cedar Falls',
+    relatedHref: '/services/tree-service',
+    relatedLabel: 'tree service overview',
+    paragraphs: [
+      'Dunkerton jobs are reviewed and scheduled from our Cedar Falls shop. We prune and remove trees with a written drop plan, cleanup, and stump grinding when scoped.',
+      'Storm damage gets prioritized when it is safe to work. Send photos and whether the tree is near lines or structures.',
+      'Call (319) 464-1889 to schedule.',
+    ],
+  },
+  'la-porte-city/snow-removal': {
+    title: 'Commercial Snow Removal in La Porte City, IA',
+    description:
+      'Commercial snow removal contracts for La Porte City lots and entries. Priority routing from Cedar Falls. Call (319) 464-1889.',
+    heading: 'La Porte City Commercial Snow Removal',
+    relatedHref: '/services/snow-removal',
+    relatedLabel: 'commercial snow contracts',
+    paragraphs: [
+      'La Porte City commercial properties need a plow partner that shows up to a trigger depth, not a hope. A1 offers seasonal commercial snow removal for parking lots, entries, and walkways, dispatched from Cedar Falls.',
+      'Property managers: send site address, access notes, and opening requirements. We lock pricing before winter.',
+      'Call (319) 464-1889 or request a commercial quote.',
     ],
   },
 }

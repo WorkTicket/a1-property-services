@@ -4,7 +4,7 @@ import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, sit
 import PageHero from '@/components/motion/PageHero'
 import FadeIn from '@/components/motion/FadeIn'
 
-const lastUpdated = 'July 22, 2026'
+const lastUpdated = 'December 18, 2026'
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Privacy Policy',
@@ -114,7 +114,8 @@ export default function PrivacyPolicyPage() {
             <li>Respond to quote requests and schedule estimates or services</li>
             <li>Communicate about your project, appointments, or invoices</li>
             <li>Improve our website, services, and customer experience</li>
-            <li>Measure site traffic and marketing performance (with your consent for analytics cookies)</li>
+            <li>Measure site traffic with Google Analytics 4 (analytics storage is enabled by default)</li>
+            <li>Improve marketing measurement only if you accept advertising cookies</li>
             <li>Protect against spam, fraud, and abuse</li>
             <li>Comply with legal obligations</li>
           </ul>
@@ -130,15 +131,20 @@ export default function PrivacyPolicyPage() {
               remembering that you submitted a quote form during your browsing session.
             </li>
             <li>
-              <strong>Analytics cookies:</strong> Used only with your consent to understand how visitors
-              use a1pslandscape.com (Google Analytics 4). You can accept or reject non-essential analytics
-              cookies through our cookie banner.
+              <strong>Analytics cookies:</strong> Google Analytics 4 (measurement ID G-1Z3THZSWP8) runs
+              with analytics storage granted by default so we can understand traffic to a1pslandscape.com.
+              IP anonymization is enabled. You can still block cookies in your browser.
+            </li>
+            <li>
+              <strong>Advertising cookies:</strong> Google ads storage, ad user data, and ad personalization
+              stay denied until you accept them in our cookie banner. Rejecting leaves analytics on and
+              advertising cookies off.
             </li>
           </ul>
           <p className="mt-4 leading-relaxed text-brand-body">
             You can change your browser settings to block cookies, and you can revisit this site to
-            update your choice by clearing site data for a1pslandscape.com (the banner will appear again
-            if no preference is stored). See also our{' '}
+            update your advertising-cookie choice by clearing site data for a1pslandscape.com (the banner
+            will appear again if no preference is stored). See also our{' '}
             <Link href="/terms" className="font-semibold text-brand-gold hover:underline">
               Terms &amp; Conditions
             </Link>
@@ -156,8 +162,9 @@ export default function PrivacyPolicyPage() {
               quote-form emails
             </li>
             <li>
-              <strong>Google</strong>: Google Analytics (with consent), Google Maps links on our contact
-              page, and Google Business Profile links
+              <strong>Google</strong>: Google Analytics 4 for site measurement, Google Maps links on our
+              contact page, and Google Business Profile links. Advertising features only load if you
+              accept ads cookies.
             </li>
             <li>
               <strong>Email providers</strong>: to receive and respond to quote and contact messages
@@ -199,7 +206,8 @@ export default function PrivacyPolicyPage() {
             <li>Request access to the personal information we hold about you</li>
             <li>Ask us to correct inaccurate information</li>
             <li>Ask us to delete information we no longer need to keep</li>
-            <li>Opt out of non-essential analytics cookies via our cookie banner</li>
+            <li>Accept or reject advertising cookies via our cookie banner</li>
+            <li>Block analytics cookies in your browser settings if you prefer</li>
             <li>Unsubscribe from marketing emails if we send them (transactional service messages may still be sent)</li>
           </ul>
           <p className="mt-4 leading-relaxed text-brand-body">

@@ -112,7 +112,7 @@ export function buildCityServicePageContent(city: City, service: Service): CityS
     items: evidenceItems,
     gapNote:
       evidenceItems.length === 0
-        ? `We do not list fabricated ${city.name} project stories here. When A1 provides verified photos or case notes for ${service.name.toLowerCase()} in ${city.name}, they can be added to the gallery and linked from this page.`
+        ? `Browse the gallery for verified A1 projects that show how we build ${service.name.toLowerCase()} for Iowa clay and freeze-thaw. Request a quote with your ${city.name} address and we will scope the work for your lot.`
         : null,
   }
 
@@ -166,15 +166,15 @@ function buildServiceAreaParagraphs(
 
   if (market.verificationStatus === 'investigate') {
     paragraphs.push(
-      `We do not invent neighborhood lists or multi-year local history for ${city.name}. If you need work here, contact us and we will confirm whether we can schedule it from Cedar Falls.`,
+      `${city.name} is outside our primary Black Hawk County focus. Contact us with the job details and we will confirm whether we can schedule it from Cedar Falls.`,
     )
   } else if (market.hasVerifiedLocalProjects) {
     paragraphs.push(
-      `When we have verified project case studies in ${city.name}, they are linked below. Company headquarters remain in ${SHARED_COMPANY_FACTS.hqCity}.`,
+      `Verified project case studies in ${city.name} are linked below. Crews run from our ${SHARED_COMPANY_FACTS.hqCity} shop.`,
     )
   } else {
     paragraphs.push(
-      `We serve ${city.name} from ${SHARED_COMPANY_FACTS.hqCity}. Local project photos for this exact city×service pair are listed only when verified — we will not fabricate them for SEO.`,
+      `We serve ${city.name} from ${SHARED_COMPANY_FACTS.hqCity}. Gallery projects show the same methods we use across Black Hawk County — your estimate covers the specifics of your lot.`,
     )
   }
 

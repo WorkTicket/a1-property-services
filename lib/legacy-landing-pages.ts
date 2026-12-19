@@ -139,10 +139,18 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
         showCta: true,
       },
       {
+        heading: 'Materials, Drainage, and Permits',
+        paragraphs: [
+          'Segmental concrete block is the workhorse for most residential walls here: interlocking units that flex slightly through freeze-thaw without cracking like a rigid pour. Natural stone is a premium face when you want an organic look. We do not rebuild timber — rotting timber walls get replaced with drained block or stone.',
+          'Drainage is non-negotiable. Gravel backfill and perforated pipe at the base keep water pressure from bulging the face. Walls without an outlet fail in Iowa clay. Taller walls and walls near property lines may need engineered plans; a common Cedar Falls trigger is about four feet measured from footing bottom to top of wall — confirm current city rules during the estimate.',
+          'Step walls and terraces turn steep banks into usable garden levels. Spring is when failing timber and undrained faces show themselves after thaw — book the walkthrough before May if you want a spring install window.',
+        ],
+      },
+      {
         heading: 'Local Proof and Cost Planning',
         paragraphs: [
-          'Hiring intent belongs on this page: design, drainage, materials, and a clear path to an on-site estimate in Cedar Falls, Waterloo, and Black Hawk County. Budget questions belong on the cost guide. Real job photos and constraints belong on the project pages.',
-          'Start with a Cedar Falls hillside wall that needed a compacted base, drain tile, and a patio-ready landing above the cut. Then use the cost guide for height, materials, access, and permit factors before you request a quote. We connect install, pricing education, and proof so you are not guessing from a stock photo.',
+          'Hiring intent belongs on this page: design, drainage, materials, and a clear path to an on-site estimate in Cedar Falls, Waterloo, and Black Hawk County. Real job photos live on the project pages — start with a hillside wall that needed a compacted base, drain tile, and a patio-ready landing above the cut.',
+          'John D. wrote on Google that the crew did an outstanding job on his retaining wall and that service was fast and reliable. Browse more wall stories in the gallery, then request a quote with height, length, and access notes.',
         ],
         resourceLinks: [
           {
@@ -151,19 +159,19 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Steep bank rebuilt with segmental block, drain tile, and a usable landing.',
           },
           {
-            href: '/blog/retaining-wall-cost-cedar-falls',
-            label: 'Retaining wall cost guide for Cedar Falls',
+            href: '/gallery/timber-wall-replacement-cedar-falls',
+            label: 'Timber wall replacement project',
+            description: 'Failed timber replaced with drained segmental block.',
+          },
+          {
+            href: '/blog/landscaping-costs-cedar-falls',
+            label: 'Landscaping cost guide for Cedar Falls',
             description: 'What drives price: height, materials, access, drainage, and when engineering matters.',
           },
           {
-            href: '/blog/spring-retaining-wall-planning-cedar-falls',
-            label: 'Spring retaining wall planning for Cedar Falls',
-            description: 'When to book, freeze-thaw timing, and what to prep before the estimate visit.',
-          },
-          {
-            href: '/gallery',
-            label: 'More hardscape projects',
-            description: 'Browse additional walls and related outdoor work.',
+            href: '/blog/seasonal-landscape-calendar',
+            label: 'Seasonal landscape calendar',
+            description: 'When to book walls and hardscape around Iowa freeze-thaw.',
           },
         ],
         showCta: true,
@@ -267,9 +275,17 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
         ],
       },
       {
+        heading: 'Patterns, Materials, and Upkeep',
+        paragraphs: [
+          'Running bond suits simple rectangles. Herringbone locks better under furniture traffic. Basket weave reads traditional. Curves need smaller units or careful cutting. Natural stone walkways and patios are a premium look with higher labor; concrete slabs crack differently than a flexible paver field that can be repaired one unit at a time.',
+          'Maintenance is light but real: keep joint sand topped up, avoid harsh de-icers that attack concrete pavers, and reseal if you want color to stay rich. Brick paver maintenance is seasonal sweeping and occasional sand — not a yearly rebuild when the base was built deep enough for Iowa clay.',
+          'Plan fire pits, seat walls, and kitchens with the patio so footings and utilities are not afterthoughts. Spring is the booking window if you want the space ready for summer.',
+        ],
+      },
+      {
         heading: 'Local Proof and Patio Cost Planning',
         paragraphs: [
-          'This page owns hiring for paver patio installation in Cedar Falls. Budget ranges and finish tradeoffs belong on the patio cost guide. A raised patio with a retaining edge shows how grade, drainage, and steps work together on a real local lot.',
+          'This page owns hiring for paver patio installation in Cedar Falls. A raised patio with a retaining edge shows how grade, drainage, and steps work together on a real local lot. Ashley K. wrote on Google that after comparing estimates, they settled on A1 and could not have been happier — that is the bar we aim for on patio and outdoor-room work.',
         ],
         resourceLinks: [
           {
@@ -278,19 +294,19 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Sloped yard turned into a level patio with retaining edge and stone steps.',
           },
           {
-            href: '/blog/patio-cost-guide-cedar-falls',
-            label: 'Paver patio cost guide for Cedar Falls',
+            href: '/gallery/paver-patio-with-fire-pit-cedar-falls',
+            label: 'Paver patio with fire pit',
+            description: 'Outdoor room with seating and a fire feature on a compacted base.',
+          },
+          {
+            href: '/blog/landscaping-costs-cedar-falls',
+            label: 'Landscaping cost guide for Cedar Falls',
             description: 'Base prep, drainage, size, materials, and what changes the number.',
           },
           {
-            href: '/blog/paver-patio-installation-cedar-falls',
-            label: 'Patio installation planning guide',
-            description: 'Process and timeline education that supports this hiring page.',
-          },
-          {
-            href: '/blog/spring-paver-patio-driveway-planning-cedar-falls',
-            label: 'Spring patio and driveway planning',
-            description: 'Patio vs driveway decisions and when to lock a spring hardscape window.',
+            href: '/blog/cedar-falls-outdoor-spaces',
+            label: 'Outdoor living ideas for Cedar Falls',
+            description: 'Patio, fire feature, and outdoor room planning that supports this hiring page.',
           },
         ],
         showCta: true,
@@ -391,6 +407,29 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
         ],
         showCta: true,
       },
+      {
+        heading: 'Local Proof',
+        paragraphs: [
+          'Browse real Cedar Falls water feature projects — backyard waterfall, koi pond, and stream with stone bridge — for liner, stone, and planting details. These are after shots from jobs we built; open a gallery story for the full process.',
+        ],
+        resourceLinks: [
+          {
+            href: '/gallery/backyard-waterfall-cedar-falls',
+            label: 'Backyard waterfall project',
+            description: 'Stone waterfall and pond built into a hillside yard.',
+          },
+          {
+            href: '/gallery/koi-pond-waterfall-cedar-falls',
+            label: 'Koi pond and waterfall',
+            description: 'Depth, filtration, and stonework sized for Iowa winters.',
+          },
+          {
+            href: '/gallery/pond-stream-stone-bridge-cedar-falls',
+            label: 'Pond, stream, and stone bridge',
+            description: 'Moving water with plantings that tie into the surrounding beds.',
+          },
+        ],
+      },
     ],
     closingCopy:
       'Ready for a pond or waterfall that fits your yard? Request a free estimate and we will walk the site with you.',
@@ -474,7 +513,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
       {
         heading: 'Local Proof and Driveway Cost Planning',
         paragraphs: [
-          'This page owns hiring for paver driveway installation in Cedar Falls. Budget intent belongs on the driveway cost guide. Replacement projects show what a vehicle-depth base looks like when cracked concrete or worn asphalt comes out.',
+          'This page owns hiring for paver driveway installation in Cedar Falls. Replacement projects show what a vehicle-depth base looks like when cracked concrete or worn asphalt comes out — deeper excavation than a patio, herringbone or bordered patterns that lock under daily vehicles, and edge restraint that holds through freeze-thaw.',
+          'Cost moves with square footage, demolition, access, and paver grade. See the landscaping cost guide for budget framing, then request an on-site measure so the base depth is in writing.',
         ],
         resourceLinks: [
           {
@@ -483,8 +523,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Failed concrete replaced with a bordered paver drive built for Iowa winters.',
           },
           {
-            href: '/blog/paver-driveway-cost-cedar-falls',
-            label: 'Paver driveway cost guide for Cedar Falls',
+            href: '/blog/landscaping-costs-cedar-falls',
+            label: 'Landscaping cost guide for Cedar Falls',
             description: 'Why driveway base depth differs from a patio and what moves the bid.',
           },
           {
@@ -493,8 +533,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Asphalt removed and rebuilt in a locking herringbone pattern.',
           },
           {
-            href: '/blog/spring-paver-patio-driveway-planning-cedar-falls',
-            label: 'Spring patio and driveway planning',
+            href: '/blog/seasonal-landscape-calendar',
+            label: 'Seasonal landscape calendar',
             description: 'When to book a vehicle-depth driveway vs a patio for spring.',
           },
         ],

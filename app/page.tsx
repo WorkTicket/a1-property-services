@@ -14,7 +14,6 @@ import HomeServices from '@/components/sections/HomeServices'
 import EstimateSection from '@/components/sections/EstimateSection'
 import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 import LazyGoogleMap from '@/components/ui/LazyGoogleMap'
-import { startedInYearPhrase } from '@/lib/years-in-business'
 import StatsBar from '@/components/sections/StatsBar'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import FaqAccordion from '@/components/ui/FaqAccordion'
@@ -106,15 +105,64 @@ export default function HomePage() {
 
       <HomeServices />
 
-      {/* BEFORE & AFTER GALLERY */}
+      {/* HOW WE WORK */}
+      <section className="section bg-white">
+        <div className="section-inner">
+          <FadeIn className="text-center">
+            <p className="section-eyebrow">Process</p>
+            <h2 className="section-heading mt-4">From Quote to Walkthrough</h2>
+            <p className="stack-lead mx-auto max-w-2xl text-lg leading-relaxed text-brand-body">
+              The same A1 crew scopes the job, builds it, and walks it with you — retaining walls, patios,
+              lawn care, and commercial snow included.
+            </p>
+          </FadeIn>
+          {/* Static grid — avoid client stagger motion on the LCP-critical homepage path. */}
+          <div className="stack-content grid gap-8 md:grid-cols-4">
+            {[
+              {
+                step: '01',
+                title: 'On-site estimate',
+                desc: 'We walk your Cedar Falls or Waterloo property, talk through goals, and put scope in writing.',
+              },
+              {
+                step: '02',
+                title: 'Clear plan',
+                desc: 'Materials, drainage, and timeline — no surprise extras buried in fine print.',
+              },
+              {
+                step: '03',
+                title: 'Build for Iowa',
+                desc: 'Compacted bases, drained walls, and plantings sized for clay and freeze-thaw.',
+              },
+              {
+                step: '04',
+                title: 'Walkthrough',
+                desc: 'We review the finished work with you before we leave the site.',
+              },
+            ].map((item) => (
+              <div key={item.step}>
+                <p className="font-display text-sm font-bold tracking-widest text-brand-gold">{item.step}</p>
+                <h3 className="mt-2 font-display text-xl font-bold text-brand-dark">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-body">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <FadeIn className="stack-cta text-center">
+            <Button href={QUOTE_HREF}>{CTA_COPY.quote}</Button>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* REAL PROJECT PROOF — wall/water before pairs only (other category befores were AI) */}
       <section className="section bg-brand-stone">
         <div className="section-inner">
           <FadeIn className="flex items-end justify-between">
             <div>
               <p className="section-eyebrow">Our Work</p>
-              <h2 className="section-heading mt-4">Before &amp; After</h2>
+              <h2 className="section-heading mt-4">Real Cedar Falls Projects</h2>
               <p className="stack-lead max-w-xl text-lg leading-relaxed text-brand-body">
-                Drag the slider to compare, then open a project to see materials and how we built it.
+                Retaining walls and water features from jobs we built — real before and after pairs. Open a
+                gallery story for materials and how we built it.
               </p>
             </div>
             <Button href="/gallery" variant="outline" size="sm" className="hidden sm:inline-flex">
@@ -125,6 +173,18 @@ export default function HomePage() {
           <div className="stack-content">
             <LazyProjectPreviewGrid projects={homepageGalleryPreview} columns={3} />
           </div>
+
+          <FadeIn className="stack-cta flex flex-wrap justify-center gap-3 text-sm" delay={0.05}>
+            <Button href="/gallery/hillside-retaining-wall-cedar-falls" variant="outline" size="sm">
+              Hillside wall story
+            </Button>
+            <Button href="/gallery/koi-pond-waterfall-cedar-falls" variant="outline" size="sm">
+              Koi pond story
+            </Button>
+            <Button href="/gallery/raised-paver-patio-cedar-falls" variant="outline" size="sm">
+              Raised patio story
+            </Button>
+          </FadeIn>
 
           <FadeIn className="stack-cta text-center sm:hidden" delay={0.1}>
             <Button href="/gallery" variant="outline" size="sm">View Full Gallery &rarr;</Button>
@@ -142,9 +202,10 @@ export default function HomePage() {
                 A Local Landscaping Crew in Cedar Falls &amp; Waterloo
               </h2>
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
-                A1 Property Services {startedInYearPhrase()} to do good work and keep showing up — retaining walls,
-                paver patios, full yard installs, and seasonal maintenance for Cedar Falls, Waterloo, and Black Hawk
-                County. When you hire us, you&rsquo;re hiring neighbors who care how your yard looks when we drive past it.
+                A1 Property Services is the Cedar Falls crew that builds retaining walls, paver patios, full yard
+                installs, and seasonal maintenance for Waterloo and Black Hawk County. When you hire us, you&rsquo;re
+                hiring neighbors who care how your yard looks when we drive past it — the same A1 team you see on
+                the job, not a rotating subcontractor list.
               </p>
               <div className="stack-cta flex flex-col gap-3 sm:flex-row">
                 <Button href={QUOTE_HREF}>

@@ -39,8 +39,8 @@ const DEFAULT_PAGES = [
   '/paver-driveway-cedar-falls',
   '/cedar-falls-water-features',
   '/landscaping-services-in-cedar-falls',
-  '/cedar-falls/landscape-installation',
-  '/waterloo/lawn-care-mowing',
+  // City hub (kept); former /cedar-falls/landscape-installation 301s away after SEO recovery.
+  '/cedar-falls',
 ]
 
 const requestedPages = args.includes('--pages') ? args[args.indexOf('--pages') + 1] : null

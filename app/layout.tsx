@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import '../styles/globals.css'
-import Navbar from '@/components/layout/Navbar'
+import NavbarGate from '@/components/layout/NavbarGate'
+import NavbarStatic from '@/components/layout/NavbarStatic'
 import Footer from '@/components/layout/Footer'
 import DeferredAppClient from '@/components/layout/DeferredAppClient'
-import StickyCtaBar from '@/components/layout/StickyCtaBar'
-import QuoteScrollRuntime from '@/components/cta/QuoteScrollRuntime'
+import DeferredStickyCtaBar from '@/components/layout/DeferredStickyCtaBar'
+import DeferredQuoteScrollRuntime from '@/components/cta/DeferredQuoteScrollRuntime'
 import SitePreloader, { SitePreloaderHead } from '@/components/layout/SitePreloader'
 import { localSeoKeywords, siteConfig, defaultOpenGraph, defaultTwitter, websiteJsonLd, organizationJsonLd, buildLocalBusinessJsonLd, jsonLdGraph } from '@/lib/metadata'
 import {
@@ -20,8 +21,8 @@ const gaId = isValidGaId(process.env.NEXT_PUBLIC_GA_ID) ? process.env.NEXT_PUBLI
 const adsId = isValidAdsId(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
   ? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
   : undefined
-/** Prefer Ads ID in the script URL so Google Ads scanners find AW-… in page source. */
-const googleTagId = adsId || gaId
+/** Either ID keeps the bootstrap in the layout; loader URL prefers GA4 inside the bootstrap. */
+const googleTagId = gaId || adsId
 const googleTagsBootstrap = buildGoogleTagsBootstrap(gaId, adsId)
 
 export const metadata: Metadata = {
@@ -91,8 +92,7 @@ export default function RootLayout({
         <meta name="language" content="English" />
         {googleTagId && googleTagsBootstrap ? (
           <>
-            {/* Google tag URL is injected after load so it does not compete with LCP.
-                AW-/G- IDs remain in page source via the inline bootstrap below. */}
+            {/* Consent + config inline; gtag.js network fetch starts on window load. */}
             <script
               id="google-tags-bootstrap"
               dangerouslySetInnerHTML={{ __html: googleTagsBootstrap }}
@@ -103,7 +103,9 @@ export default function RootLayout({
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <SitePreloader />
-        <Navbar />
+        <NavbarGate>
+          <NavbarStatic />
+        </NavbarGate>
         <main
           id="main-content"
           role="main"
@@ -118,8 +120,8 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLdGraph(websiteJsonLd(), organizationJsonLd(), localBusinessJsonLd)),
           }}
         />
-        <StickyCtaBar />
-        <QuoteScrollRuntime />
+        <DeferredStickyCtaBar />
+        <DeferredQuoteScrollRuntime />
         <DeferredAppClient />
       </body>
     </html>

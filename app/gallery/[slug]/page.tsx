@@ -21,7 +21,9 @@ import {
 import { getLegacyLandingPageHref, getServiceBySlug, getServicePageHref } from '@/lib/services'
 import { learnArticles } from '@/lib/learn'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
-import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider'
+import { getVariantUrl } from '@/lib/responsive-image'
+import LazyFeaturedSlider from '@/components/gallery/LazyFeaturedSlider'
+import HeroImagePreload from '@/components/ui/HeroImagePreload'
 import Button from '@/components/ui/Button'
 import CtaBanner from '@/components/sections/CtaBanner'
 import EstimateSection from '@/components/sections/EstimateSection'
@@ -129,6 +131,9 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
         }}
       />
 
+      {/* Preload the visible after-frame so case-study LCP is not discovery-bound. */}
+      <HeroImagePreload src={project.after.src} sizes={IMAGE_SIZES.galleryFeatured} maxWidth={1280} />
+
       <article className="pt-24">
         <section className="section bg-white pb-8">
           <FadeIn className="section-inner-narrow">
@@ -146,17 +151,19 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
         </section>
 
         <section className="section bg-brand-stone pt-0">
-          <FadeIn className="section-inner-narrow">
+          <div className="section-inner-narrow">
             <div className="overflow-hidden rounded-2xl bg-neutral-950 shadow-premium-lg ring-1 ring-black/10">
               {hasSlider && project.before ? (
-                <BeforeAfterSlider
+                <LazyFeaturedSlider
                   featured
                   hint="Slide to compare"
                   // Only the default-visible "after" frame is LCP; eager-loading
                   // both frames doubled hero bandwidth on case-study pages.
                   before={{ ...project.before, priority: false }}
                   after={{ ...project.after, priority: true }}
-                  aspectClassName="aspect-[4/3] w-full rounded-none"
+                  afterFallbackSrc={getVariantUrl(project.after.src, 'avif', 768)}
+                  beforeFallbackSrc={getVariantUrl(project.before.src, 'avif', 768)}
+                  aspectClassName="relative aspect-[4/3] w-full rounded-none"
                   sizes={IMAGE_SIZES.galleryFeatured}
                 />
               ) : (
@@ -171,7 +178,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                 </div>
               )}
             </div>
-          </FadeIn>
+          </div>
         </section>
 
         <section className="section bg-white">

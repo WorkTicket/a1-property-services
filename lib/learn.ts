@@ -1,5 +1,6 @@
 import { countWords, minutesFromWords } from './reading-time'
 import { commercialLearnArticles } from './learn-commercial'
+import { SEO_RECOVERY_REDIRECTED_LEARN_SLUGS } from './seo-recovery-data.mjs'
 
 export type LearnArticle = {
   slug: string
@@ -42,7 +43,7 @@ export function getRelatedLearnArticles(slug: string, limit = 4): LearnArticle[]
     .map((entry) => entry.item)
 }
 
-export const learnArticles: LearnArticle[] = [
+const allLearnArticles: LearnArticle[] = [
   ...commercialLearnArticles,
   {
     slug: 'comparing-landscaping-estimates',
@@ -476,6 +477,13 @@ export const learnArticles: LearnArticle[] = [
           'Some projects can be done year-round. Hardscape installation can continue in cooler weather as long as the ground is not frozen. Planting is best done in spring or fall when temperatures are moderate. Starting the planning process early, even in winter, gives you the best chance of getting your preferred timeline.',
         ],
       },
+      {
+        heading: 'How to hire in Cedar Falls and Waterloo',
+        paragraphs: [
+          'On Cedar Falls and Waterloo lots, the A1 team puts a written sequence in the estimate so you know what happens between the first dig and the final walkthrough — including weather buffers for clay that will not compact when saturated.',
+          'When you are ready to hire, start on our landscaping services hub for the full menu — Landscape Installation, Paver Patios, and Retaining Walls included — then request a free on-site estimate. Call (319) 464-1889 — we typically respond within 24 hours.',
+        ],
+      },
     ],
     relatedServices: ['landscape-installation', 'paver-patio', 'retaining-walls'],
     relatedCities: ['cedar-falls', 'waterloo', 'jesup'],
@@ -583,3 +591,21 @@ export const learnArticles: LearnArticle[] = [
     relatedFaqs: ['Do you offer free estimates?', 'How do I maintain my landscape?'],
   },
 ] as LearnArticle[]
+
+/** Learn articles kept after SEO recovery consolidation (url-actions.csv). */
+export const learnArticles: LearnArticle[] = allLearnArticles.filter(
+  (article) => !SEO_RECOVERY_REDIRECTED_LEARN_SLUGS.includes(article.slug),
+)
+
+/** Flattened paragraph sources for SEO guide merges (includes redirected learn articles). */
+export function getLearnMergeSources(): Map<string, { slug: string; content: string[] }> {
+  return new Map(
+    allLearnArticles.map((article) => [
+      article.slug,
+      {
+        slug: article.slug,
+        content: article.sections.flatMap((section) => section.paragraphs),
+      },
+    ]),
+  )
+}

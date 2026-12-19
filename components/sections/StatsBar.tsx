@@ -1,5 +1,4 @@
 import { getCompanyStats, type CompanyStat } from '@/lib/company-stats'
-import StatsMarqueeRuntime from '@/components/sections/StatsMarqueeRuntime'
 
 function MarqueeSet({ stats, clone }: { stats: CompanyStat[]; clone?: boolean }) {
   return (
@@ -27,7 +26,6 @@ export default function StatsBar() {
           <MarqueeSet stats={stats} clone />
         </div>
       </div>
-      <StatsMarqueeRuntime />
     </section>
   )
 }

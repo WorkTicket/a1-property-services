@@ -16,6 +16,7 @@ import {
 } from '@/lib/services'
 import { projectCaseStudies, type ProjectCaseStudy } from '@/lib/project-case-studies'
 import { primaryAreaServedSchema, SERVICE_AREA_LABEL } from '@/lib/service-area'
+import { SEO_RECOVERY_KEEP_CITY_SERVICE_SET } from '@/lib/seo-recovery-data.mjs'
 
 /** How strongly we treat a city as a confirmed local market (not invented evidence). */
 export type CityMarketTier = 'primary' | 'secondary' | 'exploratory'
@@ -185,6 +186,11 @@ export function getServiceAvailability(citySlug: string, serviceSlug: string): S
   if (!getServiceBySlug(serviceSlug)) return 'unavailable'
   if (getLegacyLandingPageHref(serviceSlug)) return 'ranking_consolidated'
   if (getCityMarket(citySlug)?.marketTier === 'exploratory') return 'exploratory_consolidated'
+  // SEO recovery (Dec 2026): only the url-actions.csv keep list stays live.
+  const path = `/${citySlug}/${serviceSlug}`
+  if (!SEO_RECOVERY_KEEP_CITY_SERVICE_SET.has(path)) {
+    return 'exploratory_consolidated'
+  }
   return 'available'
 }
 

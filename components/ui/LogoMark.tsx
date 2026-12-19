@@ -1,10 +1,12 @@
 import { cn } from '@/lib/utils'
-import { siteImages } from '@/lib/images'
 
 type LogoMarkProps = {
   size?: 'sm' | 'md' | 'lg'
   className?: string
 }
+
+/** Keep the Navbar client graph free of `@/lib/images` (gallery + site maps). */
+const ICON_SRC = '/images/icon.webp'
 
 /** Circle diameter + intrinsic img size (2x for retina sharpness). */
 const sizeMap = {
@@ -26,7 +28,7 @@ export default function LogoMark({ size = 'md', className }: LogoMarkProps) {
       )}
     >
       <img
-        src={siteImages.icon}
+        src={ICON_SRC}
         alt=""
         width={img}
         height={img}
