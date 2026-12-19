@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import '../styles/globals.css'
-import Navbar from '@/components/layout/Navbar'
+import NavbarGate from '@/components/layout/NavbarGate'
+import NavbarStatic from '@/components/layout/NavbarStatic'
 import Footer from '@/components/layout/Footer'
 import DeferredAppClient from '@/components/layout/DeferredAppClient'
 import DeferredStickyCtaBar from '@/components/layout/DeferredStickyCtaBar'
@@ -102,7 +103,9 @@ export default function RootLayout({
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <SitePreloader />
-        <Navbar />
+        <NavbarGate>
+          <NavbarStatic />
+        </NavbarGate>
         <main
           id="main-content"
           role="main"

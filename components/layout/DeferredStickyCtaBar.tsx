@@ -5,11 +5,9 @@ import { useEffect, useState, type ComponentType } from 'react'
 type StickyBar = ComponentType
 
 /**
- * Fixed sticky CTA after window `load`.
- *
- * Keeps StickyCtaBar (pathname + scroll listeners) out of the critical
- * client graph so it does not compete with H1 LCP / first paint.
- * Navbar still mounts an embedded bar only when the mobile menu opens.
+ * Fixed sticky CTA after first scroll. Same behavior for every visitor.
+ * Stays off the first-paint / LCP path; Navbar still mounts an embedded
+ * bar only when the mobile menu opens.
  */
 export default function DeferredStickyCtaBar() {
   const [Bar, setBar] = useState<StickyBar | null>(null)
@@ -22,19 +20,16 @@ export default function DeferredStickyCtaBar() {
       })
     }
 
-    if (document.readyState === 'complete') {
-      // Yield past the load task so LCP can settle before this chunk parses.
-      const t = window.setTimeout(load, 0)
-      return () => {
-        cancelled = true
-        window.clearTimeout(t)
-      }
+    const onScroll = () => {
+      if (window.scrollY < 64) return
+      load()
+      window.removeEventListener('scroll', onScroll)
     }
 
-    window.addEventListener('load', load, { once: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       cancelled = true
-      window.removeEventListener('load', load)
+      window.removeEventListener('scroll', onScroll)
     }
   }, [])
 

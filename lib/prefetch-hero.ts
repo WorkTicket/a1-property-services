@@ -1,7 +1,5 @@
 'use client'
 
-import { isAutomatedBrowser } from '@/lib/is-automated-browser'
-
 const HERO_WIDTHS = [640, 768, 1024, 1280, 1536, 1920, 2560] as const
 
 const PAGE_HEROES: Record<string, string> = {
@@ -150,7 +148,6 @@ export function prefetchHeroForPath(href: string) {
 
 export function shouldSkipHeroPrefetch() {
   if (typeof navigator === 'undefined') return true
-  if (isAutomatedBrowser()) return true
   const connection = (navigator as Navigator & {
     connection?: { saveData?: boolean; effectiveType?: string }
   }).connection

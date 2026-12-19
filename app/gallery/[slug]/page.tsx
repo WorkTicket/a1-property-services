@@ -162,6 +162,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
                   before={{ ...project.before, priority: false }}
                   after={{ ...project.after, priority: true }}
                   afterFallbackSrc={getVariantUrl(project.after.src, 'avif', 768)}
+                  beforeFallbackSrc={getVariantUrl(project.before.src, 'avif', 768)}
                   aspectClassName="relative aspect-[4/3] w-full rounded-none"
                   sizes={IMAGE_SIZES.galleryFeatured}
                 />

@@ -4,7 +4,7 @@ import { useEffect, useState, type ComponentType } from 'react'
 
 type Runtime = ComponentType
 
-/** Mount quote-hash scroll helper after window `load` to keep first paint lean. */
+/** Mount quote-hash helper on first click/hash — same for every visitor. */
 export default function DeferredQuoteScrollRuntime() {
   const [Runtime, setRuntime] = useState<Runtime | null>(null)
 
@@ -16,18 +16,26 @@ export default function DeferredQuoteScrollRuntime() {
       })
     }
 
-    if (document.readyState === 'complete') {
-      const t = window.setTimeout(load, 0)
+    if (window.location.hash === '#estimate') {
+      load()
       return () => {
         cancelled = true
-        window.clearTimeout(t)
       }
     }
 
-    window.addEventListener('load', load, { once: true })
+    const onClick = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const anchor = target.closest('a[href]')
+      if (!(anchor instanceof HTMLAnchorElement)) return
+      const href = anchor.getAttribute('href') || ''
+      if (href.includes('#estimate') || href.endsWith('#estimate')) load()
+    }
+
+    document.addEventListener('click', onClick, true)
     return () => {
       cancelled = true
-      window.removeEventListener('load', load)
+      document.removeEventListener('click', onClick, true)
     }
   }, [])
 

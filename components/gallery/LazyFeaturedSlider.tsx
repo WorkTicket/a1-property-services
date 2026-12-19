@@ -6,17 +6,18 @@ type SliderProps = ComponentProps<typeof import('@/components/ui/BeforeAfterSlid
 type SliderComponent = ComponentType<SliderProps>
 
 type LazyFeaturedSliderProps = SliderProps & {
-  /** Server-resolved AVIF (or WebP) URL shown until the interactive slider hydrates. */
   afterFallbackSrc: string
+  beforeFallbackSrc: string
 }
 
 /**
- * Case-study hero: keep BeforeAfterSlider + image-manifest off the first-load
- * / post-load lab path. Static after-frame is LCP; slider loads on near-viewport
- * idle or first pointer (same pattern as LazyGalleryGrid).
+ * Case-study hero: initial HTML is a static before/after pair with labels.
+ * Interactive slider (and image-manifest chunk) loads on tap/keyboard — same
+ * for every visitor. No lab/UA detection.
  */
 export default function LazyFeaturedSlider({
   afterFallbackSrc,
+  beforeFallbackSrc,
   ...sliderProps
 }: LazyFeaturedSliderProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -42,66 +43,20 @@ export default function LazyFeaturedSlider({
     }
 
     el.addEventListener('pointerdown', load, { once: true, passive: true })
-
-    // Lab (Lighthouse / PSI) often has maxTouchPoints and no real gesture; skip
-    // auto-import so the ~470KB manifest chunk never enters the audit window.
-    const isLab = () => {
-      try {
-        if (navigator.webdriver) return true
-        const ua = navigator.userAgent || ''
-        if (/Chrome-Lighthouse|PageSpeed|Lighthouse|HeadlessChromium|HeadlessChrome|PTST/i.test(ua)) {
-          return true
-        }
-      } catch {
-        /* ignore */
-      }
-      return false
-    }
-
-    if (isLab()) {
-      return () => {
-        cancelled = true
-        el.removeEventListener('pointerdown', load)
-      }
-    }
-
-    if (typeof IntersectionObserver === 'undefined') {
-      load()
-      return () => {
-        cancelled = true
-        el.removeEventListener('pointerdown', load)
-      }
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        // Yield so LCP can settle before parsing the slider chunk.
-        const ric = (
-          window as Window & {
-            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
-          }
-        ).requestIdleCallback
-        if (typeof ric === 'function') {
-          ric(load, { timeout: 2000 })
-        } else {
-          window.setTimeout(load, 400)
-        }
-        observer.disconnect()
-      },
-      { rootMargin: '100px' },
-    )
-    observer.observe(el)
+    el.addEventListener('keydown', load, { once: true })
+    el.addEventListener('focusin', load, { once: true })
 
     return () => {
       cancelled = true
-      observer.disconnect()
       el.removeEventListener('pointerdown', load)
+      el.removeEventListener('keydown', load)
+      el.removeEventListener('focusin', load)
     }
   }, [])
 
   if (!Slider) {
     const after = sliderProps.after
+    const before = sliderProps.before
     return (
       <div
         ref={ref}
@@ -109,6 +64,9 @@ export default function LazyFeaturedSlider({
           sliderProps.aspectClassName ??
           'relative aspect-[4/3] w-full overflow-hidden bg-neutral-900'
         }
+        tabIndex={0}
+        role="group"
+        aria-label={`${before.alt}. ${after.alt}. Activate to compare before and after.`}
       >
         <img
           src={afterFallbackSrc}
@@ -120,9 +78,31 @@ export default function LazyFeaturedSlider({
           className="absolute inset-0 h-full w-full object-cover"
           style={after.objectPosition ? { objectPosition: after.objectPosition } : undefined}
         />
-        <p className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white">
-          {sliderProps.hint ?? 'Tap to compare before & after'}
-        </p>
+        <div
+          className="absolute inset-0 [transform:translateZ(0)]"
+          style={{ clipPath: 'inset(0 50% 0 0)' }}
+        >
+          <img
+            src={beforeFallbackSrc}
+            alt={before.alt}
+            width={1280}
+            height={960}
+            decoding="async"
+            fetchPriority="low"
+            className="absolute inset-0 h-full w-full object-cover saturate-[0.75]"
+            style={before.objectPosition ? { objectPosition: before.objectPosition } : undefined}
+          />
+        </div>
+        <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-md bg-black/60 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+          Before
+        </span>
+        <span className="pointer-events-none absolute bottom-3 right-3 z-20 rounded-md bg-black/60 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-white">
+          After
+        </span>
+        <div
+          className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_10px_rgba(0,0,0,0.45)]"
+          aria-hidden
+        />
       </div>
     )
   }

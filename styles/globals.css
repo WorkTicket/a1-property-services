@@ -365,7 +365,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .stats-marquee.is-running .stats-marquee-track {
+    .stats-marquee-track {
       animation: stats-marquee 42s linear infinite;
       will-change: transform;
     }
