@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import { ChevronRight, MapPin } from 'lucide-react'
 import {
   breadcrumbJsonLd,
-  faqPageJsonLd,
   generatePageMetadata,
   imageObjectJsonLd,
   jsonLdGraph,
@@ -18,7 +17,7 @@ import {
   getRelatedCaseStudies,
   projectCaseStudies,
 } from '@/lib/project-case-studies'
-import { getLegacyLandingPageHref, getServiceBySlug, getServicePageHref } from '@/lib/services'
+import { getServiceBySlug, getServicePageHref } from '@/lib/services'
 import { learnArticles } from '@/lib/learn'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
 import BeforeAfterSlider from '@/components/ui/BeforeAfterSlider'
@@ -60,7 +59,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
   if (!study || !project) notFound()
 
   const service = getServiceBySlug(study.serviceSlug)
-  const serviceHref = getLegacyLandingPageHref(study.serviceSlug) ?? getServicePageHref(study.serviceSlug)
+  const serviceHref = getServicePageHref(study.serviceSlug)
   const relatedStudies = getRelatedCaseStudies(study.slug, 3)
   const relatedGuides = learnArticles.filter((article) => study.relatedLearn.includes(article.slug))
   const categoryLabel = galleryCategoryLabels[project.category]
@@ -113,7 +112,6 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             jsonLdGraph(
               pageSchema,
               articleSchema,
-              faqPageJsonLd(faqs),
               imageObjectJsonLd({
                 url: `${siteConfig.url}${project.after.src}`,
                 caption: project.after.alt,

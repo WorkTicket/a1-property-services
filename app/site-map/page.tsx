@@ -5,7 +5,8 @@ import { getHtmlSitemapGroups } from '@/lib/site-urls'
 import FadeIn from '@/components/motion/FadeIn'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Site Map',
+  title: 'Site Map for Cedar Falls Landscaping Pages',
+  absoluteTitle: true,
   description:
     'Browse every A1 Property Services page: landscaping services, Cedar Falls and Waterloo city pages, guides, and blog articles.',
   path: '/site-map',

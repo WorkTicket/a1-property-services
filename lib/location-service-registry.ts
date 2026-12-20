@@ -175,17 +175,17 @@ export function isDynamicCityServiceRoute(serviceSlug: string): boolean {
   return !getLegacyLandingPageHref(serviceSlug)
 }
 
-/** True when /{city}/{service} is still generated (not ranking or exploratory consolidated). */
+/** True when /{city}/{service} is still generated. All city×service doorways are consolidated. */
 export function isLiveCityServiceRoute(citySlug: string, serviceSlug: string): boolean {
-  return getServiceAvailability(citySlug, serviceSlug) === 'available'
+  void citySlug
+  void serviceSlug
+  return false
 }
 
 export function getServiceAvailability(citySlug: string, serviceSlug: string): ServiceAvailability {
   if (!getCityBySlug(citySlug)) return 'unavailable'
   if (!getServiceBySlug(serviceSlug)) return 'unavailable'
-  if (getLegacyLandingPageHref(serviceSlug)) return 'ranking_consolidated'
-  if (getCityMarket(citySlug)?.marketTier === 'exploratory') return 'exploratory_consolidated'
-  return 'available'
+  return 'exploratory_consolidated'
 }
 
 export function getCityServiceContentProvenance(
@@ -363,9 +363,6 @@ export function buildServicePageSeoFields(serviceSlug: string): {
   h1: string
 } {
   const service = requireService(serviceSlug)
-  if (getLegacyLandingPageHref(serviceSlug)) {
-    throw new Error(`Service "${serviceSlug}" uses a ranking landing — no /services/{slug} SEO fields`)
-  }
   return {
     service,
     path: `/services/${service.slug}`,

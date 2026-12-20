@@ -24,11 +24,12 @@ const resourceLinks = [
 ]
 
 const rankingServiceLinks = [
-  { label: 'Retaining Walls', href: '/retaining-wall-in-cedar-falls' },
-  { label: 'Paver Patios', href: '/paver-patio-installation' },
-  { label: 'Paver Driveways', href: '/paver-driveway-cedar-falls' },
-  { label: 'Landscaping', href: '/landscaping-services-in-cedar-falls' },
-  { label: 'Water Features', href: '/cedar-falls-water-features' },
+  { label: 'Retaining Walls', href: '/services/retaining-walls' },
+  { label: 'Paver Patios', href: '/services/paver-patio' },
+  { label: 'Paver Driveways', href: '/services/paver-driveway' },
+  { label: 'Landscaping', href: '/services' },
+  { label: 'Water Features', href: '/services/ponds-water-features' },
+  { label: 'Service Area', href: '/service-area' },
 ]
 
 function FacebookIcon({ className }: { className?: string }) {

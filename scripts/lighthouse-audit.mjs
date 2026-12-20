@@ -34,13 +34,13 @@ const DEFAULT_PAGES = [
   '/learn',
   '/faqs',
   '/waterloo',
-  '/retaining-wall-in-cedar-falls',
-  '/paver-patio-installation',
-  '/paver-driveway-cedar-falls',
-  '/cedar-falls-water-features',
-  '/landscaping-services-in-cedar-falls',
-  '/cedar-falls/landscape-installation',
-  '/waterloo/lawn-care-mowing',
+  '/services/retaining-walls',
+  '/services/paver-patio',
+  '/services/paver-driveway',
+  '/services/ponds-water-features',
+  '/services',
+  '/services/landscape-installation',
+  '/services/lawn-care',
 ]
 
 const requestedPages = args.includes('--pages') ? args[args.indexOf('--pages') + 1] : null

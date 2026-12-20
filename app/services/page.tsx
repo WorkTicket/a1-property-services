@@ -49,16 +49,6 @@ export default function ServicesPage() {
     })),
   }
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: servicesHubFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  }
-
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -93,10 +83,6 @@ export default function ServicesPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
@@ -120,7 +106,10 @@ export default function ServicesPage() {
           <FadeIn className="mx-auto max-w-3xl text-center">
             <h2 className="section-heading">Choose a Service</h2>
             <p className="stack-lead text-lg leading-relaxed text-brand-body">
-              Every card below opens that service page. Not sure which one you need? Jump to a category or request a free estimate and we&rsquo;ll help you decide.
+              This is the hiring menu for Cedar Falls, Waterloo, and Black Hawk County: retaining walls, paver patios,
+              driveways, water features, lawn care, and full installs. We plan every project around Iowa clay, freeze-thaw,
+              and how water moves across local lots, from College Hill and North Cedar to downtown Waterloo. Every card
+              below opens that service page. Not sure which one you need? Jump to a category or request a free estimate.
             </p>
             <nav aria-label="Service categories" className="stack-cta flex flex-wrap items-center justify-center gap-2">
               {serviceNavGroups.map((group) => (

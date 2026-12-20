@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronRight, BookOpen, ShoppingCart, Scale, FileText } from 'lucide-react'
-import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, howToJsonLd, faqPageJsonLd } from '@/lib/metadata'
+import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd } from '@/lib/metadata'
 import { learnArticles, getLearnReadingTime, getRelatedLearnArticles } from '@/lib/learn'
 import { getLearnArticleImage } from '@/lib/content-images'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
@@ -80,11 +80,6 @@ export default async function LearnArticlePage({ params }: Props) {
     image: photo.src,
   })
 
-  const howToSteps = article.sections.slice(0, 5).map((s) => ({
-    title: s.heading,
-    description: s.paragraphs[0].substring(0, 200),
-  }))
-
   const Icon = categoryIcons[article.category] || FileText
 
   return (
@@ -95,15 +90,6 @@ export default async function LearnArticlePage({ params }: Props) {
           __html: JSON.stringify(
             jsonLdGraph(
               pageSchema,
-              ...(article.category === 'educational' || article.category === 'buying-guide'
-                ? [
-                    howToJsonLd(howToSteps, {
-                      name: article.title,
-                      description: article.excerpt,
-                    }),
-                  ]
-                : []),
-              ...(relatedFaqs.length > 0 ? [faqPageJsonLd(relatedFaqs)] : []),
               breadcrumbJsonLd([
                 { name: 'Home', path: '/' },
                 { name: 'Learn', path: '/learn' },

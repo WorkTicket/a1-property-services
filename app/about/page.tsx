@@ -22,7 +22,8 @@ import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 export async function generateMetadata(): Promise<Metadata> {
   const years = getYearsInBusiness()
   return generatePageMetadata({
-    title: 'About Us',
+    title: 'About A1 Property Services in Cedar Falls, IA',
+    absoluteTitle: true,
     description: `Meet A1 Property Services, Cedar Falls and Waterloo landscaping and hardscaping experts with ${years} years serving Black Hawk County, Iowa.`,
     path: '/about',
   })

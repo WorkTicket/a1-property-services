@@ -16,9 +16,9 @@ module.exports = {
         'http://localhost:3000/learn/',
         'http://localhost:3000/faqs/',
         'http://localhost:3000/waterloo/',
-        'http://localhost:3000/paver-patio-installation/',
-        'http://localhost:3000/retaining-wall-in-cedar-falls/',
-        'http://localhost:3000/cedar-falls/landscape-installation/',
+        'http://localhost:3000/services/paver-patio/',
+        'http://localhost:3000/services/retaining-walls/',
+        'http://localhost:3000/services/landscape-installation/',
       ],
       numberOfRuns: 5,
       settings: {

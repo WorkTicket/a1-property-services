@@ -101,7 +101,7 @@ export const cities: City[] = [
       'Landscaping, hardscaping, and lawn care for Waterloo homes and businesses, with a clear path to a free local quote.',
     metaTitle: 'Landscaping Company in Waterloo, IA | A1 Property Services',
     metaDescription:
-      'Waterloo, IA landscaping company: walls, paver patios, lawn care & commercial sites. Free quote: (319) 464-1889.',
+      'Waterloo, IA landscaping company: walls, paver patios, lawn care and commercial sites. Free quote: (319) 464-1889.',
     metaKeywords: [
       'landscaping waterloo ia',
       'waterloo landscaping',

@@ -44,7 +44,7 @@ function QuoteFormPlaceholder({
           <span className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
             Phone <span className="text-brand-gold">*</span>
           </span>
-          <div className={`${inputClass} flex min-h-[48px] items-center`}>(319) 555-1234</div>
+          <div className={`${inputClass} flex min-h-[48px] items-center`}>Your phone number</div>
         </div>
       </div>
 

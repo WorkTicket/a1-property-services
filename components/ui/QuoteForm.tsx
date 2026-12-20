@@ -208,7 +208,7 @@ export default function QuoteForm({
           <input
             id="quote-phone"
             type="tel"
-            placeholder="(319) 555-1234"
+            placeholder="Your phone number"
             autoComplete="tel"
             className={inputClass}
             disabled={isSubmitting}

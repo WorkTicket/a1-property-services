@@ -2,17 +2,15 @@ import Link from 'next/link'
 import { Check, ChevronRight, Phone, Star } from 'lucide-react'
 import {
   breadcrumbJsonLd,
-  faqPageJsonLd,
   generatePageMetadata,
   jsonLdGraph,
   organizationRef,
   siteConfig,
   webPageJsonLd,
-  howToJsonLd,
 } from '@/lib/metadata'
 import type { LegacyLandingPage } from '@/lib/legacy-landing-pages'
 import { primaryAreaServedSchema } from '@/lib/service-area'
-import { getServiceBySlug, getServicePageHref, getLegacyLandingPageHref, getServiceDetailContent, serviceFaqs } from '@/lib/services'
+import { getServiceBySlug, getServicePageHref, getServiceDetailContent, serviceFaqs } from '@/lib/services'
 import { getComplementaryServices, getServiceRelatedContentGroups } from '@/lib/internal-linking'
 import { getLandingProofProjects } from '@/lib/images'
 import { CTA_COPY } from '@/lib/cta'
@@ -81,8 +79,6 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
     about: page.h1,
   })
 
-  const faqSchema = faqs.length > 0 ? faqPageJsonLd(faqs) : null
-
   return (
     <>
       <HeroImagePreload src={page.heroImage} sizes={IMAGE_SIZES.pageHero} maxWidth={1920} />
@@ -98,15 +94,6 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
                 { name: 'Services', path: '/services' },
                 { name: page.h1, path: page.path },
               ]),
-              ...(faqSchema ? [faqSchema] : []),
-              ...(processSteps.length > 0
-                ? [
-                    howToJsonLd(processSteps, {
-                      name: `How We Deliver ${serviceName}`,
-                      description: `Our step-by-step process for ${serviceName.toLowerCase()} projects in Cedar Falls, Waterloo, and Black Hawk County.`,
-                    }),
-                  ]
-                : []),
             ),
           ),
         }}
@@ -420,7 +407,7 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
             <StaggerContainer className="stack-content grid gap-6 sm:grid-cols-3">
               {complementaryServices.map((s) => (
                 <StaggerItem key={s.slug}>
-                  <Link href={getLegacyLandingPageHref(s.slug) ?? getServicePageHref(s.slug)} className="card block h-full p-6">
+                  <Link href={getServicePageHref(s.slug)} className="card block h-full p-6">
                     <ServiceIcon name={s.icon} size={22} />
                     <h3 className="mt-3 font-bold text-brand-dark">{s.name}</h3>
                     <p className="mt-1 text-sm text-brand-body">{s.shortDesc}</p>

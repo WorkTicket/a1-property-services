@@ -137,9 +137,9 @@ const samplePaths = [
       serviceSeoOverrides['lawn-care']?.description ?? buildServicePageSeoFields('lawn-care').description,
   },
   {
-    path: '/waterloo/lawn-care',
-    title: buildCityServiceSeoFields('waterloo', 'lawn-care').title,
-    description: buildCityServiceSeoFields('waterloo', 'lawn-care').description,
+    path: '/waterloo',
+    title: 'Landscaping Company in Waterloo, IA | A1 Property Services',
+    description: 'Waterloo, IA landscaping company: walls, paver patios, lawn care & commercial sites. Free quote: (319) 464-1889.',
   },
   { path: '/contact', title: 'Contact', description: siteConfig.description },
 ]

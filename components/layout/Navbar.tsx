@@ -22,7 +22,7 @@ import { CTA_COPY, quoteHrefForPath } from '@/lib/cta'
 import LogoMark from '@/components/ui/LogoMark'
 import Button from '@/components/ui/Button'
 import StickyCtaBar from '@/components/layout/StickyCtaBar'
-import { allServices, type Service, getServicePageHref, getLegacyLandingPageHref, serviceNavGroups, RANKING_LANDING_PATHS } from '@/lib/services'
+import { allServices, type Service, getServicePageHref, serviceNavGroups } from '@/lib/services'
 import { trackNavigation } from '@/lib/analytics'
 import type { MegaMenuColumnItem } from '@/components/layout/NavbarMegaMenu'
 
@@ -285,9 +285,7 @@ export default function Navbar() {
     setLearnOpen(false)
   }
 
-  const isServicesActive =
-    pathname.startsWith('/services') ||
-    (RANKING_LANDING_PATHS as readonly string[]).includes(pathname)
+  const isServicesActive = pathname.startsWith('/services')
   const isLearnActive =
     pathname.startsWith('/learn') ||
     pathname.startsWith('/blog') ||
@@ -704,13 +702,13 @@ export default function Navbar() {
                   Popular
                 </p>
                 {mobilePopularServices.map((service) => {
-                  const href = getLegacyLandingPageHref(service.slug) ?? getServicePageHref(service.slug)
+                  const href = getServicePageHref(service.slug)
                   return (
                     <NavLink
                       key={service.slug}
                       href={href}
                       className={mobileSubLinkClass(
-                        pathname === `/services/${service.slug}` || pathname === getLegacyLandingPageHref(service.slug),
+                        pathname === `/services/${service.slug}`,
                       )}
                       onClick={() => { closeMobileMenu(); trackNavigation(`Mobile ${service.name}`) }}
                     >
@@ -806,10 +804,8 @@ export default function Navbar() {
     icon: column.icon,
     headingId: `services-menu-${column.key}`,
     links: column.services.map((service) => {
-      const href = getLegacyLandingPageHref(service.slug) ?? getServicePageHref(service.slug)
-      const active =
-        pathname === `/services/${service.slug}` ||
-        pathname === getLegacyLandingPageHref(service.slug)
+      const href = getServicePageHref(service.slug)
+      const active = pathname === `/services/${service.slug}`
 
       return {
         label: serviceNavName(service),

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Check, MapPin, Phone, Star } from 'lucide-react'
 import { CTA_COPY, QUOTE_HREF } from '@/lib/cta'
-import { generatePageMetadata, siteConfig, faqPageJsonLd, webPageJsonLd } from '@/lib/metadata'
+import { generatePageMetadata, siteConfig, webPageJsonLd } from '@/lib/metadata'
 import Button from '@/components/ui/Button'
 import { siteImages, homepageGalleryPreview } from '@/lib/images'
 import { blogPosts, getSortedPosts } from '@/lib/blog'
@@ -84,10 +84,6 @@ const faqItems = [
     a: 'Yes. We are based in Cedar Falls, Iowa (50613) and serve Waterloo, Hudson, Evansdale, Elk Run Heights, Dunkerton, La Porte City, and the rest of Black Hawk County. Call (319) 464-1889 for a free estimate.',
   },
 ]
-
-const faqJsonLd = faqPageJsonLd(
-  faqItems.map((faq) => ({ question: faq.q, answer: faq.a })),
-)
 
 export default function HomePage() {
   const pageSchema = webPageJsonLd({
@@ -238,7 +234,7 @@ export default function HomePage() {
               <p className="stack-lead text-lg leading-relaxed text-brand-body">
                 A1 Property Services is a locally owned and operated{' '}
                 <Link
-                  href="/landscaping-services-in-cedar-falls"
+                  href="/services"
                   className="text-brand-green-800 underline underline-offset-2 transition-colors hover:text-brand-gold"
                 >
                   landscaping company
@@ -267,10 +263,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}

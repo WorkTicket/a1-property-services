@@ -19,7 +19,7 @@ export const siteConfig = {
   },
   social: {
     facebook: 'https://www.facebook.com/A1PropertyServicesCedarValley/',
-    googleBusiness: 'https://share.google/d5uiWqfUIkso3hlj2',
+    googleBusiness: 'https://www.google.com/maps/search/?api=1&query_place_id=ChIJx1yIuk9V5YcRMqQd-z4_YIE',
   },
   googlePlaceId: 'ChIJx1yIuk9V5YcRMqQd-z4_YIE',
   googleReviewUrl: 'https://g.page/r/CTKkHfs-P2CBEBM/review',
@@ -73,7 +73,7 @@ export const servicesHubKeywords = [
 
 export const serviceSeoOverrides: Record<string, ServiceSeo> = {
   'retaining-walls': {
-    title: 'Retaining Wall Installation Cedar Falls, IA',
+    title: 'Retaining Wall Installation | Cedar Falls & Waterloo, IA',
     description:
       'Block & stone retaining walls in Cedar Falls & Waterloo, IA: drainage built for Iowa freeze-thaw. Free quote: (319) 464-1889.',
     h1: 'Retaining Wall Installation in Cedar Falls',
@@ -89,7 +89,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ogImageAlt: 'Retaining wall installation',
   },
   'paver-patio': {
-    title: 'Paver Patio Installation Cedar Falls, IA',
+    title: 'Paver Patio Installation | Cedar Falls & Waterloo, IA',
     description:
       'Custom paver patio installation in Cedar Falls & Waterloo, IA. Compacted base built for Iowa freeze-thaw. Free on-site quote. Call (319) 464-1889.',
     h1: 'Paver Patio Installation in Cedar Falls',
@@ -103,7 +103,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ogImageAlt: 'Paver patio installation',
   },
   'paver-driveway': {
-    title: 'Paver Driveway Installation Cedar Falls | Free Quote',
+    title: 'Paver Driveway Installation | Cedar Falls & Waterloo IA',
     description:
       'Custom paver driveway installation in Cedar Falls, IA. Deep base built for vehicles and Iowa freeze-thaw. Free on-site quote. Call (319) 464-1889.',
     h1: 'Paver Driveway Installation in Cedar Falls',
@@ -117,7 +117,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ogImageAlt: 'Paver driveway installation',
   },
   'landscape-installation': {
-    title: 'Landscape Plantings Cedar Falls, IA | Free Estimate',
+    title: 'Landscape Installation | Cedar Falls & Waterloo, IA',
     description:
       'Professional landscape plantings in Cedar Falls, IA. Beds, shrubs & trees for Iowa yards. Call (319) 464-1889 for a free estimate.',
     h1: 'Landscape Installation in Cedar Falls',
@@ -129,7 +129,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'lawn-care': {
-    title: 'Lawn Care Cedar Falls, Iowa | Weekly Mowing',
+    title: 'Lawn Care and Weekly Mowing | Cedar Falls, IA',
     description:
       'Lawn care in Cedar Falls, Iowa: weekly mowing, aeration, fertilization, and weed control. Serving Black Hawk County. Free estimate: (319) 464-1889.',
     h1: 'Lawn Care in Cedar Falls, Iowa',
@@ -143,7 +143,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'preservation-restoration': {
-    title: 'Landscape Preservation & Restoration in Cedar Falls',
+    title: 'Landscape Restoration | Cedar Falls & Waterloo, IA',
     description:
       'Landscape restoration services in Cedar Falls, IA. Soil repair, replanting, erosion control, and plant health care. Licensed and insured, with free estimates.',
     h1: 'Landscape Preservation & Restoration in Cedar Falls',
@@ -155,7 +155,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'tree-service': {
-    title: 'Tree Service in Cedar Falls, IA',
+    title: 'Tree Service and Stump Grinding | Cedar Falls, IA',
     description:
       'Professional tree service in Cedar Falls and Waterloo, IA. Pruning, removal, stump grinding, and disease management. Licensed and insured, with free estimates.',
     h1: 'Tree Service in Cedar Falls, IA',
@@ -167,7 +167,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'landscape-maintenance': {
-    title: 'Landscape Maintenance in Cedar Falls',
+    title: 'Landscape Maintenance | Cedar Falls & Waterloo, IA',
     description:
       'Landscape maintenance services in Cedar Falls, IA. Pruning, mulching, edging, and seasonal care. Licensed and insured, with free estimates.',
     h1: 'Landscape Maintenance in Cedar Falls',
@@ -179,7 +179,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'ponds-water-features': {
-    title: 'Water Features Installation in Cedar Falls',
+    title: 'Ponds & Water Features | Cedar Falls & Waterloo, IA',
     description:
       'Water features installation in Cedar Falls, IA. Custom ponds, waterfalls, koi ponds, and pondless water gardens. Free estimates. Licensed and insured.',
     h1: 'Water Features Installation in Cedar Falls',
@@ -193,7 +193,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ogImageAlt: 'Water features installation',
   },
   'hydroseeding': {
-    title: 'Hydroseeding in Cedar Falls',
+    title: 'Hydroseeding for New Lawns | Cedar Falls & Waterloo IA',
     description:
       'Hydroseeding in Cedar Falls, IA. Fast lawn establishment for new yards and bare spots. Licensed and insured.',
     h1: 'Hydroseeding in Cedar Falls',
@@ -205,7 +205,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'snow-removal': {
-    title: 'Commercial Snow Removal Cedar Falls | Seasonal Contracts',
+    title: 'Commercial Snow Removal | Cedar Falls & Waterloo, IA',
     description:
       'Commercial snow removal in Cedar Falls & Waterloo, IA: parking lots, entries, walkways & ice treatment on seasonal contracts. Call (319) 464-1889.',
     h1: 'Commercial Snow Removal in Cedar Falls',
@@ -221,7 +221,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'landscape-design': {
-    title: 'Landscape Design Cedar Falls | Design-Build Plans',
+    title: 'Landscape Design Plans | Cedar Falls & Waterloo, IA',
     description:
       'Landscape design in Cedar Falls & Cedar Valley: scaled plans, Iowa plant lists, and phased builds. Free design consult: (319) 464-1889.',
     h1: 'Landscape Design in Cedar Falls',
@@ -233,7 +233,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'drainage': {
-    title: 'Yard Drainage Contractor Cedar Falls, IA',
+    title: 'Yard Drainage and French Drains | Cedar Falls, IA',
     description:
       'Yard drainage in Cedar Falls, IA: French drains, grading, and surface drainage for Iowa clay. Free estimate: (319) 464-1889.',
     h1: 'Yard Drainage Solutions in Cedar Falls',
@@ -246,7 +246,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'excavation': {
-    title: 'Excavation in Cedar Falls',
+    title: 'Excavation & Site Prep | Cedar Falls & Waterloo, IA',
     description:
       'Professional excavation in Cedar Falls, IA. Site prep, grading, and excavation for landscaping and construction. Free estimates.',
     h1: 'Excavation in Cedar Falls',
@@ -258,7 +258,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'sod-installation': {
-    title: 'Sod Installation in Cedar Falls',
+    title: 'Sod Installation for Lawns | Cedar Falls & Waterloo IA',
     description:
       'Professional sod installation in Cedar Falls, IA. Instant green lawns with proper soil preparation. Free estimates.',
     h1: 'Sod Installation in Cedar Falls',
@@ -270,7 +270,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'mulching': {
-    title: 'Mulching in Cedar Falls',
+    title: 'Mulch Installation for Beds | Cedar Falls & Waterloo IA',
     description:
       'Professional mulching in Cedar Falls, IA. Mulch installation for beds, trees, and landscape areas. Free estimates.',
     h1: 'Mulching in Cedar Falls',
@@ -282,7 +282,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'rock-landscaping': {
-    title: 'Rock Landscaping in Cedar Falls',
+    title: 'Rock Landscaping and River Rock | Cedar Falls, IA',
     description:
       'Rock landscaping in Cedar Falls, IA. River rock, boulders, and stone features for low-maintenance landscapes. Free estimates.',
     h1: 'Rock Landscaping in Cedar Falls',
@@ -294,7 +294,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'tree-planting': {
-    title: 'Tree Planting in Cedar Falls',
+    title: 'Tree Planting for Iowa Yards | Cedar Falls & Waterloo',
     description:
       'Professional tree planting in Cedar Falls, IA. Strategic tree planting for shade, privacy, and property value. Free estimates.',
     h1: 'Tree Planting in Cedar Falls',
@@ -306,7 +306,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'shrub-installation': {
-    title: 'Shrub Installation in Cedar Falls',
+    title: 'Shrub and Foundation Plantings | Cedar Falls, IA',
     description:
       'Professional shrub installation in Cedar Falls, IA. Foundation plantings, hedges, and ornamental shrubs. Free estimates.',
     h1: 'Shrub Installation in Cedar Falls',
@@ -318,7 +318,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'commercial-landscaping': {
-    title: 'Commercial Landscaping Cedar Falls | Grounds Maintenance',
+    title: 'Commercial Landscaping | Cedar Falls & Waterloo, IA',
     description:
       'Commercial landscaping in Cedar Falls & Waterloo, IA: mowing, bed care, and seasonal grounds maintenance. Winter snow is quoted separately. Call (319) 464-1889.',
     h1: 'Commercial Landscaping in Cedar Falls',
@@ -331,7 +331,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'residential-landscaping': {
-    title: 'Residential Landscaping in Cedar Falls',
+    title: 'Residential Landscaping | Cedar Falls & Waterloo, IA',
     description:
       'Residential landscaping in Cedar Falls, IA. Full-service landscaping for Cedar Falls and Waterloo homes. Free estimates.',
     h1: 'Residential Landscaping in Cedar Falls',
@@ -343,7 +343,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'grading': {
-    title: 'Grading & Leveling in Cedar Falls',
+    title: 'Yard Grading & Leveling | Cedar Falls & Waterloo, IA',
     description:
       'Yard grading and leveling in Cedar Falls, IA. Fix drainage, level surfaces, and prepare for landscaping. Free estimates.',
     h1: 'Grading & Leveling in Cedar Falls',
@@ -355,7 +355,7 @@ export const serviceSeoOverrides: Record<string, ServiceSeo> = {
     ],
   },
   'outdoor-living': {
-    title: 'Outdoor Living Spaces in Cedar Falls',
+    title: 'Outdoor Living Spaces | Cedar Falls & Waterloo, IA',
     description:
       'Outdoor living spaces in Cedar Falls, IA. Fire pits, outdoor kitchens, patios, and custom entertainment areas. Free estimates.',
     h1: 'Outdoor Living Spaces in Cedar Falls',
@@ -724,19 +724,14 @@ export function buildLocalBusinessJsonLd() {
     '@id': `${siteConfig.url}/#localbusiness`,
     name: siteConfig.name,
     parentOrganization: organizationRef(),
-    alternateName: [
-      'A1 Landscaping',
-      'A1 Landscaping Cedar Falls',
-      'A1 Property Services Landscaping',
-      'Cedar Falls Landscaping',
-    ],
+    alternateName: ['A1 Landscaping', 'A1 Property Services Landscaping'],
     image: schemaImageObject(`${siteConfig.url}/og-image.jpg`),
     logo: schemaImageObject(`${siteConfig.url}/images/icon.webp`),
     url: siteConfig.url,
     telephone: siteConfig.phone,
     email: siteConfig.email,
     foundingDate: String(FOUNDING_YEAR),
-    sameAs: [siteConfig.social.facebook, siteConfig.social.googleBusiness, googleMapsPlaceUrl],
+    sameAs: [siteConfig.social.facebook, googleMapsPlaceUrl],
     address: {
       '@type': 'PostalAddress',
       streetAddress: siteConfig.address.street,

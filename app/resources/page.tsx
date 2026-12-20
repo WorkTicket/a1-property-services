@@ -34,25 +34,25 @@ const resources = [
   {
     title: 'Why Does My Yard Flood When It Rains?',
     description: 'Diagnose clay, grade, and downspout problems that pond Cedar Falls and Waterloo yards after a storm.',
-    href: '/learn/why-yard-floods-when-it-rains',
+    href: '/blog/yard-grading-guide-iowa',
     category: 'Problems',
   },
   {
     title: 'Do I Need a Retaining Wall?',
     description: 'Signs a sloped Iowa yard needs a structural wall, and when grading or drainage is the better first move.',
-    href: '/learn/do-i-need-a-retaining-wall',
+    href: '/services/retaining-walls',
     category: 'Problems',
   },
   {
     title: 'Why Won’t Grass Grow in My Yard?',
     description: 'Why cool-season lawns fail on Black Hawk County clay and which fix actually grows grass.',
-    href: '/learn/why-wont-grass-grow-in-my-yard',
+    href: '/blog/lawn-repair-spring-iowa',
     category: 'Problems',
   },
   {
     title: 'How Much Does Hydroseeding Cost?',
     description: 'Typical hydroseeding prices for Cedar Falls and Waterloo yards, plus when sod is still the better spend.',
-    href: '/learn/hydroseeding-cost',
+    href: '/blog/hydroseeding-vs-sod-cedar-falls',
     category: 'Costs',
   },
   {
@@ -70,7 +70,7 @@ const resources = [
   {
     title: 'Mulch vs Rock Landscaping',
     description: 'Cost, weeds, heat, and maintenance: when hardwood mulch wins and when decorative rock is the better bed.',
-    href: '/learn/mulch-vs-rock-landscaping',
+    href: '/blog/mulch-types-comparison-iowa',
     category: 'Comparisons',
   },
   {
@@ -88,14 +88,14 @@ const resources = [
   {
     title: 'Best Grass Seed for Iowa',
     description: 'Cool-season mixes that actually work in Cedar Falls and Waterloo sun, shade, and clay.',
-    href: '/learn/best-grass-seed-for-iowa',
+    href: '/blog/lawn-repair-spring-iowa',
     category: 'Planting',
   },
   // Seasonal
   {
     title: 'Spring Landscape Maintenance Checklist',
     description: 'A practical month-by-month checklist for getting your Iowa yard ready for spring and summer.',
-    href: '/blog/spring-landscaping-checklist-iowa',
+    href: '/blog/seasonal-lawn-care-tips-iowa',
     category: 'Seasonal',
   },
   {
@@ -107,7 +107,7 @@ const resources = [
   {
     title: 'Fall Landscaping Checklist for Iowa',
     description: 'Prepare beds, lawns, and hardscape for freeze-thaw season before winter sets in.',
-    href: '/blog/fall-landscaping-checklist-iowa',
+    href: '/blog/winter-landscaping-tips-iowa',
     category: 'Seasonal',
   },
   // Planting
@@ -133,7 +133,7 @@ const resources = [
   {
     title: 'Common Drainage Problems & Solutions',
     description: 'Identify and fix the most common yard drainage issues on Iowa properties.',
-    href: '/blog/common-drainage-problems-iowa',
+    href: '/blog/french-drain-cost-iowa',
     category: 'Drainage',
   },
   {
@@ -152,26 +152,26 @@ const resources = [
   {
     title: 'Retaining Wall Material Comparison',
     description: 'Compare concrete block and natural stone retaining walls for Iowa conditions.',
-    href: '/blog/best-retaining-wall-materials-iowa',
+    href: '/services/retaining-walls',
     category: 'Hardscaping',
   },
   {
     title: 'Planning Your Paver Patio',
     description: 'Size, pattern, and drainage decisions to get right before you break ground.',
-    href: '/blog/paver-patio-planning-guide',
+    href: '/blog/patio-cost-guide-cedar-falls',
     category: 'Hardscaping',
   },
   {
     title: 'Why Retaining Walls Matter in Iowa',
     description: 'How a properly built wall stops erosion and creates usable space on sloped lots.',
-    href: '/blog/retaining-wall-benefits-cedar-falls',
+    href: '/blog/retaining-wall-cost-cedar-falls',
     category: 'Hardscaping',
   },
   // Lawn Care
   {
     title: 'Lawn Aeration Guide for Iowa Lawns',
     description: 'How core aeration helps your lawn grow thicker and handle Iowa summers.',
-    href: '/blog/lawn-aeration-importance-iowa',
+    href: '/blog/lawn-repair-spring-iowa',
     category: 'Lawn Care',
   },
   {
@@ -190,7 +190,7 @@ const resources = [
   {
     title: 'Landscape Design Principles for Iowa',
     description: 'How to plan a landscape that looks great and works for your Cedar Falls or Waterloo property.',
-    href: '/blog/landscape-design-principles-iowa',
+    href: '/blog/front-yard-landscaping-ideas',
     category: 'Design',
   },
   {
@@ -202,7 +202,7 @@ const resources = [
   {
     title: 'Backyard Patio Design Guide',
     description: 'Layout and design tips for outdoor living spaces that fit your yard and lifestyle.',
-    href: '/blog/backyard-patio-design-guide',
+    href: '/blog/paver-patio-vs-concrete-iowa',
     category: 'Design',
   },
 ]

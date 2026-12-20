@@ -120,14 +120,16 @@ if (existsSync(OUT_DIR)) {
 }
 
 const hopCases = [
-  ['/cedar-falls-water-features/amp/', '/cedar-falls-water-features'],
+  ['/cedar-falls-water-features/amp/', '/services/ponds-water-features'],
   ['/contact-landscaping-property-maintenance-cedar-falls/amp', '/contact'],
   ['/landscape-installation/', '/services/landscape-installation'],
-  ['/evansdale/ponds-water-features', '/cedar-falls-water-features'],
+  ['/evansdale/ponds-water-features', '/services/ponds-water-features'],
   ['/blog/excavation-prep-landscaping', '/services/excavation'],
   ['/amp', '/'],
   ['/gallery/amp', '/gallery'],
-  ['/services/ponds-water-features', '/cedar-falls-water-features'],
+  ['/retaining-wall-in-cedar-falls', '/services/retaining-walls'],
+  ['/cedar-falls/lawn-care', '/services/lawn-care'],
+  ['/waverly', '/service-area'],
 ]
 for (const [from, expected] of hopCases) {
   const dest = resolveRedirectDestination(from)

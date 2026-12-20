@@ -1,5 +1,4 @@
 import { cities } from '@/lib/cities'
-import { RANKING_LANDING_PATHS } from '@/lib/services'
 
 export const CTA_COPY = {
   quote: 'Get a Free Quote',
@@ -25,7 +24,7 @@ const INLINE_ESTIMATE_PATHS = new Set<string>([
   '/faqs',
   '/gallery',
   '/services',
-  ...RANKING_LANDING_PATHS,
+  '/service-area',
 ])
 
 const NON_CITY_ROOTS = new Set([
@@ -41,7 +40,7 @@ const NON_CITY_ROOTS = new Set([
   'thank-you',
   'services',
   'site-map',
-  ...RANKING_LANDING_PATHS.map((path) => path.replace(/^\//, '')),
+  'service-area',
 ])
 
 export function normalizePathname(pathname: string): string {

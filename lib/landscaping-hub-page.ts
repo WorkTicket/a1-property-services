@@ -16,7 +16,7 @@ export type HubRecentProject = {
 }
 
 export const landscapingHubPage = {
-  path: '/landscaping-services-in-cedar-falls',
+  path: '/services',
   title: 'Hardscape & Landscaping Services Cedar Falls, IA',
   description:
     'Cedar Falls hardscape and landscaping services: retaining walls, paver patios, driveways, lawn care. Local crew. Free quote: (319) 464-1889.',
@@ -53,10 +53,10 @@ export const landscapingHubPage = {
   coreServicesIntro:
     'Hardscaping in Cedar Falls usually means a wall, a patio, a driveway, or a combination. From retaining walls built for freeze-thaw to custom paver patios, paver driveways, and water features, our crew focuses on work that lasts: drainage that works, quality materials, and clear written estimates. Request a spring estimate early so walls and patio installs land on the calendar before the busy season.',
   featuredServices: [
-    { label: 'Retaining Wall', href: '/retaining-wall-in-cedar-falls' },
-    { label: 'Paver Patio', href: '/paver-patio-installation' },
-    { label: 'Paver Driveway', href: '/paver-driveway-cedar-falls' },
-    { label: 'Water Features', href: '/cedar-falls-water-features' },
+    { label: 'Retaining Wall', href: '/services/retaining-walls' },
+    { label: 'Paver Patio', href: '/services/paver-patio' },
+    { label: 'Paver Driveway', href: '/services/paver-driveway' },
+    { label: 'Water Features', href: '/services/ponds-water-features' },
   ],
   recentProjects: [
     {
@@ -138,7 +138,7 @@ export const landscapingHubPage = {
     },
     {
       heading: 'Paver Driveways',
-      serviceHref: '/paver-driveway-cedar-falls',
+      serviceHref: '/services/paver-driveway',
       serviceLinkLabel: 'paver driveway',
       paragraphs: [
         'Heavy-duty paver driveways on a vehicle-depth base: herringbone patterns, decorative borders, and replacement of cracked concrete or worn asphalt built for Iowa freeze-thaw.',
@@ -146,7 +146,7 @@ export const landscapingHubPage = {
     },
     {
       heading: 'Ponds & Water Features',
-      serviceHref: '/cedar-falls-water-features',
+      serviceHref: '/services/ponds-water-features',
       serviceLinkLabel: 'ponds and water features',
       paragraphs: [
         'Custom ponds, pondless waterfalls, and water gardens sized for your yard, with pumps, filtration, and winterization planned for Iowa seasons.',
