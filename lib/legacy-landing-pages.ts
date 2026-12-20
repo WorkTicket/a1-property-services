@@ -42,8 +42,8 @@ export type LegacyLandingPage = {
 }
 
 export const legacyLandingPages: Record<string, LegacyLandingPage> = {
-  'retaining-wall-in-cedar-falls': {
-    path: '/retaining-wall-in-cedar-falls',
+  'retaining-walls': {
+    path: '/services/retaining-walls',
     serviceSlug: 'retaining-walls',
     title: 'Retaining Walls Cedar Falls, IA | Design & Install',
     description:
@@ -151,8 +151,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Steep bank rebuilt with segmental block, drain tile, and a usable landing.',
           },
           {
-            href: '/blog/retaining-wall-cost-cedar-falls',
-            label: 'Retaining wall cost guide for Cedar Falls',
+            href: '/blog/landscaping-costs-cedar-falls',
+            label: 'Landscaping cost guide for Cedar Falls',
             description: 'What drives price: height, materials, access, drainage, and when engineering matters.',
           },
           {
@@ -180,10 +180,10 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
     closingCopy:
       'Spring hardscape schedules fill early. Waterloo and Cedar Falls homeowners who want a retaining wall that holds through Iowa winters should request a free on-site quote now so we can walk the slope and lock a build window.',
   },
-  'paver-patio-installation': {
-    path: '/paver-patio-installation',
+  'paver-patio': {
+    path: '/services/paver-patio',
     serviceSlug: 'paver-patio',
-    title: 'Custom Patio Cedar Falls, IA | Paver Installation',
+    title: 'Paver Patio Installation | Cedar Falls & Waterloo, IA',
     description:
       'Custom patio installation in Cedar Falls, IA: pavers on a compacted base built for Iowa freeze-thaw. Free on-site quote: (319) 464-1889.',
     keywords: [
@@ -283,7 +283,7 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Base prep, drainage, size, materials, and what changes the number.',
           },
           {
-            href: '/blog/paver-patio-installation-cedar-falls',
+            href: '/blog/patio-cost-guide-cedar-falls',
             label: 'Patio installation planning guide',
             description: 'Process and timeline education that supports this hiring page.',
           },
@@ -307,8 +307,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
     closingCopy:
       'Spring hardscape schedules fill early. Request a free on-site quote for a Cedar Falls or Waterloo patio built for Iowa weather, and we will map the best layout for your yard.',
   },
-  'cedar-falls-water-features': {
-    path: '/cedar-falls-water-features',
+  'ponds-water-features': {
+    path: '/services/ponds-water-features',
     serviceSlug: 'ponds-water-features',
     title: 'Ponds & Water Features Cedar Falls, IA | Free Quote',
     description:
@@ -396,8 +396,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
       'Ready for a pond or waterfall that fits your yard? Request a free estimate and we will walk the site with you.',
     ctaEyebrow: 'Cedar Falls Water Features',
   },
-  'paver-driveway-cedar-falls': {
-    path: '/paver-driveway-cedar-falls',
+  'paver-driveway': {
+    path: '/services/paver-driveway',
     serviceSlug: 'paver-driveway',
     title: 'Paver Driveway Cedar Falls, IA | Installation & Free Quote',
     description:
@@ -515,6 +515,10 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
   },
 }
 
-export function getLegacyLandingPage(slug: keyof typeof legacyLandingPages) {
+export function getLegacyLandingPage(slug: string) {
   return legacyLandingPages[slug]
+}
+
+export function getLegacyLandingPageByService(serviceSlug: string) {
+  return legacyLandingPages[serviceSlug]
 }

@@ -6,13 +6,14 @@ import {
   allServices,
   getServiceBySlug,
   getServicePageHref,
-  getLegacyLandingPageHref,
   getServiceDetailContent,
   serviceExtendedContent,
   serviceFaqs,
 } from '@/lib/services'
-import { generatePageMetadata, serviceSeoOverrides, siteConfig, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, howToJsonLd, webPageJsonLd, organizationRef } from '@/lib/metadata'
+import { generatePageMetadata, serviceSeoOverrides, siteConfig, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, organizationRef } from '@/lib/metadata'
 import { buildServicePageSeoFields } from '@/lib/location-service-registry'
+import { getLegacyLandingPageByService } from '@/lib/legacy-landing-pages'
+import LegacyServiceLanding, { legacyLandingMetadata } from '@/components/sections/LegacyServiceLanding'
 import { getGalleryProjectsForService, getServiceHeroImage, getServiceHeroImageAlt, getServiceContentImage, getServiceContentImageAlt } from '@/lib/images'
 import { getComplementaryServices, getServiceRelatedContentGroups, getContentSegments } from '@/lib/internal-linking'
 import { primaryAreaServedSchema } from '@/lib/service-area'
@@ -35,18 +36,19 @@ import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  return allServices.filter((s) => !getLegacyLandingPageHref(s.slug)).map((s) => ({ slug: s.slug }))
+  return allServices.map((s) => ({ slug: s.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) return {}
-  if (getLegacyLandingPageHref(service.slug)) return {}
+
+  const legacy = getLegacyLandingPageByService(service.slug)
+  if (legacy) return legacyLandingMetadata(legacy)
 
   const bound = buildServicePageSeoFields(service.slug)
   const seo = serviceSeoOverrides[service.slug]
-  // Prefer curated overrides when present, but keep path/canonical on /services/{slug}.
   return generatePageMetadata({
     title: seo?.title ?? bound.title,
     description: seo?.description ?? bound.description,
@@ -62,6 +64,9 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) notFound()
+
+  const legacy = getLegacyLandingPageByService(service.slug)
+  if (legacy) return <LegacyServiceLanding page={legacy} />
 
   const seo = serviceSeoOverrides[service.slug]
   const complementaryServices = getComplementaryServices(service.slug, 3)
@@ -99,8 +104,6 @@ export default async function ServicePage({ params }: Props) {
     ...(heroImage ? { image: `${siteConfig.url}${heroImage}` } : {}),
   }
 
-  const faqJsonLd = faqs.length > 0 ? faqPageJsonLd(faqs) : null
-
   const pageSchema = webPageJsonLd({
     name: serviceName,
     description: seo?.description ?? service.shortDesc,
@@ -123,15 +126,6 @@ export default async function ServicePage({ params }: Props) {
                 { name: 'Services', path: '/services' },
                 { name: serviceName, path: `/services/${slug}` },
               ]),
-              ...(faqJsonLd ? [faqJsonLd] : []),
-              ...(processSteps.length > 0
-                ? [
-                    howToJsonLd(processSteps, {
-                      name: `How We Deliver ${service.name}`,
-                      description: `Our step-by-step process for ${service.name.toLowerCase()} projects in Cedar Falls, Waterloo, and Black Hawk County.`,
-                    }),
-                  ]
-                : []),
             ),
           ),
         }}
@@ -163,8 +157,8 @@ export default async function ServicePage({ params }: Props) {
         relatedBlogLabel={
           extended?.relatedBlogSlug === 'commercial-snow-removal-cedar-falls'
             ? 'Commercial snow removal buying guide'
-            : extended?.relatedBlogSlug === 'retaining-wall-cost-cedar-falls'
-              ? 'Retaining wall cost guide for Cedar Falls'
+            : extended?.relatedBlogSlug === 'landscaping-costs-cedar-falls'
+              ? 'Landscaping cost guide for Cedar Falls'
               : extended?.relatedBlogSlug === 'landscape-design-cost-cedar-falls'
                 ? 'Landscape design cost guide for Cedar Falls'
                 : extended?.relatedBlogSlug === 'yard-drainage-cost-cedar-falls'

@@ -8,10 +8,6 @@ const REPORT_DIR = path.resolve('reports')
 const SITEMAP_EXCLUDED_PAGES = new Set([
   '/404',
   '/thank-you',
-  '/services/retaining-walls',
-  '/services/paver-patio',
-  '/services/paver-driveway',
-  '/services/ponds-water-features',
 ])
 
 let errors = 0

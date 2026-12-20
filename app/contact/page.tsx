@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Suspense } from 'react'
 import { Phone, Mail, MapPin, Check, Star, Shield, Clock } from 'lucide-react'
 import { generatePageMetadata, breadcrumbJsonLd, siteConfig, webPageJsonLd, jsonLdGraph, localBusinessRef } from '@/lib/metadata'
@@ -12,9 +13,10 @@ import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
 import LazyGoogleMap from '@/components/ui/LazyGoogleMap'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Get a Free Quote',
+  title: 'Free Landscaping Quote | Cedar Falls & Waterloo, IA',
   description:
-    'Get a free landscaping quote from A1 Property Services in Cedar Falls and Waterloo, Iowa. We typically respond within 24 hours.',
+    'Request a free landscaping estimate from A1 Property Services in Cedar Falls and Waterloo, Iowa. We typically respond within 24 hours.',
+  absoluteTitle: true,
   path: '/contact',
 })
 
@@ -96,6 +98,19 @@ export default function ContactPage() {
                 </span>
               </div>
 
+              <div className="mt-6 space-y-3 text-sm leading-relaxed text-brand-body">
+                <p>
+                  <strong>What to expect:</strong> Share the property city, the work you want, and the best way to reach you.
+                  We typically respond within 24 hours, then schedule a walkthrough for a written estimate. Most residential
+                  quotes are free and no-obligation.
+                </p>
+                <p>
+                  We are based at {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.state}{' '}
+                  {siteConfig.address.zip}. Call {siteConfig.phoneDisplay} during business hours if you would rather talk
+                  through the project first.
+                </p>
+              </div>
+
               <div className="stack-cta" id={ESTIMATE_ID} tabIndex={-1}>
                 <Suspense fallback={<div className="space-y-3" aria-hidden>
                   <div className="h-12 rounded-lg bg-black/[0.04]" />
@@ -154,9 +169,20 @@ export default function ContactPage() {
                     </span>
                   </p>
                 </div>
-                <p className="mt-6 text-xs text-brand-subtle">
-                  <strong>Service Area:</strong> Cedar Falls, Waterloo &amp; Black Hawk County, Iowa
-                </p>
+                <div className="mt-6 space-y-2 text-sm text-brand-body">
+                  <p>
+                    <strong>Service Area:</strong> Cedar Falls, Waterloo, Hudson, and Evansdale, plus nearby Black Hawk
+                    County towns listed on our{' '}
+                    <Link href="/service-area" className="font-semibold text-brand-green-800 underline-offset-2 hover:underline">
+                      service area
+                    </Link>{' '}
+                    page.
+                  </p>
+                  <p>
+                    Hours follow the schedule above. Emergency storm cleanup and commercial snow routes are confirmed when
+                    you call {siteConfig.phoneDisplay}.
+                  </p>
+                </div>
               </div>
 
               <div className="mt-6 overflow-hidden rounded-2xl shadow-premium-lg ring-1 ring-black/5">

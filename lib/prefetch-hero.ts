@@ -14,11 +14,7 @@ const PAGE_HEROES: Record<string, string> = {
   '/learn': '/images/learn-hero.webp',
   '/faqs': '/images/faqs-hero.webp',
   '/resources': '/images/resources-hero.webp',
-  '/landscaping-services-in-cedar-falls': '/images/content-landscaping-cedar-falls.webp',
-  '/retaining-wall-in-cedar-falls': '/images/retaining-wall.webp',
-  '/paver-patio-installation': '/images/paver-patio-hero.webp',
-  '/paver-driveway-cedar-falls': '/images/driveway-after-2.webp',
-  '/cedar-falls-water-features': '/images/water-feature-image-1.webp',
+  '/service-area': '/images/services-hero.webp',
 }
 
 const SERVICE_HEROES: Record<string, string> = {

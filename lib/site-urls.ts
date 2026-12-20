@@ -1,20 +1,20 @@
 import { blogPosts } from '@/lib/blog'
 import { learnArticles } from '@/lib/learn'
 import { siteConfig } from '@/lib/metadata'
-import { allServices, getLegacyLandingPageHref } from '@/lib/services'
-import { cities } from '@/lib/cities'
+import { allServices } from '@/lib/services'
 import { projectCaseStudies } from '@/lib/project-case-studies'
-import { isLiveCityServiceRoute } from '@/lib/location-service-registry'
-import { getCitiesByMarketTier } from '@/lib/internal-linking'
+import { LIVE_CITY_HUB_SLUGS, SERVICE_AREA_PATH } from '@/lib/seo-consolidation'
+import { getCityBySlug } from '@/lib/cities'
 
 /** Paths that must never appear in sitemap.xml (noindex / utility / consolidated). */
 export const SITEMAP_EXCLUDED_PATHS = [
   '/thank-you',
   '/404',
-  '/services/retaining-walls',
-  '/services/paver-patio',
-  '/services/paver-driveway',
-  '/services/ponds-water-features',
+  '/retaining-wall-in-cedar-falls',
+  '/paver-patio-installation',
+  '/paver-driveway-cedar-falls',
+  '/cedar-falls-water-features',
+  '/landscaping-services-in-cedar-falls',
 ] as const
 
 /** URLs that should appear in sitemap.xml (excludes non-canonical duplicates). */
@@ -38,27 +38,14 @@ export function getAllSiteUrls(): string[] {
     '/privacy',
     '/terms',
     '/site-map',
-    '/retaining-wall-in-cedar-falls',
-    '/paver-patio-installation',
-    '/paver-driveway-cedar-falls',
-    '/cedar-falls-water-features',
-    '/landscaping-services-in-cedar-falls',
+    SERVICE_AREA_PATH,
   ]
   const staticUrls = staticPaths.map((path) => `${base}${path}`)
-  const serviceUrls = allServices
-    .filter((s) => !getLegacyLandingPageHref(s.slug))
-    .map((s) => `${base}/services/${s.slug}`)
+  const serviceUrls = allServices.map((s) => `${base}/services/${s.slug}`)
   const blogUrls = blogPosts.map((p) => `${base}/blog/${p.slug}`)
   const learnUrls = learnArticles.map((a) => `${base}/learn/${a.slug}`)
   const projectUrls = projectCaseStudies.map((study) => `${base}/gallery/${study.slug}`)
-  const cityUrls = cities.map((c) => `${base}/${c.slug}`)
-  const programmaticUrls: string[] = []
-  for (const city of cities) {
-    for (const service of allServices) {
-      if (!isLiveCityServiceRoute(city.slug, service.slug)) continue
-      programmaticUrls.push(`${base}/${city.slug}/${service.slug}`)
-    }
-  }
+  const cityUrls = LIVE_CITY_HUB_SLUGS.map((slug) => `${base}/${slug}`)
 
   const urls = [
     ...staticUrls,
@@ -67,10 +54,8 @@ export function getAllSiteUrls(): string[] {
     ...learnUrls,
     ...projectUrls,
     ...cityUrls,
-    ...programmaticUrls,
   ]
 
-  // Defense in depth: never emit excluded / noindex utility paths.
   const excluded = new Set(SITEMAP_EXCLUDED_PATHS.map((p) => `${base}${p}`))
   return urls.filter((url) => !excluded.has(url) && !url.includes('www.'))
 }
@@ -94,6 +79,7 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
       { name: 'Guides', href: '/learn' },
       { name: 'Resources', href: '/resources' },
       { name: 'FAQs', href: '/faqs' },
+      { name: 'Service Area', href: SERVICE_AREA_PATH },
       { name: 'Privacy Policy', href: '/privacy' },
       { name: 'Terms & Conditions', href: '/terms' },
     ],
@@ -102,11 +88,11 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
   const featured: SiteMapGroup = {
     heading: 'Popular Services',
     links: [
-      { name: 'Landscaping in Cedar Falls', href: '/landscaping-services-in-cedar-falls' },
-      { name: 'Retaining Walls', href: '/retaining-wall-in-cedar-falls' },
-      { name: 'Paver Patio Installation', href: '/paver-patio-installation' },
-      { name: 'Paver Driveway Cedar Falls', href: '/paver-driveway-cedar-falls' },
-      { name: 'Water Features', href: '/cedar-falls-water-features' },
+      { name: 'Landscaping Services', href: '/services' },
+      { name: 'Retaining Walls', href: '/services/retaining-walls' },
+      { name: 'Paver Patio Installation', href: '/services/paver-patio' },
+      { name: 'Paver Driveway', href: '/services/paver-driveway' },
+      { name: 'Water Features', href: '/services/ponds-water-features' },
     ],
   }
 
@@ -114,27 +100,19 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
     heading: 'All Services',
     links: allServices.map((service) => ({
       name: service.name,
-      href: getLegacyLandingPageHref(service.slug) ?? `/services/${service.slug}`,
+      href: `/services/${service.slug}`,
     })),
   }
-
-  const coreCities = getCitiesByMarketTier(['primary', 'secondary'])
-  const exploratoryCities = getCitiesByMarketTier(['exploratory'])
 
   const cityHubsCore: SiteMapGroup = {
     heading: 'Core Service Areas',
-    links: coreCities.map((city) => ({
-      name: `${city.name}, IA`,
-      href: `/${city.slug}`,
-    })),
-  }
-
-  const cityHubsExploratory: SiteMapGroup = {
-    heading: 'Additional Towns (Case-by-Case)',
-    links: exploratoryCities.map((city) => ({
-      name: `${city.name}, IA`,
-      href: `/${city.slug}`,
-    })),
+    links: LIVE_CITY_HUB_SLUGS.map((slug) => {
+      const city = getCityBySlug(slug)
+      return {
+        name: `${city?.name ?? slug}, IA`,
+        href: `/${slug}`,
+      }
+    }),
   }
 
   const learn: SiteMapGroup = {
@@ -161,27 +139,5 @@ export function getHtmlSitemapGroups(): SiteMapGroup[] {
     })),
   }
 
-  // Core markets keep city×service URLs. Exploratory hubs link to service canonicals
-  // (city×service pages are 301'd; city hubs remain live).
-  const cityServices: SiteMapGroup[] = coreCities.map((city) => ({
-    heading: `Services in ${city.name}`,
-    links: allServices
-      .filter((service) => isLiveCityServiceRoute(city.slug, service.slug))
-      .map((service) => ({
-        name: `${service.name} in ${city.name}`,
-        href: `/${city.slug}/${service.slug}`,
-      })),
-  }))
-
-  return [
-    core,
-    featured,
-    services,
-    cityHubsCore,
-    ...(cityHubsExploratory.links.length ? [cityHubsExploratory] : []),
-    learn,
-    projects,
-    blog,
-    ...cityServices,
-  ]
+  return [core, featured, services, cityHubsCore, learn, projects, blog]
 }

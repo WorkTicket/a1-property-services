@@ -20,12 +20,12 @@
 /cedar-valley-landscaping-blog/ /blog 301
 
 # Closest match: lawn care tips article
-/cedar-falls-lawn-care-tips /blog/lawn-mowing-tips-iowa 301
-/cedar-falls-lawn-care-tips/ /blog/lawn-mowing-tips-iowa 301
+/cedar-falls-lawn-care-tips /blog/lawn-care-cedar-falls-iowa 301
+/cedar-falls-lawn-care-tips/ /blog/lawn-care-cedar-falls-iowa 301
 
 # Closest match: landscape design article
-/cedar-falls-landscaping-design-tips /blog/landscape-design-principles-iowa 301
-/cedar-falls-landscaping-design-tips/ /blog/landscape-design-principles-iowa 301
+/cedar-falls-landscaping-design-tips /blog/front-yard-landscaping-ideas 301
+/cedar-falls-landscaping-design-tips/ /blog/front-yard-landscaping-ideas 301
 
 # Closest match: year-round lawn care guide
 /cedar-valley-lawn-care-guide /blog/seasonal-lawn-care-tips-iowa 301
@@ -92,612 +92,1476 @@
 /snow-removal/ /services/snow-removal 301
 
 # WordPress ponds & water gardens slug
-/ponds-and-water-gardens /cedar-falls-water-features 301
-/ponds-and-water-gardens/ /cedar-falls-water-features 301
+/ponds-and-water-gardens /services/ponds-water-features 301
+/ponds-and-water-gardens/ /services/ponds-water-features 301
 
 # WordPress short ponds slug
-/ponds /cedar-falls-water-features 301
-/ponds/ /cedar-falls-water-features 301
+/ponds /services/ponds-water-features 301
+/ponds/ /services/ponds-water-features 301
 
 # Legacy landscaping hub slug variant
-/landscaping-property-maintenance-cedar-falls /landscaping-services-in-cedar-falls 301
-/landscaping-property-maintenance-cedar-falls/ /landscaping-services-in-cedar-falls 301
+/landscaping-property-maintenance-cedar-falls /services 301
+/landscaping-property-maintenance-cedar-falls/ /services 301
 
 # Mislabeled backyard mowing case study is a front yard
 /gallery/backyard-lawn-mowing-cedar-falls /gallery/overgrown-front-yard-mowing-cedar-falls 301
 /gallery/backyard-lawn-mowing-cedar-falls/ /gallery/overgrown-front-yard-mowing-cedar-falls 301
 
-# Blog post duplicates excavation service page
-/blog/excavation-prep-landscaping /services/excavation 301
-/blog/excavation-prep-landscaping/ /services/excavation 301
+# Legacy Cedar Falls SEO lander consolidated to canonical service page
+/retaining-wall-in-cedar-falls /services/retaining-walls 301
+/retaining-wall-in-cedar-falls/ /services/retaining-walls 301
 
-# Service index URL duplicates ranking landing page
-/services/retaining-walls /retaining-wall-in-cedar-falls 301
-/services/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Legacy Cedar Falls SEO lander consolidated to canonical service page
+/paver-patio-installation /services/paver-patio 301
+/paver-patio-installation/ /services/paver-patio 301
 
-# City×service URL duplicates ranking landing page
-/cedar-falls/retaining-walls /retaining-wall-in-cedar-falls 301
-/cedar-falls/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Legacy Cedar Falls SEO lander consolidated to canonical service page
+/paver-driveway-cedar-falls /services/paver-driveway 301
+/paver-driveway-cedar-falls/ /services/paver-driveway 301
 
-# City×service URL duplicates ranking landing page
-/waterloo/retaining-walls /retaining-wall-in-cedar-falls 301
-/waterloo/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Legacy Cedar Falls SEO lander consolidated to canonical service page
+/cedar-falls-water-features /services/ponds-water-features 301
+/cedar-falls-water-features/ /services/ponds-water-features 301
 
-# City×service URL duplicates ranking landing page
-/hudson/retaining-walls /retaining-wall-in-cedar-falls 301
-/hudson/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Legacy Cedar Falls SEO lander consolidated to canonical service page
+/landscaping-services-in-cedar-falls /services 301
+/landscaping-services-in-cedar-falls/ /services 301
 
-# City×service URL duplicates ranking landing page
-/evansdale/retaining-walls /retaining-wall-in-cedar-falls 301
-/evansdale/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/waverly /service-area 301
+/waverly/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/waverly/retaining-walls /retaining-wall-in-cedar-falls 301
-/waverly/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/denver /service-area 301
+/denver/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/denver/retaining-walls /retaining-wall-in-cedar-falls 301
-/denver/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/jesup /service-area 301
+/jesup/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/jesup/retaining-walls /retaining-wall-in-cedar-falls 301
-/jesup/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/parkersburg /service-area 301
+/parkersburg/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/parkersburg/retaining-walls /retaining-wall-in-cedar-falls 301
-/parkersburg/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/la-porte-city /service-area 301
+/la-porte-city/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/la-porte-city/retaining-walls /retaining-wall-in-cedar-falls 301
-/la-porte-city/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/dike /service-area 301
+/dike/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/dike/retaining-walls /retaining-wall-in-cedar-falls 301
-/dike/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/elk-run-heights /service-area 301
+/elk-run-heights/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/elk-run-heights/retaining-walls /retaining-wall-in-cedar-falls 301
-/elk-run-heights/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Thin city hub consolidated to service-area page
+/dunkerton /service-area 301
+/dunkerton/ /service-area 301
 
-# City×service URL duplicates ranking landing page
-/dunkerton/retaining-walls /retaining-wall-in-cedar-falls 301
-/dunkerton/retaining-walls/ /retaining-wall-in-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/landscape-design /services/landscape-design 301
+/cedar-falls/landscape-design/ /services/landscape-design 301
 
-# Service index URL duplicates ranking landing page
-/services/paver-patio /paver-patio-installation 301
-/services/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/landscape-installation /services/landscape-installation 301
+/cedar-falls/landscape-installation/ /services/landscape-installation 301
 
-# City×service URL duplicates ranking landing page
-/cedar-falls/paver-patio /paver-patio-installation 301
-/cedar-falls/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/residential-landscaping /services/residential-landscaping 301
+/cedar-falls/residential-landscaping/ /services/residential-landscaping 301
 
-# City×service URL duplicates ranking landing page
-/waterloo/paver-patio /paver-patio-installation 301
-/waterloo/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/landscape-maintenance /services/landscape-maintenance 301
+/cedar-falls/landscape-maintenance/ /services/landscape-maintenance 301
 
-# City×service URL duplicates ranking landing page
-/hudson/paver-patio /paver-patio-installation 301
-/hudson/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/preservation-restoration /services/preservation-restoration 301
+/cedar-falls/preservation-restoration/ /services/preservation-restoration 301
 
-# City×service URL duplicates ranking landing page
-/evansdale/paver-patio /paver-patio-installation 301
-/evansdale/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/mulching /services/mulching 301
+/cedar-falls/mulching/ /services/mulching 301
 
-# City×service URL duplicates ranking landing page
-/waverly/paver-patio /paver-patio-installation 301
-/waverly/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/lawn-care /services/lawn-care 301
+/cedar-falls/lawn-care/ /services/lawn-care 301
 
-# City×service URL duplicates ranking landing page
-/denver/paver-patio /paver-patio-installation 301
-/denver/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/sod-installation /services/sod-installation 301
+/cedar-falls/sod-installation/ /services/sod-installation 301
 
-# City×service URL duplicates ranking landing page
-/jesup/paver-patio /paver-patio-installation 301
-/jesup/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/hydroseeding /services/hydroseeding 301
+/cedar-falls/hydroseeding/ /services/hydroseeding 301
 
-# City×service URL duplicates ranking landing page
-/parkersburg/paver-patio /paver-patio-installation 301
-/parkersburg/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/tree-service /services/tree-service 301
+/cedar-falls/tree-service/ /services/tree-service 301
 
-# City×service URL duplicates ranking landing page
-/la-porte-city/paver-patio /paver-patio-installation 301
-/la-porte-city/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/tree-planting /services/tree-planting 301
+/cedar-falls/tree-planting/ /services/tree-planting 301
 
-# City×service URL duplicates ranking landing page
-/dike/paver-patio /paver-patio-installation 301
-/dike/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/shrub-installation /services/shrub-installation 301
+/cedar-falls/shrub-installation/ /services/shrub-installation 301
 
-# City×service URL duplicates ranking landing page
-/elk-run-heights/paver-patio /paver-patio-installation 301
-/elk-run-heights/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/outdoor-living /services/outdoor-living 301
+/cedar-falls/outdoor-living/ /services/outdoor-living 301
 
-# City×service URL duplicates ranking landing page
-/dunkerton/paver-patio /paver-patio-installation 301
-/dunkerton/paver-patio/ /paver-patio-installation 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/rock-landscaping /services/rock-landscaping 301
+/cedar-falls/rock-landscaping/ /services/rock-landscaping 301
 
-# Service index URL duplicates ranking landing page
-/services/paver-driveway /paver-driveway-cedar-falls 301
-/services/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/drainage /services/drainage 301
+/cedar-falls/drainage/ /services/drainage 301
 
-# City×service URL duplicates ranking landing page
-/cedar-falls/paver-driveway /paver-driveway-cedar-falls 301
-/cedar-falls/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/grading /services/grading 301
+/cedar-falls/grading/ /services/grading 301
 
-# City×service URL duplicates ranking landing page
-/waterloo/paver-driveway /paver-driveway-cedar-falls 301
-/waterloo/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/excavation /services/excavation 301
+/cedar-falls/excavation/ /services/excavation 301
 
-# City×service URL duplicates ranking landing page
-/hudson/paver-driveway /paver-driveway-cedar-falls 301
-/hudson/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/commercial-landscaping /services/commercial-landscaping 301
+/cedar-falls/commercial-landscaping/ /services/commercial-landscaping 301
 
-# City×service URL duplicates ranking landing page
-/evansdale/paver-driveway /paver-driveway-cedar-falls 301
-/evansdale/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/snow-removal /services/snow-removal 301
+/cedar-falls/snow-removal/ /services/snow-removal 301
 
-# City×service URL duplicates ranking landing page
-/waverly/paver-driveway /paver-driveway-cedar-falls 301
-/waverly/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/retaining-walls /services/retaining-walls 301
+/cedar-falls/retaining-walls/ /services/retaining-walls 301
 
-# City×service URL duplicates ranking landing page
-/denver/paver-driveway /paver-driveway-cedar-falls 301
-/denver/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/paver-patio /services/paver-patio 301
+/cedar-falls/paver-patio/ /services/paver-patio 301
 
-# City×service URL duplicates ranking landing page
-/jesup/paver-driveway /paver-driveway-cedar-falls 301
-/jesup/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/paver-driveway /services/paver-driveway 301
+/cedar-falls/paver-driveway/ /services/paver-driveway 301
 
-# City×service URL duplicates ranking landing page
-/parkersburg/paver-driveway /paver-driveway-cedar-falls 301
-/parkersburg/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/cedar-falls/ponds-water-features /services/ponds-water-features 301
+/cedar-falls/ponds-water-features/ /services/ponds-water-features 301
 
-# City×service URL duplicates ranking landing page
-/la-porte-city/paver-driveway /paver-driveway-cedar-falls 301
-/la-porte-city/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/landscape-design /services/landscape-design 301
+/waterloo/landscape-design/ /services/landscape-design 301
 
-# City×service URL duplicates ranking landing page
-/dike/paver-driveway /paver-driveway-cedar-falls 301
-/dike/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/landscape-installation /services/landscape-installation 301
+/waterloo/landscape-installation/ /services/landscape-installation 301
 
-# City×service URL duplicates ranking landing page
-/elk-run-heights/paver-driveway /paver-driveway-cedar-falls 301
-/elk-run-heights/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/residential-landscaping /services/residential-landscaping 301
+/waterloo/residential-landscaping/ /services/residential-landscaping 301
 
-# City×service URL duplicates ranking landing page
-/dunkerton/paver-driveway /paver-driveway-cedar-falls 301
-/dunkerton/paver-driveway/ /paver-driveway-cedar-falls 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/landscape-maintenance /services/landscape-maintenance 301
+/waterloo/landscape-maintenance/ /services/landscape-maintenance 301
 
-# Service index URL duplicates ranking landing page
-/services/ponds-water-features /cedar-falls-water-features 301
-/services/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/preservation-restoration /services/preservation-restoration 301
+/waterloo/preservation-restoration/ /services/preservation-restoration 301
 
-# City×service URL duplicates ranking landing page
-/cedar-falls/ponds-water-features /cedar-falls-water-features 301
-/cedar-falls/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/mulching /services/mulching 301
+/waterloo/mulching/ /services/mulching 301
 
-# City×service URL duplicates ranking landing page
-/waterloo/ponds-water-features /cedar-falls-water-features 301
-/waterloo/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/lawn-care /services/lawn-care 301
+/waterloo/lawn-care/ /services/lawn-care 301
 
-# City×service URL duplicates ranking landing page
-/hudson/ponds-water-features /cedar-falls-water-features 301
-/hudson/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/sod-installation /services/sod-installation 301
+/waterloo/sod-installation/ /services/sod-installation 301
 
-# City×service URL duplicates ranking landing page
-/evansdale/ponds-water-features /cedar-falls-water-features 301
-/evansdale/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/hydroseeding /services/hydroseeding 301
+/waterloo/hydroseeding/ /services/hydroseeding 301
 
-# City×service URL duplicates ranking landing page
-/waverly/ponds-water-features /cedar-falls-water-features 301
-/waverly/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/tree-service /services/tree-service 301
+/waterloo/tree-service/ /services/tree-service 301
 
-# City×service URL duplicates ranking landing page
-/denver/ponds-water-features /cedar-falls-water-features 301
-/denver/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/tree-planting /services/tree-planting 301
+/waterloo/tree-planting/ /services/tree-planting 301
 
-# City×service URL duplicates ranking landing page
-/jesup/ponds-water-features /cedar-falls-water-features 301
-/jesup/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/shrub-installation /services/shrub-installation 301
+/waterloo/shrub-installation/ /services/shrub-installation 301
 
-# City×service URL duplicates ranking landing page
-/parkersburg/ponds-water-features /cedar-falls-water-features 301
-/parkersburg/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/outdoor-living /services/outdoor-living 301
+/waterloo/outdoor-living/ /services/outdoor-living 301
 
-# City×service URL duplicates ranking landing page
-/la-porte-city/ponds-water-features /cedar-falls-water-features 301
-/la-porte-city/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/rock-landscaping /services/rock-landscaping 301
+/waterloo/rock-landscaping/ /services/rock-landscaping 301
 
-# City×service URL duplicates ranking landing page
-/dike/ponds-water-features /cedar-falls-water-features 301
-/dike/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/drainage /services/drainage 301
+/waterloo/drainage/ /services/drainage 301
 
-# City×service URL duplicates ranking landing page
-/elk-run-heights/ponds-water-features /cedar-falls-water-features 301
-/elk-run-heights/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/grading /services/grading 301
+/waterloo/grading/ /services/grading 301
 
-# City×service URL duplicates ranking landing page
-/dunkerton/ponds-water-features /cedar-falls-water-features 301
-/dunkerton/ponds-water-features/ /cedar-falls-water-features 301
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/excavation /services/excavation 301
+/waterloo/excavation/ /services/excavation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/commercial-landscaping /services/commercial-landscaping 301
+/waterloo/commercial-landscaping/ /services/commercial-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/snow-removal /services/snow-removal 301
+/waterloo/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/retaining-walls /services/retaining-walls 301
+/waterloo/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/paver-patio /services/paver-patio 301
+/waterloo/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/paver-driveway /services/paver-driveway 301
+/waterloo/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waterloo/ponds-water-features /services/ponds-water-features 301
+/waterloo/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/landscape-design /services/landscape-design 301
+/hudson/landscape-design/ /services/landscape-design 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/landscape-installation /services/landscape-installation 301
+/hudson/landscape-installation/ /services/landscape-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/residential-landscaping /services/residential-landscaping 301
+/hudson/residential-landscaping/ /services/residential-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/landscape-maintenance /services/landscape-maintenance 301
+/hudson/landscape-maintenance/ /services/landscape-maintenance 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/preservation-restoration /services/preservation-restoration 301
+/hudson/preservation-restoration/ /services/preservation-restoration 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/mulching /services/mulching 301
+/hudson/mulching/ /services/mulching 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/lawn-care /services/lawn-care 301
+/hudson/lawn-care/ /services/lawn-care 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/sod-installation /services/sod-installation 301
+/hudson/sod-installation/ /services/sod-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/hydroseeding /services/hydroseeding 301
+/hudson/hydroseeding/ /services/hydroseeding 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/tree-service /services/tree-service 301
+/hudson/tree-service/ /services/tree-service 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/tree-planting /services/tree-planting 301
+/hudson/tree-planting/ /services/tree-planting 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/shrub-installation /services/shrub-installation 301
+/hudson/shrub-installation/ /services/shrub-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/outdoor-living /services/outdoor-living 301
+/hudson/outdoor-living/ /services/outdoor-living 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/rock-landscaping /services/rock-landscaping 301
+/hudson/rock-landscaping/ /services/rock-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/drainage /services/drainage 301
+/hudson/drainage/ /services/drainage 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/grading /services/grading 301
+/hudson/grading/ /services/grading 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/excavation /services/excavation 301
+/hudson/excavation/ /services/excavation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/commercial-landscaping /services/commercial-landscaping 301
+/hudson/commercial-landscaping/ /services/commercial-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/snow-removal /services/snow-removal 301
+/hudson/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/retaining-walls /services/retaining-walls 301
+/hudson/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/paver-patio /services/paver-patio 301
+/hudson/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/paver-driveway /services/paver-driveway 301
+/hudson/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/hudson/ponds-water-features /services/ponds-water-features 301
+/hudson/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/landscape-design /services/landscape-design 301
+/evansdale/landscape-design/ /services/landscape-design 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/landscape-installation /services/landscape-installation 301
+/evansdale/landscape-installation/ /services/landscape-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/residential-landscaping /services/residential-landscaping 301
+/evansdale/residential-landscaping/ /services/residential-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/landscape-maintenance /services/landscape-maintenance 301
+/evansdale/landscape-maintenance/ /services/landscape-maintenance 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/preservation-restoration /services/preservation-restoration 301
+/evansdale/preservation-restoration/ /services/preservation-restoration 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/mulching /services/mulching 301
+/evansdale/mulching/ /services/mulching 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/lawn-care /services/lawn-care 301
+/evansdale/lawn-care/ /services/lawn-care 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/sod-installation /services/sod-installation 301
+/evansdale/sod-installation/ /services/sod-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/hydroseeding /services/hydroseeding 301
+/evansdale/hydroseeding/ /services/hydroseeding 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/tree-service /services/tree-service 301
+/evansdale/tree-service/ /services/tree-service 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/tree-planting /services/tree-planting 301
+/evansdale/tree-planting/ /services/tree-planting 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/shrub-installation /services/shrub-installation 301
+/evansdale/shrub-installation/ /services/shrub-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/outdoor-living /services/outdoor-living 301
+/evansdale/outdoor-living/ /services/outdoor-living 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/rock-landscaping /services/rock-landscaping 301
+/evansdale/rock-landscaping/ /services/rock-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/drainage /services/drainage 301
+/evansdale/drainage/ /services/drainage 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/grading /services/grading 301
+/evansdale/grading/ /services/grading 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/excavation /services/excavation 301
+/evansdale/excavation/ /services/excavation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/commercial-landscaping /services/commercial-landscaping 301
+/evansdale/commercial-landscaping/ /services/commercial-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/snow-removal /services/snow-removal 301
+/evansdale/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/retaining-walls /services/retaining-walls 301
+/evansdale/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/paver-patio /services/paver-patio 301
+/evansdale/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/paver-driveway /services/paver-driveway 301
+/evansdale/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/evansdale/ponds-water-features /services/ponds-water-features 301
+/evansdale/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/landscape-design /services/landscape-design 301
 /waverly/landscape-design/ /services/landscape-design 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/landscape-installation /services/landscape-installation 301
 /waverly/landscape-installation/ /services/landscape-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/residential-landscaping /services/residential-landscaping 301
 /waverly/residential-landscaping/ /services/residential-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/landscape-maintenance /services/landscape-maintenance 301
 /waverly/landscape-maintenance/ /services/landscape-maintenance 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/preservation-restoration /services/preservation-restoration 301
 /waverly/preservation-restoration/ /services/preservation-restoration 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/mulching /services/mulching 301
 /waverly/mulching/ /services/mulching 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/lawn-care /services/lawn-care 301
 /waverly/lawn-care/ /services/lawn-care 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/sod-installation /services/sod-installation 301
 /waverly/sod-installation/ /services/sod-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/hydroseeding /services/hydroseeding 301
 /waverly/hydroseeding/ /services/hydroseeding 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/tree-service /services/tree-service 301
 /waverly/tree-service/ /services/tree-service 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/tree-planting /services/tree-planting 301
 /waverly/tree-planting/ /services/tree-planting 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/shrub-installation /services/shrub-installation 301
 /waverly/shrub-installation/ /services/shrub-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/outdoor-living /services/outdoor-living 301
 /waverly/outdoor-living/ /services/outdoor-living 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/rock-landscaping /services/rock-landscaping 301
 /waverly/rock-landscaping/ /services/rock-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/drainage /services/drainage 301
 /waverly/drainage/ /services/drainage 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/grading /services/grading 301
 /waverly/grading/ /services/grading 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/excavation /services/excavation 301
 /waverly/excavation/ /services/excavation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/commercial-landscaping /services/commercial-landscaping 301
 /waverly/commercial-landscaping/ /services/commercial-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /waverly/snow-removal /services/snow-removal 301
 /waverly/snow-removal/ /services/snow-removal 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
+/waverly/retaining-walls /services/retaining-walls 301
+/waverly/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waverly/paver-patio /services/paver-patio 301
+/waverly/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waverly/paver-driveway /services/paver-driveway 301
+/waverly/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/waverly/ponds-water-features /services/ponds-water-features 301
+/waverly/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/landscape-design /services/landscape-design 301
 /denver/landscape-design/ /services/landscape-design 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/landscape-installation /services/landscape-installation 301
 /denver/landscape-installation/ /services/landscape-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/residential-landscaping /services/residential-landscaping 301
 /denver/residential-landscaping/ /services/residential-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/landscape-maintenance /services/landscape-maintenance 301
 /denver/landscape-maintenance/ /services/landscape-maintenance 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/preservation-restoration /services/preservation-restoration 301
 /denver/preservation-restoration/ /services/preservation-restoration 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/mulching /services/mulching 301
 /denver/mulching/ /services/mulching 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/lawn-care /services/lawn-care 301
 /denver/lawn-care/ /services/lawn-care 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/sod-installation /services/sod-installation 301
 /denver/sod-installation/ /services/sod-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/hydroseeding /services/hydroseeding 301
 /denver/hydroseeding/ /services/hydroseeding 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/tree-service /services/tree-service 301
 /denver/tree-service/ /services/tree-service 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/tree-planting /services/tree-planting 301
 /denver/tree-planting/ /services/tree-planting 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/shrub-installation /services/shrub-installation 301
 /denver/shrub-installation/ /services/shrub-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/outdoor-living /services/outdoor-living 301
 /denver/outdoor-living/ /services/outdoor-living 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/rock-landscaping /services/rock-landscaping 301
 /denver/rock-landscaping/ /services/rock-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/drainage /services/drainage 301
 /denver/drainage/ /services/drainage 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/grading /services/grading 301
 /denver/grading/ /services/grading 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/excavation /services/excavation 301
 /denver/excavation/ /services/excavation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/commercial-landscaping /services/commercial-landscaping 301
 /denver/commercial-landscaping/ /services/commercial-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /denver/snow-removal /services/snow-removal 301
 /denver/snow-removal/ /services/snow-removal 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
+/denver/retaining-walls /services/retaining-walls 301
+/denver/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/denver/paver-patio /services/paver-patio 301
+/denver/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/denver/paver-driveway /services/paver-driveway 301
+/denver/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/denver/ponds-water-features /services/ponds-water-features 301
+/denver/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/landscape-design /services/landscape-design 301
 /jesup/landscape-design/ /services/landscape-design 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/landscape-installation /services/landscape-installation 301
 /jesup/landscape-installation/ /services/landscape-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/residential-landscaping /services/residential-landscaping 301
 /jesup/residential-landscaping/ /services/residential-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/landscape-maintenance /services/landscape-maintenance 301
 /jesup/landscape-maintenance/ /services/landscape-maintenance 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/preservation-restoration /services/preservation-restoration 301
 /jesup/preservation-restoration/ /services/preservation-restoration 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/mulching /services/mulching 301
 /jesup/mulching/ /services/mulching 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/lawn-care /services/lawn-care 301
 /jesup/lawn-care/ /services/lawn-care 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/sod-installation /services/sod-installation 301
 /jesup/sod-installation/ /services/sod-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/hydroseeding /services/hydroseeding 301
 /jesup/hydroseeding/ /services/hydroseeding 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/tree-service /services/tree-service 301
 /jesup/tree-service/ /services/tree-service 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/tree-planting /services/tree-planting 301
 /jesup/tree-planting/ /services/tree-planting 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/shrub-installation /services/shrub-installation 301
 /jesup/shrub-installation/ /services/shrub-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/outdoor-living /services/outdoor-living 301
 /jesup/outdoor-living/ /services/outdoor-living 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/rock-landscaping /services/rock-landscaping 301
 /jesup/rock-landscaping/ /services/rock-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/drainage /services/drainage 301
 /jesup/drainage/ /services/drainage 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/grading /services/grading 301
 /jesup/grading/ /services/grading 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/excavation /services/excavation 301
 /jesup/excavation/ /services/excavation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/commercial-landscaping /services/commercial-landscaping 301
 /jesup/commercial-landscaping/ /services/commercial-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /jesup/snow-removal /services/snow-removal 301
 /jesup/snow-removal/ /services/snow-removal 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
+/jesup/retaining-walls /services/retaining-walls 301
+/jesup/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/jesup/paver-patio /services/paver-patio 301
+/jesup/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/jesup/paver-driveway /services/paver-driveway 301
+/jesup/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/jesup/ponds-water-features /services/ponds-water-features 301
+/jesup/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/landscape-design /services/landscape-design 301
 /parkersburg/landscape-design/ /services/landscape-design 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/landscape-installation /services/landscape-installation 301
 /parkersburg/landscape-installation/ /services/landscape-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/residential-landscaping /services/residential-landscaping 301
 /parkersburg/residential-landscaping/ /services/residential-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/landscape-maintenance /services/landscape-maintenance 301
 /parkersburg/landscape-maintenance/ /services/landscape-maintenance 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/preservation-restoration /services/preservation-restoration 301
 /parkersburg/preservation-restoration/ /services/preservation-restoration 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/mulching /services/mulching 301
 /parkersburg/mulching/ /services/mulching 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/lawn-care /services/lawn-care 301
 /parkersburg/lawn-care/ /services/lawn-care 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/sod-installation /services/sod-installation 301
 /parkersburg/sod-installation/ /services/sod-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/hydroseeding /services/hydroseeding 301
 /parkersburg/hydroseeding/ /services/hydroseeding 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/tree-service /services/tree-service 301
 /parkersburg/tree-service/ /services/tree-service 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/tree-planting /services/tree-planting 301
 /parkersburg/tree-planting/ /services/tree-planting 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/shrub-installation /services/shrub-installation 301
 /parkersburg/shrub-installation/ /services/shrub-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/outdoor-living /services/outdoor-living 301
 /parkersburg/outdoor-living/ /services/outdoor-living 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/rock-landscaping /services/rock-landscaping 301
 /parkersburg/rock-landscaping/ /services/rock-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/drainage /services/drainage 301
 /parkersburg/drainage/ /services/drainage 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/grading /services/grading 301
 /parkersburg/grading/ /services/grading 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/excavation /services/excavation 301
 /parkersburg/excavation/ /services/excavation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/commercial-landscaping /services/commercial-landscaping 301
 /parkersburg/commercial-landscaping/ /services/commercial-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /parkersburg/snow-removal /services/snow-removal 301
 /parkersburg/snow-removal/ /services/snow-removal 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
+/parkersburg/retaining-walls /services/retaining-walls 301
+/parkersburg/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/parkersburg/paver-patio /services/paver-patio 301
+/parkersburg/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/parkersburg/paver-driveway /services/paver-driveway 301
+/parkersburg/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/parkersburg/ponds-water-features /services/ponds-water-features 301
+/parkersburg/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/landscape-design /services/landscape-design 301
+/la-porte-city/landscape-design/ /services/landscape-design 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/landscape-installation /services/landscape-installation 301
+/la-porte-city/landscape-installation/ /services/landscape-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/residential-landscaping /services/residential-landscaping 301
+/la-porte-city/residential-landscaping/ /services/residential-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/landscape-maintenance /services/landscape-maintenance 301
+/la-porte-city/landscape-maintenance/ /services/landscape-maintenance 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/preservation-restoration /services/preservation-restoration 301
+/la-porte-city/preservation-restoration/ /services/preservation-restoration 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/mulching /services/mulching 301
+/la-porte-city/mulching/ /services/mulching 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/lawn-care /services/lawn-care 301
+/la-porte-city/lawn-care/ /services/lawn-care 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/sod-installation /services/sod-installation 301
+/la-porte-city/sod-installation/ /services/sod-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/hydroseeding /services/hydroseeding 301
+/la-porte-city/hydroseeding/ /services/hydroseeding 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/tree-service /services/tree-service 301
+/la-porte-city/tree-service/ /services/tree-service 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/tree-planting /services/tree-planting 301
+/la-porte-city/tree-planting/ /services/tree-planting 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/shrub-installation /services/shrub-installation 301
+/la-porte-city/shrub-installation/ /services/shrub-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/outdoor-living /services/outdoor-living 301
+/la-porte-city/outdoor-living/ /services/outdoor-living 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/rock-landscaping /services/rock-landscaping 301
+/la-porte-city/rock-landscaping/ /services/rock-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/drainage /services/drainage 301
+/la-porte-city/drainage/ /services/drainage 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/grading /services/grading 301
+/la-porte-city/grading/ /services/grading 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/excavation /services/excavation 301
+/la-porte-city/excavation/ /services/excavation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/commercial-landscaping /services/commercial-landscaping 301
+/la-porte-city/commercial-landscaping/ /services/commercial-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/snow-removal /services/snow-removal 301
+/la-porte-city/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/retaining-walls /services/retaining-walls 301
+/la-porte-city/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/paver-patio /services/paver-patio 301
+/la-porte-city/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/paver-driveway /services/paver-driveway 301
+/la-porte-city/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/la-porte-city/ponds-water-features /services/ponds-water-features 301
+/la-porte-city/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/landscape-design /services/landscape-design 301
 /dike/landscape-design/ /services/landscape-design 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/landscape-installation /services/landscape-installation 301
 /dike/landscape-installation/ /services/landscape-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/residential-landscaping /services/residential-landscaping 301
 /dike/residential-landscaping/ /services/residential-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/landscape-maintenance /services/landscape-maintenance 301
 /dike/landscape-maintenance/ /services/landscape-maintenance 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/preservation-restoration /services/preservation-restoration 301
 /dike/preservation-restoration/ /services/preservation-restoration 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/mulching /services/mulching 301
 /dike/mulching/ /services/mulching 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/lawn-care /services/lawn-care 301
 /dike/lawn-care/ /services/lawn-care 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/sod-installation /services/sod-installation 301
 /dike/sod-installation/ /services/sod-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/hydroseeding /services/hydroseeding 301
 /dike/hydroseeding/ /services/hydroseeding 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/tree-service /services/tree-service 301
 /dike/tree-service/ /services/tree-service 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/tree-planting /services/tree-planting 301
 /dike/tree-planting/ /services/tree-planting 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/shrub-installation /services/shrub-installation 301
 /dike/shrub-installation/ /services/shrub-installation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/outdoor-living /services/outdoor-living 301
 /dike/outdoor-living/ /services/outdoor-living 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/rock-landscaping /services/rock-landscaping 301
 /dike/rock-landscaping/ /services/rock-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/drainage /services/drainage 301
 /dike/drainage/ /services/drainage 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/grading /services/grading 301
 /dike/grading/ /services/grading 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/excavation /services/excavation 301
 /dike/excavation/ /services/excavation 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/commercial-landscaping /services/commercial-landscaping 301
 /dike/commercial-landscaping/ /services/commercial-landscaping 301
 
-# Exploratory city×service consolidated to service canonical (batch 1)
+# Programmatic city×service doorway consolidated to /services/{service}
 /dike/snow-removal /services/snow-removal 301
 /dike/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dike/retaining-walls /services/retaining-walls 301
+/dike/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dike/paver-patio /services/paver-patio 301
+/dike/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dike/paver-driveway /services/paver-driveway 301
+/dike/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dike/ponds-water-features /services/ponds-water-features 301
+/dike/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/landscape-design /services/landscape-design 301
+/elk-run-heights/landscape-design/ /services/landscape-design 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/landscape-installation /services/landscape-installation 301
+/elk-run-heights/landscape-installation/ /services/landscape-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/residential-landscaping /services/residential-landscaping 301
+/elk-run-heights/residential-landscaping/ /services/residential-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/landscape-maintenance /services/landscape-maintenance 301
+/elk-run-heights/landscape-maintenance/ /services/landscape-maintenance 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/preservation-restoration /services/preservation-restoration 301
+/elk-run-heights/preservation-restoration/ /services/preservation-restoration 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/mulching /services/mulching 301
+/elk-run-heights/mulching/ /services/mulching 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/lawn-care /services/lawn-care 301
+/elk-run-heights/lawn-care/ /services/lawn-care 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/sod-installation /services/sod-installation 301
+/elk-run-heights/sod-installation/ /services/sod-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/hydroseeding /services/hydroseeding 301
+/elk-run-heights/hydroseeding/ /services/hydroseeding 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/tree-service /services/tree-service 301
+/elk-run-heights/tree-service/ /services/tree-service 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/tree-planting /services/tree-planting 301
+/elk-run-heights/tree-planting/ /services/tree-planting 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/shrub-installation /services/shrub-installation 301
+/elk-run-heights/shrub-installation/ /services/shrub-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/outdoor-living /services/outdoor-living 301
+/elk-run-heights/outdoor-living/ /services/outdoor-living 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/rock-landscaping /services/rock-landscaping 301
+/elk-run-heights/rock-landscaping/ /services/rock-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/drainage /services/drainage 301
+/elk-run-heights/drainage/ /services/drainage 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/grading /services/grading 301
+/elk-run-heights/grading/ /services/grading 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/excavation /services/excavation 301
+/elk-run-heights/excavation/ /services/excavation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/commercial-landscaping /services/commercial-landscaping 301
+/elk-run-heights/commercial-landscaping/ /services/commercial-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/snow-removal /services/snow-removal 301
+/elk-run-heights/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/retaining-walls /services/retaining-walls 301
+/elk-run-heights/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/paver-patio /services/paver-patio 301
+/elk-run-heights/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/paver-driveway /services/paver-driveway 301
+/elk-run-heights/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/elk-run-heights/ponds-water-features /services/ponds-water-features 301
+/elk-run-heights/ponds-water-features/ /services/ponds-water-features 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/landscape-design /services/landscape-design 301
+/dunkerton/landscape-design/ /services/landscape-design 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/landscape-installation /services/landscape-installation 301
+/dunkerton/landscape-installation/ /services/landscape-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/residential-landscaping /services/residential-landscaping 301
+/dunkerton/residential-landscaping/ /services/residential-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/landscape-maintenance /services/landscape-maintenance 301
+/dunkerton/landscape-maintenance/ /services/landscape-maintenance 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/preservation-restoration /services/preservation-restoration 301
+/dunkerton/preservation-restoration/ /services/preservation-restoration 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/mulching /services/mulching 301
+/dunkerton/mulching/ /services/mulching 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/lawn-care /services/lawn-care 301
+/dunkerton/lawn-care/ /services/lawn-care 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/sod-installation /services/sod-installation 301
+/dunkerton/sod-installation/ /services/sod-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/hydroseeding /services/hydroseeding 301
+/dunkerton/hydroseeding/ /services/hydroseeding 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/tree-service /services/tree-service 301
+/dunkerton/tree-service/ /services/tree-service 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/tree-planting /services/tree-planting 301
+/dunkerton/tree-planting/ /services/tree-planting 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/shrub-installation /services/shrub-installation 301
+/dunkerton/shrub-installation/ /services/shrub-installation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/outdoor-living /services/outdoor-living 301
+/dunkerton/outdoor-living/ /services/outdoor-living 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/rock-landscaping /services/rock-landscaping 301
+/dunkerton/rock-landscaping/ /services/rock-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/drainage /services/drainage 301
+/dunkerton/drainage/ /services/drainage 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/grading /services/grading 301
+/dunkerton/grading/ /services/grading 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/excavation /services/excavation 301
+/dunkerton/excavation/ /services/excavation 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/commercial-landscaping /services/commercial-landscaping 301
+/dunkerton/commercial-landscaping/ /services/commercial-landscaping 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/snow-removal /services/snow-removal 301
+/dunkerton/snow-removal/ /services/snow-removal 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/retaining-walls /services/retaining-walls 301
+/dunkerton/retaining-walls/ /services/retaining-walls 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/paver-patio /services/paver-patio 301
+/dunkerton/paver-patio/ /services/paver-patio 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/paver-driveway /services/paver-driveway 301
+/dunkerton/paver-driveway/ /services/paver-driveway 301
+
+# Programmatic city×service doorway consolidated to /services/{service}
+/dunkerton/ponds-water-features /services/ponds-water-features 301
+/dunkerton/ponds-water-features/ /services/ponds-water-features 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/retaining-wall-cost-cedar-falls /services/retaining-walls 301
+/blog/retaining-wall-cost-cedar-falls/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/retaining-wall-benefits-cedar-falls /services/retaining-walls 301
+/blog/retaining-wall-benefits-cedar-falls/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/paver-patio-planning-guide /services/paver-patio 301
+/blog/paver-patio-planning-guide/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/spring-landscape-maintenance-checklist /blog/seasonal-lawn-care-tips-iowa 301
+/blog/spring-landscape-maintenance-checklist/ /blog/seasonal-lawn-care-tips-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/best-retaining-wall-materials-iowa /services/retaining-walls 301
+/blog/best-retaining-wall-materials-iowa/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/spring-landscaping-checklist-iowa /blog/seasonal-lawn-care-tips-iowa 301
+/blog/spring-landscaping-checklist-iowa/ /blog/seasonal-lawn-care-tips-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/how-long-does-mulch-last /blog/mulch-types-comparison-iowa 301
+/blog/how-long-does-mulch-last/ /blog/mulch-types-comparison-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/common-drainage-problems-iowa /blog/yard-grading-guide-iowa 301
+/blog/common-drainage-problems-iowa/ /blog/yard-grading-guide-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/outdoor-living-trends-2025 /blog/cedar-falls-outdoor-spaces 301
+/blog/outdoor-living-trends-2025/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/concrete-vs-block-retaining-walls /services/retaining-walls 301
+/blog/concrete-vs-block-retaining-walls/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/natural-stone-vs-paver-patio /services/paver-patio 301
+/blog/natural-stone-vs-paver-patio/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/lawn-aeration-importance-iowa /blog/lawn-repair-spring-iowa 301
+/blog/lawn-aeration-importance-iowa/ /blog/lawn-repair-spring-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/fire-pit-ideas-cedar-falls /blog/cedar-falls-outdoor-spaces 301
+/blog/fire-pit-ideas-cedar-falls/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/commercial-landscaping-benefits /services/commercial-landscaping 301
+/blog/commercial-landscaping-benefits/ /services/commercial-landscaping 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/mulching-benefits-landscape-beds /blog/mulch-types-comparison-iowa 301
+/blog/mulching-benefits-landscape-beds/ /blog/mulch-types-comparison-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/shrub-installation-foundation-plantings /blog/flowering-shrubs-iowa 301
+/blog/shrub-installation-foundation-plantings/ /blog/flowering-shrubs-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/rock-landscaping-ideas-iowa /blog/front-yard-landscaping-ideas 301
+/blog/rock-landscaping-ideas-iowa/ /blog/front-yard-landscaping-ideas 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/sod-installation-tips-iowa /blog/hydroseeding-vs-sod-cedar-falls 301
+/blog/sod-installation-tips-iowa/ /blog/hydroseeding-vs-sod-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscape-design-principles-iowa /blog/front-yard-landscaping-ideas 301
+/blog/landscape-design-principles-iowa/ /blog/front-yard-landscaping-ideas 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/grading-drainage-importance /blog/yard-grading-guide-iowa 301
+/blog/grading-drainage-importance/ /blog/yard-grading-guide-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/outdoor-kitchen-ideas-cedar-falls /blog/cedar-falls-outdoor-spaces 301
+/blog/outdoor-kitchen-ideas-cedar-falls/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscape-lighting-ideas /blog/cedar-falls-outdoor-spaces 301
+/blog/landscape-lighting-ideas/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/paver-patio-maintenance-iowa /blog/patio-cost-guide-cedar-falls 301
+/blog/paver-patio-maintenance-iowa/ /blog/patio-cost-guide-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/commercial-snow-removal-cedar-falls /blog/snow-removal-contracts-cedar-falls 301
+/blog/commercial-snow-removal-cedar-falls/ /blog/snow-removal-contracts-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscape-design-cost-cedar-falls /blog/landscaping-costs-cedar-falls 301
+/blog/landscape-design-cost-cedar-falls/ /blog/landscaping-costs-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/excavation-prep-landscaping /services/excavation 301
+/blog/excavation-prep-landscaping/ /services/excavation 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/hedge-pruning-tips-iowa /blog/flowering-shrubs-iowa 301
+/blog/hedge-pruning-tips-iowa/ /blog/flowering-shrubs-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/diy-vs-professional-landscaping /blog/iowa-landscaping-companies-comparison 301
+/blog/diy-vs-professional-landscaping/ /blog/iowa-landscaping-companies-comparison 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/cedar-falls-landscaping-companies /blog/iowa-landscaping-companies-comparison 301
+/blog/cedar-falls-landscaping-companies/ /blog/iowa-landscaping-companies-comparison 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/cedar-falls-landscaping-timeline /services 301
+/blog/cedar-falls-landscaping-timeline/ /services 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/drainage-solutions-wet-yard /blog/yard-grading-guide-iowa 301
+/blog/drainage-solutions-wet-yard/ /blog/yard-grading-guide-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/best-paver-patterns-patios /services/paver-patio 301
+/blog/best-paver-patterns-patios/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/warranty-landscaping-work-iowa /blog/iowa-landscaping-companies-comparison 301
+/blog/warranty-landscaping-work-iowa/ /blog/iowa-landscaping-companies-comparison 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/lawn-mowing-tips-iowa /blog/lawn-care-cedar-falls-iowa 301
+/blog/lawn-mowing-tips-iowa/ /blog/lawn-care-cedar-falls-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/block-wall-vs-poured-concrete /services/retaining-walls 301
+/blog/block-wall-vs-poured-concrete/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscape-planning-budget /blog/landscaping-costs-cedar-falls 301
+/blog/landscape-planning-budget/ /blog/landscaping-costs-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/boulder-landscaping-ideas /blog/front-yard-landscaping-ideas 301
+/blog/boulder-landscaping-ideas/ /blog/front-yard-landscaping-ideas 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/perennial-garden-design-iowa /blog/best-plants-for-iowa-landscapes 301
+/blog/perennial-garden-design-iowa/ /blog/best-plants-for-iowa-landscapes 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/iowa-landscaping-mistakes /blog/iowa-landscaping-companies-comparison 301
+/blog/iowa-landscaping-mistakes/ /blog/iowa-landscaping-companies-comparison 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/how-to-hire-landscaper-iowa /blog/iowa-landscaping-companies-comparison 301
+/blog/how-to-hire-landscaper-iowa/ /blog/iowa-landscaping-companies-comparison 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/backyard-privacy-landscaping /blog/evergreen-trees-iowa-screening 301
+/blog/backyard-privacy-landscaping/ /blog/evergreen-trees-iowa-screening 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/fall-landscaping-checklist-iowa /blog/seasonal-lawn-care-tips-iowa 301
+/blog/fall-landscaping-checklist-iowa/ /blog/seasonal-lawn-care-tips-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/lawn-weed-control-iowa /blog/lawn-repair-spring-iowa 301
+/blog/lawn-weed-control-iowa/ /blog/lawn-repair-spring-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/driveway-paver-installation /services/paver-driveway 301
+/blog/driveway-paver-installation/ /services/paver-driveway 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscaping-roi-iowa /blog/landscaping-costs-cedar-falls 301
+/blog/landscaping-roi-iowa/ /blog/landscaping-costs-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/cedar-falls-weather-landscaping /blog/best-plants-for-iowa-landscapes 301
+/blog/cedar-falls-weather-landscaping/ /blog/best-plants-for-iowa-landscapes 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/outdoor-fireplace-ideas /blog/cedar-falls-outdoor-spaces 301
+/blog/outdoor-fireplace-ideas/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/step-retaining-walls-garden /services/retaining-walls 301
+/blog/step-retaining-walls-garden/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscape-edging-ideas /blog/front-yard-landscaping-ideas 301
+/blog/landscape-edging-ideas/ /blog/front-yard-landscaping-ideas 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/retaining-wall-drainage-importance /services/retaining-walls 301
+/blog/retaining-wall-drainage-importance/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/sprinkler-system-winterization /blog/winter-landscaping-tips-iowa 301
+/blog/sprinkler-system-winterization/ /blog/winter-landscaping-tips-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscape-project-phases /learn/landscaping-project-timelines 301
+/blog/landscape-project-phases/ /learn/landscaping-project-timelines 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/natural-stone-walkway-installation /services/paver-patio 301
+/blog/natural-stone-walkway-installation/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/pergola-design-installation /blog/cedar-falls-outdoor-spaces 301
+/blog/pergola-design-installation/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/landscaping-near-me-cedar-falls /services 301
+/blog/landscaping-near-me-cedar-falls/ /services 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/backyard-patio-design-guide /services/paver-patio 301
+/blog/backyard-patio-design-guide/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/iowa-hardscape-materials-comparison /services/paver-patio 301
+/blog/iowa-hardscape-materials-comparison/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/drought-tolerant-landscaping-iowa /blog/best-plants-for-iowa-landscapes 301
+/blog/drought-tolerant-landscaping-iowa/ /blog/best-plants-for-iowa-landscapes 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/concrete-retaining-wall-iowa /services/retaining-walls 301
+/blog/concrete-retaining-wall-iowa/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/winterizing-landscape-beds /blog/winter-landscaping-tips-iowa 301
+/blog/winterizing-landscape-beds/ /blog/winter-landscaping-tips-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/brick-paver-patio-maintenance /blog/patio-cost-guide-cedar-falls 301
+/blog/brick-paver-patio-maintenance/ /blog/patio-cost-guide-cedar-falls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/yard-composition-fertilization /blog/lawn-fertilization-schedule-iowa 301
+/blog/yard-composition-fertilization/ /blog/lawn-fertilization-schedule-iowa 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/garden-walkway-lighting /blog/cedar-falls-outdoor-spaces 301
+/blog/garden-walkway-lighting/ /blog/cedar-falls-outdoor-spaces 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/cedar-falls-landscaping-faq /faqs 301
+/blog/cedar-falls-landscaping-faq/ /faqs 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/paver-patio-installation-cedar-falls /services/paver-patio 301
+/blog/paver-patio-installation-cedar-falls/ /services/paver-patio 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/pond-waterfall-installation-cedar-falls /services/ponds-water-features 301
+/blog/pond-waterfall-installation-cedar-falls/ /services/ponds-water-features 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/why-yard-floods-when-it-rains /blog/yard-grading-guide-iowa 301
+/learn/why-yard-floods-when-it-rains/ /blog/yard-grading-guide-iowa 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/do-i-need-a-retaining-wall /services/retaining-walls 301
+/learn/do-i-need-a-retaining-wall/ /services/retaining-walls 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/why-wont-grass-grow-in-my-yard /blog/lawn-repair-spring-iowa 301
+/learn/why-wont-grass-grow-in-my-yard/ /blog/lawn-repair-spring-iowa 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/hydroseeding-cost /blog/hydroseeding-vs-sod-cedar-falls 301
+/learn/hydroseeding-cost/ /blog/hydroseeding-vs-sod-cedar-falls 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/mulch-vs-rock-landscaping /blog/mulch-types-comparison-iowa 301
+/learn/mulch-vs-rock-landscaping/ /blog/mulch-types-comparison-iowa 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/best-grass-seed-for-iowa /blog/lawn-repair-spring-iowa 301
+/learn/best-grass-seed-for-iowa/ /blog/lawn-repair-spring-iowa 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/planning-retaining-wall-project /services/retaining-walls 301
+/learn/planning-retaining-wall-project/ /services/retaining-walls 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/choosing-patio-materials /services/paver-patio 301
+/learn/choosing-patio-materials/ /services/paver-patio 301
+
+# Overlapping learn article consolidated to a live guide or service page
+/learn/landscaping-material-comparison /blog/landscaping-costs-cedar-falls 301
+/learn/landscaping-material-comparison/ /blog/landscaping-costs-cedar-falls 301
 
 # WordPress AMP suffix on any path
 /*/amp /:splat 301

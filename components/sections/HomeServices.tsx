@@ -100,12 +100,12 @@ export default function HomeServices() {
                 href={getServicePageHref(service.slug)}
                 className="home-services-link group"
               >
-                <span className="home-services-cutout" aria-hidden>
-                  <span className="home-services-glow" />
-                  <span className="home-services-ground" />
+                <span className="home-services-cutout">
+                  <span className="home-services-glow" aria-hidden="true" />
+                  <span className="home-services-ground" aria-hidden="true" />
                   <img
                     src={service.image}
-                    alt=""
+                    alt={`${service.name} icon`}
                     width={service.width}
                     height={service.height}
                     sizes="(max-width: 639px) 30vw, 192px"

@@ -126,22 +126,26 @@ export default function HeroCopyStatic({
               gap: explicitHeadlineBreak ? '0.04em' : undefined,
             }}
           >
-            {headlineLines.map((line) => (
-              <span
-                key={line}
-                style={{
-                  display: 'block',
-                  maxWidth: editorial && !explicitHeadlineBreak ? '8.6em' : '100%',
-                  whiteSpace: explicitHeadlineBreak
-                    ? ('var(--hero-headline-wrap, nowrap)' as CSSProperties['whiteSpace'])
-                    : undefined,
-                }}
-              >
-                {line}
+            {headlineLines.map((line, index) => (
+              <span key={line}>
+                {index > 0 ? ' ' : null}
+                <span
+                  style={{
+                    display: 'block',
+                    maxWidth: editorial && !explicitHeadlineBreak ? '8.6em' : '100%',
+                    whiteSpace: explicitHeadlineBreak
+                      ? ('var(--hero-headline-wrap, nowrap)' as CSSProperties['whiteSpace'])
+                      : undefined,
+                  }}
+                >
+                  {line}
+                </span>
               </span>
             ))}
           </span>
           {line2 ? (
+            <>
+              {' '}
             <span
               style={{
                 display: 'block',
@@ -161,6 +165,7 @@ export default function HeroCopyStatic({
             >
               {line2}
             </span>
+            </>
           ) : null}
         </span>
       </h1>

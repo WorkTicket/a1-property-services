@@ -350,6 +350,12 @@ async function main() {
         error(`${urlPath}: Canonical must not use www host: ${canonical}`)
       }
     }
+    if (/"@type"\s*:\s*"HowTo"/.test(content) || /"@type"\s*:\s*"FAQPage"/.test(content)) {
+      error(`${urlPath}: Deprecated or ineligible HowTo/FAQPage JSON-LD is not allowed`)
+    }
+    if (/Lawn Carein |Snow Removalin |Mowingin /.test(content)) {
+      error(`${urlPath}: Concatenated H1 text detected`)
+    }
     if (/AggregateRating/i.test(content) && /application\/ld\+json/i.test(content)) {
       // Allow mentions in comments/scripts only if not in JSON-LD — flag JSON-LD blocks
       const ldBlocks = content.match(/<script[^>]+application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) || []
@@ -379,10 +385,13 @@ async function main() {
       error('sitemap.xml must use apex host, not www')
     }
     for (const banned of [
-      '/services/retaining-walls',
-      '/services/paver-patio',
-      '/services/paver-driveway',
-      '/services/ponds-water-features',
+      '/retaining-wall-in-cedar-falls',
+      '/paver-patio-installation',
+      '/paver-driveway-cedar-falls',
+      '/cedar-falls-water-features',
+      '/landscaping-services-in-cedar-falls',
+      '/cedar-falls/lawn-care',
+      '/waverly',
     ]) {
       if (sitemap.includes(`<loc>https://a1pslandscape.com${banned}</loc>`)) {
         error(`sitemap.xml must not include consolidated path ${banned}`)

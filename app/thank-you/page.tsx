@@ -6,7 +6,8 @@ import Button from '@/components/ui/Button'
 import TrackPageEvent from '@/components/analytics/TrackPageEvent'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'We Got It!',
+  title: 'Quote Request Received | A1 Property Services',
+  absoluteTitle: true,
   description:
     'Your free quote request has been submitted. We typically respond within 24 hours.',
   path: '/thank-you',

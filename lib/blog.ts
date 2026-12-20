@@ -1,6 +1,7 @@
 import { countWords, minutesFromWords } from './reading-time'
 import { newerBlogPosts } from './blog-posts-new'
 import { getBlogPostImage } from './content-images'
+import { BLOG_REDIRECTS, KEEP_BLOG_SET } from '@/lib/seo-consolidation'
 
 export type BlogPost = {
   slug: string
@@ -11,8 +12,8 @@ export type BlogPost = {
   content: string[]
 }
 
-/** Posts that 301 to a service page (Search Console duplicate-canonical cluster). */
-export const redirectedBlogSlugs = new Set(['excavation-prep-landscaping'])
+/** Posts that 301 to a live guide or service page. */
+export const redirectedBlogSlugs = new Set(Object.keys(BLOG_REDIRECTS))
 
 const allBlogPosts: BlogPost[] = [
   ...newerBlogPosts,
@@ -1439,7 +1440,9 @@ content: [
 },
 ]
 
-export const blogPosts: BlogPost[] = allBlogPosts.filter((post) => !redirectedBlogSlugs.has(post.slug))
+export const blogPosts: BlogPost[] = allBlogPosts.filter(
+  (post) => KEEP_BLOG_SET.has(post.slug) && !redirectedBlogSlugs.has(post.slug),
+)
 
 export const blogCategories = [...new Set(blogPosts.map((p) => p.category))].sort((a, b) =>
   a.localeCompare(b),

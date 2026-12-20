@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'fs'
 import path from 'path'
+import { KEEP_BLOG_SET } from '../lib/seo-consolidation.mjs'
 
 const SITE_URL = 'https://a1pslandscape.com'
 const SITE_NAME = 'A1 Property Services'
@@ -30,6 +31,7 @@ function loadBlogPosts() {
     const src = readFileSync(path.resolve(file), 'utf8')
     for (const post of extractPosts(src)) {
       if (seen.has(post.slug)) continue
+      if (!KEEP_BLOG_SET.has(post.slug)) continue
       seen.add(post.slug)
       posts.push(post)
     }

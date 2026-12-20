@@ -27,7 +27,7 @@ export default function LogoMark({ size = 'md', className }: LogoMarkProps) {
     >
       <img
         src={siteImages.icon}
-        alt=""
+        alt="A1 Property Services logo"
         width={img}
         height={img}
         decoding="async"

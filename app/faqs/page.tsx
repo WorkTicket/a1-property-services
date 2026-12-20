@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, webPageJsonLd } from '@/lib/metadata'
-import { getFaqPageServices, serviceFaqs, servicesHubFaqs, getServicePageHref } from '@/lib/services'
+import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd } from '@/lib/metadata'
+import { getFaqPageServices, servicesHubFaqs, getServicePageHref } from '@/lib/services'
 import { getServiceLinksForFaq } from '@/lib/internal-linking'
 import { siteImages } from '@/lib/images'
 import RelatedContent from '@/components/sections/RelatedContent'
@@ -19,7 +19,6 @@ export const metadata: Metadata = generatePageMetadata({
 
 export default function FaqsPage() {
   const faqPageServices = getFaqPageServices()
-  const allFaqs = faqPageServices.flatMap((service) => serviceFaqs[service.slug] ?? [])
 
   const pageSchema = webPageJsonLd({
     name: 'Landscaping FAQs | A1 Property Services',
@@ -40,7 +39,6 @@ export default function FaqsPage() {
                 { name: 'Home', path: '/' },
                 { name: 'FAQs', path: '/faqs' },
               ]),
-              faqPageJsonLd([...servicesHubFaqs, ...allFaqs]),
             ),
           ),
         }}
@@ -90,30 +88,27 @@ export default function FaqsPage() {
         </div>
       </section>
 
-      {faqPageServices.map((service) => (
-        <section
-          key={service.slug}
-          id={service.slug}
-          className="section faq-section-deferred bg-white even:bg-brand-stone"
-        >
-          <div className="section-inner-narrow">
-            <h2 className="section-heading">{service.name} FAQs</h2>
-            <p className="stack-lead text-brand-body">
-              What people ask about {service.name.toLowerCase()} around Cedar Falls, Waterloo, and Black Hawk County.
-            </p>
-            <FaqAccordion
-              items={serviceFaqs[service.slug].map((faq) => ({
-                q: faq.question,
-                a: faq.answer,
-              }))}
-            />
-            <FaqSectionCta
-              learnMoreHref={getServicePageHref(service.slug)}
-              learnMoreLabel={`Learn More About ${service.name}`}
-            />
-          </div>
-        </section>
-      ))}
+      <section className="section bg-white">
+        <div className="section-inner-narrow">
+          <h2 className="section-heading">Service FAQs</h2>
+          <p className="stack-lead text-brand-body">
+            Detailed answers for each service live on that service page, so this index stays focused on the questions
+            people ask before they hire us.
+          </p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {faqPageServices.map((service) => (
+              <li key={service.slug} id={service.slug}>
+                <Link
+                  href={getServicePageHref(service.slug)}
+                  className="flex items-center justify-between rounded-xl border border-black/[0.06] bg-brand-stone px-4 py-3.5 text-sm font-medium text-brand-dark transition-all hover:border-brand-gold/30"
+                >
+                  <span>{service.name} FAQs</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <RelatedContent groups={[{
         heading: 'Our Services',

@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Phone, MapPin, Check, Star, ChevronRight } from 'lucide-react'
-import { cities, getCityBySlug } from '@/lib/cities'
-import { generatePageMetadata, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph, siteConfig, webPageJsonLd, organizationRef } from '@/lib/metadata'
+import { getCityBySlug } from '@/lib/cities'
+import { isLiveCityHub, LIVE_CITY_HUB_SLUGS, SERVICE_AREA_PATH } from '@/lib/seo-consolidation'
+import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, siteConfig, webPageJsonLd, organizationRef } from '@/lib/metadata'
 import { CTA_COPY } from '@/lib/cta'
 import { siteImages, getCityHeroImage, getCityIntroImage, getCityWhyImage } from '@/lib/images'
-import { services, hardscapeFeatures, hardscapeServices, getCityServicePageHref, getHardscapeFeatureHref, allServices, getLegacyLandingPageHref } from '@/lib/services'
+import { services, hardscapeFeatures, hardscapeServices, getCityServicePageHref, getHardscapeFeatureHref, allServices } from '@/lib/services'
 import { getCityTrustPoints } from '@/lib/location-service-registry'
 import { getAllRelatedGroups, getProjectsForCityPage } from '@/lib/internal-linking'
 import RelatedContent from '@/components/sections/RelatedContent'
@@ -26,13 +27,13 @@ import LazyGoogleReviews from '@/components/ui/LazyGoogleReviews'
 type Props = { params: Promise<{ city: string }> }
 
 export async function generateStaticParams() {
-  return cities.map((c) => ({ city: c.slug }))
+  return LIVE_CITY_HUB_SLUGS.map((city) => ({ city }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city: citySlug } = await params
   const city = getCityBySlug(citySlug)
-  if (!city) return {}
+  if (!city || !isLiveCityHub(city.slug)) return {}
 
   return generatePageMetadata({
     title: city.metaTitle,
@@ -67,7 +68,7 @@ const trustPointIcons = {
 export default async function CityPage({ params }: Props) {
   const { city: citySlug } = await params
   const city = getCityBySlug(citySlug)
-  if (!city) notFound()
+  if (!city || !isLiveCityHub(city.slug)) notFound()
 
   const trustPoints = getCityTrustPoints(city).map((point) => ({
     ...point,
@@ -98,10 +99,6 @@ export default async function CityPage({ params }: Props) {
     },
   }
 
-  const faqJsonLd = faqPageJsonLd(
-    city.faqs.map((faq) => ({ question: faq.q, answer: faq.a })),
-  )
-
   const pageSchema = webPageJsonLd({
     name: city.metaTitle,
     description: city.metaDescription,
@@ -118,7 +115,6 @@ export default async function CityPage({ params }: Props) {
             jsonLdGraph(
               pageSchema,
               cityJsonLd,
-              faqJsonLd,
               breadcrumbJsonLd([
                 { name: 'Home', path: '/' },
                 { name: city.name, path: `/${city.slug}` },
@@ -260,9 +256,9 @@ export default async function CityPage({ params }: Props) {
                     <p className="mt-2 text-sm leading-relaxed text-brand-body">
                       {service.longDesc.slice(0, 180)}&hellip;
                     </p>
-                    {getLegacyLandingPageHref(service.slug) && city.slug !== 'cedar-falls' ? (
+                    {city.slug !== 'cedar-falls' ? (
                       <p className="mt-2 text-xs leading-relaxed text-brand-muted">
-                        Serving {city.name} — detailed landing is our Cedar Falls hardscape page (URL unchanged).
+                        Serving {city.name} from our Cedar Falls crew. Full scope and quotes live on the service page.
                       </p>
                     ) : null}
                     <div className="mt-6 grid gap-2 sm:flex sm:gap-3">
@@ -441,6 +437,17 @@ export default async function CityPage({ params }: Props) {
         animated
         quoteHref="#estimate"
       />
+      <section className="section-compact bg-white">
+        <FadeIn className="section-inner-narrow text-center">
+          <p className="text-brand-body">
+            We also serve nearby Black Hawk County towns.{' '}
+            <Link href={SERVICE_AREA_PATH} className="font-semibold text-brand-green-800 underline-offset-2 hover:underline">
+              See the full service area
+            </Link>
+            .
+          </p>
+        </FadeIn>
+      </section>
     </>
   )
 }

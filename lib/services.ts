@@ -256,28 +256,28 @@ export const hardscapeFeatures = [
     shortDesc:
       'Block and stone walls for slopes, erosion, and curb appeal that lasts.',
     href: '/services/retaining-walls',
-    oldHref: '/retaining-wall-in-cedar-falls',
+    oldHref: '/services/retaining-walls',
   },
   {
     slug: 'paver-patio',
     name: 'Paver Patios',
     shortDesc: 'Custom patios built to handle Iowa weather and daily use.',
     href: '/services/paver-patio',
-    oldHref: '/paver-patio-installation',
+    oldHref: '/services/paver-patio',
   },
   {
     slug: 'paver-driveway',
     name: 'Paver Driveways',
     shortDesc: 'Heavy-duty paver driveways built for vehicles and Iowa freeze-thaw.',
     href: '/services/paver-driveway',
-    oldHref: '/paver-driveway-cedar-falls',
+    oldHref: '/services/paver-driveway',
   },
   {
     slug: 'water-features',
     name: 'Water Features',
     shortDesc: 'Ponds and waterfalls that add movement and character to your yard.',
     href: '/services/ponds-water-features',
-    oldHref: '/cedar-falls-water-features',
+    oldHref: '/services/ponds-water-features',
   },
   {
     slug: 'outdoor-living',
@@ -288,29 +288,22 @@ export const hardscapeFeatures = [
   },
 ]
 
-/** Legacy SEO landing page URLs (preserved; linked from home/footer). */
-export const legacyLandingPageHrefs: Partial<Record<string, string>> = {
-  'retaining-walls': '/retaining-wall-in-cedar-falls',
-  'paver-patio': '/paver-patio-installation',
-  'paver-driveway': '/paver-driveway-cedar-falls',
-  'ponds-water-features': '/cedar-falls-water-features',
-}
+/**
+ * Legacy SEO landers now 301 to /services/{slug}. Kept as an empty map so
+ * older validators that iterate keys continue to compile.
+ */
+export const legacyLandingPageHrefs: Partial<Record<string, string>> = {}
 
-/** Ranking landing URLs linked from nav, footer, sitemap, and homepage hardscape cards. */
-export const RANKING_LANDING_PATHS = [
-  '/landscaping-services-in-cedar-falls',
-  '/retaining-wall-in-cedar-falls',
-  '/paver-patio-installation',
-  '/paver-driveway-cedar-falls',
-  '/cedar-falls-water-features',
-] as const
+/** Former ranking landers; canonicals are /services/* after consolidation. */
+export const RANKING_LANDING_PATHS = [] as const
 
 export function getServicePageHref(slug: string): string {
-  return getLegacyLandingPageHref(slug) ?? `/services/${slug}`
+  return `/services/${slug}`
 }
 
 export function getLegacyLandingPageHref(slug: string): string | undefined {
-  return legacyLandingPageHrefs[slug]
+  void slug
+  return undefined
 }
 
 /**
@@ -325,15 +318,10 @@ export const EXPLORATORY_CITY_SLUGS = new Set([
   'dike',
 ])
 
-/** City×service URL, ranking landing, or service canonical for exploratory markets. */
+/** City×service URLs are consolidated; always return the service canonical. */
 export function getCityServicePageHref(citySlug: string, serviceSlug: string): string {
-  const ranking = getLegacyLandingPageHref(serviceSlug)
-  if (ranking) return ranking
-  // Exploratory city×service pages are consolidated to /services/{slug}.
-  if (EXPLORATORY_CITY_SLUGS.has(citySlug)) {
-    return `/services/${serviceSlug}`
-  }
-  return `/${citySlug}/${serviceSlug}`
+  void citySlug
+  return `/services/${serviceSlug}`
 }
 
 const hardscapeCitySlugMap: Record<string, string> = {
@@ -344,15 +332,12 @@ const hardscapeCitySlugMap: Record<string, string> = {
   'outdoor-living': 'outdoor-living',
 }
 
-/** City hub cards: ranking landings win so we do not emit thin city×service duplicates. */
+/** City hub cards always point at the canonical /services/{slug} page. */
 export function getHardscapeFeatureHref(citySlug: string, featureSlug: string, legacyHref?: string): string {
+  void citySlug
+  void legacyHref
   const serviceSlug = hardscapeCitySlugMap[featureSlug] ?? featureSlug
-  const ranking = getLegacyLandingPageHref(serviceSlug) ?? legacyHref
-  if (ranking) return ranking
-  if (EXPLORATORY_CITY_SLUGS.has(citySlug)) {
-    return `/services/${serviceSlug}`
-  }
-  return `/${citySlug}/${serviceSlug}`
+  return `/services/${serviceSlug}`
 }
 
 export const hardscapeServices: Service[] = [
@@ -1114,7 +1099,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'Retaining walls are one of the most practical upgrades for sloped Cedar Falls and Waterloo properties. A properly installed wall stops soil erosion, protects foundations and driveways, and turns steep ground into flat, usable yard space for patios, gardens, or play areas.',
       'Iowa freeze-thaw cycles punish walls built without drainage. Every retaining wall we install includes gravel backfill, drain pipe, and proper base compaction (segmental block as the standard, natural stone as a premium option) so walls stand for decades. See a hillside Cedar Falls project for real constraints, then use the retaining wall cost guide when you are budgeting before the estimate visit.',
     ],
-    relatedBlogSlug: 'retaining-wall-cost-cedar-falls',
+    relatedBlogSlug: 'landscaping-costs-cedar-falls',
   },
   'paver-patio': {
     heading: 'Paver Patios Built for Iowa Weather',
@@ -1122,7 +1107,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'A paver patio is one of the best investments you can make in outdoor living. Unlike poured concrete, pavers flex through Iowa freeze-thaw without cracking, and individual units can be replaced if needed.',
       'We excavate to the right depth, compact the aggregate base in lifts, set edge restraint, and finish with polymeric joint sand. Natural stone, fire pits, and outdoor kitchen integration are available for complete outdoor living spaces that drain well and hold up through years of use.',
     ],
-    relatedBlogSlug: 'paver-patio-planning-guide',
+    relatedBlogSlug: 'patio-cost-guide-cedar-falls',
   },
   'paver-driveway': {
     heading: 'Paver Driveways Built for Vehicle Loads',
@@ -1152,7 +1137,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'Iowa storms do not wait for a convenient opening time. Our contracted commercial snow removal covers parking lots, drive lanes, entryways, sidewalks, and high-traffic walkways with plowing, hand work where equipment cannot go, and ice treatment so tenants, customers, and staff can get in safely.',
       'Property managers: the first call should tell us site address, property type, access notes (gates, dumpsters, loading docks), which surfaces must be clear by opening, and whether you need pre-treat or ice management. We map priority zones before winter, monitor forecasts, and dispatch by contract priority. Residential driveways and walkways stay available on seasonal contracts too. Seasonal pricing locks in before the first storm. Call (319) 464-1889 or request a commercial quote online. For contract terms, see our snow removal contracts guide; for a buying overview, see commercial snow removal in Cedar Falls.',
     ],
-    relatedBlogSlug: 'commercial-snow-removal-cedar-falls',
+    relatedBlogSlug: 'snow-removal-contracts-cedar-falls',
   },
   'landscape-design': {
     heading: 'Landscape Design Engagements for Cedar Falls and Waterloo',
@@ -1160,7 +1145,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'This page is for hiring a design engagement. Bring photos, a rough budget range, how you use the yard, and any drainage or access constraints. We create scaled site plans that account for sun, existing trees, drainage, views, and traffic flow for Cedar Falls and Waterloo lots.',
       'You leave with printed plans, plant lists sized for Iowa hardiness, hardscape placement, and a phased build timeline when you want to install over more than one season. Budget ranges for design fees live on the landscape design cost guide. Installation and hardscape hiring stay on their service pages.',
     ],
-    relatedBlogSlug: 'landscape-design-cost-cedar-falls',
+    relatedBlogSlug: 'landscaping-costs-cedar-falls',
   },
   'drainage': {
     heading: 'Solving Drainage Problems on Cedar Falls and Waterloo Properties',
@@ -1225,7 +1210,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'Commercial landscaping here means kept grounds: office parks, retail fronts, HOAs, apartments, and industrial lots that need mowing, bed care, and seasonal work on a written schedule across Cedar Falls, Waterloo, and Black Hawk County.',
       'One schedule, one invoice, one call for growing-season maintenance and hardscape add-ons. Winter plowing and ice management are scoped on the commercial snow removal page so property managers are not mixing summer grounds with storm contracts.',
     ],
-    relatedBlogSlug: 'commercial-snow-removal-cedar-falls',
+    relatedBlogSlug: 'snow-removal-contracts-cedar-falls',
   },
   'residential-landscaping': {
     heading: 'Full-Service Residential Landscaping in Cedar Falls, Waterloo, and Black Hawk County',
