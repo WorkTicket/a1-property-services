@@ -1264,6 +1264,10 @@
 /dunkerton/ponds-water-features/ /services/ponds-water-features 301
 
 # Thin or cannibalizing blog post consolidated to a live guide or service page
+/blog/retaining-wall-cost-cedar-falls /services/retaining-walls 301
+/blog/retaining-wall-cost-cedar-falls/ /services/retaining-walls 301
+
+# Thin or cannibalizing blog post consolidated to a live guide or service page
 /blog/retaining-wall-benefits-cedar-falls /services/retaining-walls 301
 /blog/retaining-wall-benefits-cedar-falls/ /services/retaining-walls 301
 

@@ -157,8 +157,8 @@ export default async function ServicePage({ params }: Props) {
         relatedBlogLabel={
           extended?.relatedBlogSlug === 'commercial-snow-removal-cedar-falls'
             ? 'Commercial snow removal buying guide'
-            : extended?.relatedBlogSlug === 'retaining-wall-cost-cedar-falls'
-              ? 'Retaining wall cost guide for Cedar Falls'
+            : extended?.relatedBlogSlug === 'landscaping-costs-cedar-falls'
+              ? 'Landscaping cost guide for Cedar Falls'
               : extended?.relatedBlogSlug === 'landscape-design-cost-cedar-falls'
                 ? 'Landscape design cost guide for Cedar Falls'
                 : extended?.relatedBlogSlug === 'yard-drainage-cost-cedar-falls'

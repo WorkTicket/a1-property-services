@@ -1099,7 +1099,7 @@ export const serviceExtendedContent: Record<string, ServiceExtendedContent> = {
       'Retaining walls are one of the most practical upgrades for sloped Cedar Falls and Waterloo properties. A properly installed wall stops soil erosion, protects foundations and driveways, and turns steep ground into flat, usable yard space for patios, gardens, or play areas.',
       'Iowa freeze-thaw cycles punish walls built without drainage. Every retaining wall we install includes gravel backfill, drain pipe, and proper base compaction (segmental block as the standard, natural stone as a premium option) so walls stand for decades. See a hillside Cedar Falls project for real constraints, then use the retaining wall cost guide when you are budgeting before the estimate visit.',
     ],
-    relatedBlogSlug: 'retaining-wall-cost-cedar-falls',
+    relatedBlogSlug: 'landscaping-costs-cedar-falls',
   },
   'paver-patio': {
     heading: 'Paver Patios Built for Iowa Weather',

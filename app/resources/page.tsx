@@ -58,7 +58,7 @@ const resources = [
   {
     title: 'How Much Does a Retaining Wall Cost in Cedar Falls?',
     description: 'Real local ranges for block and natural stone walls, and what actually drives the number.',
-    href: '/blog/retaining-wall-cost-cedar-falls',
+    href: '/blog/landscaping-costs-cedar-falls',
     category: 'Costs',
   },
   {
@@ -164,7 +164,7 @@ const resources = [
   {
     title: 'Why Retaining Walls Matter in Iowa',
     description: 'How a properly built wall stops erosion and creates usable space on sloped lots.',
-    href: '/blog/retaining-wall-cost-cedar-falls',
+    href: '/services/retaining-walls',
     category: 'Hardscaping',
   },
   // Lawn Care

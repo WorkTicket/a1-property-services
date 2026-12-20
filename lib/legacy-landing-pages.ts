@@ -151,8 +151,8 @@ export const legacyLandingPages: Record<string, LegacyLandingPage> = {
             description: 'Steep bank rebuilt with segmental block, drain tile, and a usable landing.',
           },
           {
-            href: '/blog/retaining-wall-cost-cedar-falls',
-            label: 'Retaining wall cost guide for Cedar Falls',
+            href: '/blog/landscaping-costs-cedar-falls',
+            label: 'Landscaping cost guide for Cedar Falls',
             description: 'What drives price: height, materials, access, drainage, and when engineering matters.',
           },
           {
