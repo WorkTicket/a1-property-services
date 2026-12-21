@@ -1,8 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/blog'
+import { learnArticles } from '@/lib/learn'
 import { siteConfig } from '@/lib/metadata'
 import { getSitemapUrls } from '@/lib/site-urls'
 import { LIVE_CITY_HUB_SET } from '@/lib/seo-consolidation'
+import { CONTENT_MODIFIED_DATE } from '@/lib/content-dates'
 
 export const dynamic = 'force-static'
 
@@ -30,13 +32,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency = 'yearly'
     } else if (isBlog) {
       const blogPost = blogPosts.find((p) => `/blog/${p.slug}` === path)
-      if (blogPost) lastModified = new Date(`${blogPost.date}T12:00:00Z`)
+      if (blogPost) lastModified = new Date(`${blogPost.dateModified}T12:00:00Z`)
       changeFrequency = 'yearly'
       priority = 0.5
     } else if (isLearn) {
+      const learnArticle = learnArticles.find((article) => `/learn/${article.slug}` === path)
+      if (learnArticle) lastModified = new Date(`${learnArticle.dateModified}T12:00:00Z`)
       changeFrequency = 'monthly'
       priority = 0.6
     } else if (isProject) {
+      lastModified = new Date(`${CONTENT_MODIFIED_DATE}T12:00:00Z`)
       changeFrequency = 'monthly'
       priority = 0.55
     } else if (isService) {

@@ -350,8 +350,14 @@ async function main() {
         error(`${urlPath}: Canonical must not use www host: ${canonical}`)
       }
     }
-    if (/"@type"\s*:\s*"HowTo"/.test(content) || /"@type"\s*:\s*"FAQPage"/.test(content)) {
-      error(`${urlPath}: Deprecated or ineligible HowTo/FAQPage JSON-LD is not allowed`)
+    if (/"@type"\s*:\s*"HowTo"/.test(content)) {
+      error(`${urlPath}: HowTo JSON-LD is not allowed`)
+    }
+    if (/"@type"\s*:\s*"FAQPage"/.test(content) && urlPath !== '/faqs') {
+      error(`${urlPath}: FAQPage JSON-LD is only allowed on /faqs`)
+    }
+    if (urlPath.startsWith('/gallery/') && /"@type"\s*:\s*"Product"/.test(content)) {
+      error(`${urlPath}: Fake Product JSON-LD is not allowed on gallery project pages`)
     }
     if (/Lawn Carein |Snow Removalin |Mowingin /.test(content)) {
       error(`${urlPath}: Concatenated H1 text detected`)

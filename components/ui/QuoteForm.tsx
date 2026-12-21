@@ -40,7 +40,7 @@ export type QuoteFormProps = {
   lockService?: boolean
   /**
    * Short path for landing pages: name + phone required;
-   * city/service hidden when defaulted; email/details behind a toggle.
+   * city/service hidden when defaulted; email/details stay in the HTML.
    */
   compact?: boolean
 }
@@ -48,6 +48,10 @@ export type QuoteFormProps = {
 const serviceOptions = allServices
   .filter((s) => s.slug !== 'preservation-restoration')
   .sort((a, b) => a.name.localeCompare(b.name))
+
+const TOOL_NAME = 'request_landscaping_estimate'
+const TOOL_DESCRIPTION =
+  'Request a free landscaping, hardscaping, lawn care, or tree service estimate from A1 Property Services in Cedar Falls & Waterloo, Iowa.'
 
 export default function QuoteForm({
   variant = 'light',
@@ -59,7 +63,6 @@ export default function QuoteForm({
 }: QuoteFormProps) {
   const isDark = variant === 'dark'
   const [serverError, setServerError] = useState('')
-  const [showMore, setShowMore] = useState(!compact)
   const hideCity = compact && Boolean(defaultCity) && lockService
   const lockedServiceLabel =
     serviceOptions.find((s) => s.slug === defaultService)?.name ??
@@ -69,6 +72,7 @@ export default function QuoteForm({
     register,
     handleSubmit,
     setFocus,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<QuoteFormData>({
     resolver: zodResolver(quoteSchema),
@@ -86,6 +90,14 @@ export default function QuoteForm({
   useEffect(() => {
     trackQuoteFormView(formLocation)
   }, [formLocation])
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const service = params.get('service')?.trim()
+    const city = params.get('city')?.trim()
+    if (service) setValue('service', service)
+    if (city) setValue('city', city)
+  }, [setValue])
 
   const fieldErrorProps = (name: keyof QuoteFormData, errorId: string) => {
     const message = errors[name]?.message
@@ -128,8 +140,6 @@ export default function QuoteForm({
         )
       }
 
-      // Flag for /thank-you generate_lead (reliable conversion). Also send
-      // form_submit with callback so the beacon isn't killed by the redirect.
       markLeadSubmitted(formLocation)
       trackFormSubmit('Quote Request', formLocation, {
         event_callback: () => {
@@ -155,18 +165,26 @@ export default function QuoteForm({
 
   return (
     <form
+      action={contactFormEndpoint}
+      method="post"
       onSubmit={handleSubmit(onSubmit, onInvalid)}
       className="space-y-4"
       noValidate
       aria-busy={isSubmitting || undefined}
+      toolname={TOOL_NAME}
+      tooldescription={TOOL_DESCRIPTION}
     >
+      <label htmlFor="quote-honey" className="sr-only">
+        Leave this field empty
+      </label>
       <input
+        id="quote-honey"
         type="text"
-        {...register('_honey')}
         tabIndex={-1}
         autoComplete="off"
         className="hidden"
         aria-hidden="true"
+        {...register('_honey')}
       />
 
       {compact && lockService && lockedServiceLabel ? (
@@ -189,6 +207,8 @@ export default function QuoteForm({
             type="text"
             placeholder="Your name"
             autoComplete="name"
+            required
+            toolparamdescription="Full name of the person requesting the estimate."
             className={inputClass}
             disabled={isSubmitting}
             {...register('name')}
@@ -210,6 +230,8 @@ export default function QuoteForm({
             type="tel"
             placeholder="Your phone number"
             autoComplete="tel"
+            required
+            toolparamdescription="Best phone number for a callback about the estimate."
             className={inputClass}
             disabled={isSubmitting}
             {...register('phone')}
@@ -223,33 +245,90 @@ export default function QuoteForm({
         </div>
       </div>
 
-      {hideCity ? <input type="hidden" {...register('city')} /> : null}
-      {lockService && defaultService ? <input type="hidden" {...register('service')} /> : null}
-
-      {compact && !hideCity ? (
-        <div>
-          <label htmlFor="quote-city" className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
-            City <span className="text-brand-gold">*</span>
+      {hideCity ? (
+        <>
+          <label htmlFor="quote-city" className="sr-only">
+            City
           </label>
-          <input
-            id="quote-city"
-            type="text"
-            placeholder="Cedar Falls"
-            autoComplete="address-level2"
-            className={inputClass}
-            disabled={isSubmitting}
-            {...register('city')}
-            {...fieldErrorProps('city', 'quote-city-error')}
-          />
-          {errors.city ? (
-            <p id="quote-city-error" className={errorClass} role="alert">
-              {errors.city.message}
-            </p>
+          <input id="quote-city" type="hidden" required {...register('city')} />
+        </>
+      ) : null}
+      {lockService && defaultService ? (
+        <>
+          <label htmlFor="quote-service" className="sr-only">
+            Service Needed
+          </label>
+          <input id="quote-service" type="hidden" required {...register('service')} />
+        </>
+      ) : null}
+
+      {!hideCity ? (
+        <div className={!compact ? 'grid gap-4 sm:grid-cols-2' : undefined}>
+          <div>
+            <label htmlFor="quote-city" className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
+              City <span className="text-brand-gold">*</span>
+            </label>
+            <input
+              id="quote-city"
+              type="text"
+              placeholder="Cedar Falls"
+              autoComplete="address-level2"
+              required
+              toolparamdescription="City where the landscaping or hardscaping work will be done, such as Cedar Falls or Waterloo."
+              className={inputClass}
+              disabled={isSubmitting}
+              {...register('city')}
+              {...fieldErrorProps('city', 'quote-city-error')}
+            />
+            {errors.city ? (
+              <p id="quote-city-error" className={errorClass} role="alert">
+                {errors.city.message}
+              </p>
+            ) : null}
+          </div>
+
+          {!compact ? (
+            <div>
+              <label htmlFor="quote-email" className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
+                Email Address
+              </label>
+              <input
+                id="quote-email"
+                type="email"
+                placeholder="your@email.com"
+                autoComplete="email"
+                toolparamdescription="Optional email address for the written estimate follow-up."
+                className={inputClass}
+                disabled={isSubmitting}
+                {...register('email')}
+                {...fieldErrorProps('email', 'quote-email-error')}
+              />
+              {errors.email ? (
+                <p id="quote-email-error" className={errorClass} role="alert">
+                  {errors.email.message}
+                </p>
+              ) : null}
+            </div>
           ) : null}
         </div>
       ) : null}
 
-      {compact && !lockService ? (
+      {lockService && defaultService ? (
+        <div>
+          <p className={`mb-1.5 text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
+            Service Needed
+          </p>
+          <p
+            className={`rounded-lg border px-4 py-3.5 text-sm ${
+              isDark
+                ? 'border-white/20 bg-white/10 text-white'
+                : 'border-black/10 bg-neutral-50 text-brand-dark'
+            }`}
+          >
+            {lockedServiceLabel ?? defaultService}
+          </p>
+        </div>
+      ) : (
         <div>
           <label
             htmlFor="quote-service"
@@ -259,6 +338,9 @@ export default function QuoteForm({
           </label>
           <select
             id="quote-service"
+            required
+            autoComplete="off"
+            toolparamdescription="The landscaping, hardscaping, lawn care, or tree service the estimate is for."
             className={inputClass}
             disabled={isSubmitting}
             {...register('service')}
@@ -278,175 +360,53 @@ export default function QuoteForm({
             </p>
           ) : null}
         </div>
+      )}
+
+      {compact ? (
+        <div>
+          <label
+            htmlFor="quote-email"
+            className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}
+          >
+            Email Address <span className={mutedClass}>(optional)</span>
+          </label>
+          <input
+            id="quote-email"
+            type="email"
+            placeholder="your@email.com"
+            autoComplete="email"
+            toolparamdescription="Optional email address for the written estimate follow-up."
+            className={inputClass}
+            disabled={isSubmitting}
+            {...register('email')}
+            {...fieldErrorProps('email', 'quote-email-error')}
+          />
+          {errors.email ? (
+            <p id="quote-email-error" className={errorClass} role="alert">
+              {errors.email.message}
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
-      {!compact ? (
-        <>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="quote-city" className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
-                City <span className="text-brand-gold">*</span>
-              </label>
-              <input
-                id="quote-city"
-                type="text"
-                placeholder="Cedar Falls"
-                autoComplete="address-level2"
-                className={inputClass}
-                disabled={isSubmitting}
-                {...register('city')}
-                {...fieldErrorProps('city', 'quote-city-error')}
-              />
-              {errors.city ? (
-                <p id="quote-city-error" className={errorClass} role="alert">
-                  {errors.city.message}
-                </p>
-              ) : null}
-            </div>
-
-            <div>
-              <label htmlFor="quote-email" className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
-                Email Address
-              </label>
-              <input
-                id="quote-email"
-                type="email"
-                placeholder="your@email.com"
-                autoComplete="email"
-                className={inputClass}
-                disabled={isSubmitting}
-                {...register('email')}
-                {...fieldErrorProps('email', 'quote-email-error')}
-              />
-              {errors.email ? (
-                <p id="quote-email-error" className={errorClass} role="alert">
-                  {errors.email.message}
-                </p>
-              ) : null}
-            </div>
-          </div>
-
-          {lockService && defaultService ? (
-            <div>
-              <p className={`mb-1.5 text-xs font-semibold uppercase tracking-wide ${labelClass}`}>
-                Service Needed
-              </p>
-              <p
-                className={`rounded-lg border px-4 py-3.5 text-sm ${
-                  isDark
-                    ? 'border-white/20 bg-white/10 text-white'
-                    : 'border-black/10 bg-neutral-50 text-brand-dark'
-                }`}
-              >
-                {lockedServiceLabel ?? defaultService}
-              </p>
-            </div>
-          ) : (
-            <div>
-              <label
-                htmlFor="quote-service"
-                className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}
-              >
-                Service Needed <span className="text-brand-gold">*</span>
-              </label>
-              <select
-                id="quote-service"
-                className={inputClass}
-                disabled={isSubmitting}
-                {...register('service')}
-                {...fieldErrorProps('service', 'quote-service-error')}
-              >
-                <option value="">Select a service</option>
-                {serviceOptions.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.name}
-                  </option>
-                ))}
-                <option value="other">Other</option>
-              </select>
-              {errors.service ? (
-                <p id="quote-service-error" className={errorClass} role="alert">
-                  {errors.service.message}
-                </p>
-              ) : null}
-            </div>
-          )}
-
-          <div>
-            <label
-              htmlFor="quote-details"
-              className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}
-            >
-              Project Details <span className={mutedClass}>(optional)</span>
-            </label>
-            <textarea
-              id="quote-details"
-              rows={3}
-              placeholder="Briefly describe your project..."
-              className={`${inputClass} min-h-[96px]`}
-              disabled={isSubmitting}
-              {...register('details')}
-            />
-          </div>
-        </>
-      ) : (
-        <>
-          {!showMore ? (
-            <button
-              type="button"
-              className={`text-sm font-semibold underline-offset-2 hover:underline ${
-                isDark ? 'text-white/80' : 'text-brand-green-800'
-              }`}
-              onClick={() => setShowMore(true)}
-            >
-              Add email or project details (optional)
-            </button>
-          ) : (
-            <div className="space-y-4">
-              <div>
-                <label
-                  htmlFor="quote-email"
-                  className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}
-                >
-                  Email Address <span className={mutedClass}>(optional)</span>
-                </label>
-                <input
-                  id="quote-email"
-                  type="email"
-                  placeholder="your@email.com"
-                  autoComplete="email"
-                  className={inputClass}
-                  disabled={isSubmitting}
-                  {...register('email')}
-                  {...fieldErrorProps('email', 'quote-email-error')}
-                />
-                {errors.email ? (
-                  <p id="quote-email-error" className={errorClass} role="alert">
-                    {errors.email.message}
-                  </p>
-                ) : null}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="quote-details"
-                  className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}
-                >
-                  Project Details <span className={mutedClass}>(optional)</span>
-                </label>
-                <textarea
-                  id="quote-details"
-                  rows={3}
-                  placeholder="Briefly describe your project..."
-                  className={`${inputClass} min-h-[96px]`}
-                  disabled={isSubmitting}
-                  {...register('details')}
-                />
-              </div>
-            </div>
-          )}
-        </>
-      )}
+      <div>
+        <label
+          htmlFor="quote-details"
+          className={`mb-1.5 block text-xs font-semibold uppercase tracking-wide ${labelClass}`}
+        >
+          Project Details <span className={mutedClass}>(optional)</span>
+        </label>
+        <textarea
+          id="quote-details"
+          rows={3}
+          placeholder="Briefly describe your project..."
+          autoComplete="off"
+          toolparamdescription="Optional notes about the yard, slope, patio, drainage, plants, or timeline."
+          className={`${inputClass} min-h-[96px]`}
+          disabled={isSubmitting}
+          {...register('details')}
+        />
+      </div>
 
       {serverError ? (
         <p className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">

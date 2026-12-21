@@ -220,10 +220,20 @@ export async function handleContact(request, env) {
     )
   }
 
+  const contentType = request.headers.get('content-type') || ''
+  const wantsHtml = (request.headers.get('accept') || '').includes('text/html')
   let body
   try {
-    body = await request.json()
+    if (contentType.includes('application/json')) {
+      body = await request.json()
+    } else {
+      const form = await request.formData()
+      body = Object.fromEntries(form.entries())
+    }
   } catch {
+    if (wantsHtml) {
+      return Response.redirect('https://a1pslandscape.com/contact', 303)
+    }
     return Response.json(
       { success: false, message: 'Invalid request body.' },
       { status: 400, headers: cors },
@@ -232,6 +242,9 @@ export async function handleContact(request, env) {
 
   const validation = validatePayload(body)
   if (!validation.ok) {
+    if (wantsHtml) {
+      return Response.redirect('https://a1pslandscape.com/contact', 303)
+    }
     return Response.json(
       { success: false, message: validation.message },
       { status: 400, headers: cors },
@@ -239,15 +252,25 @@ export async function handleContact(request, env) {
   }
 
   if (validation.honeypot) {
+    if (wantsHtml) {
+      return Response.redirect('https://a1pslandscape.com/thank-you', 303)
+    }
     return Response.json({ success: true }, { headers: cors })
   }
 
   const delivery = await sendViaCloudflareEmail(env, validation.data)
   if (!delivery.ok) {
+    if (wantsHtml) {
+      return Response.redirect('https://a1pslandscape.com/contact', 303)
+    }
     return Response.json(
       { success: false, message: delivery.message },
       { status: delivery.status ?? 502, headers: cors },
     )
+  }
+
+  if (wantsHtml) {
+    return Response.redirect('https://a1pslandscape.com/thank-you', 303)
   }
 
   return Response.json({ success: true }, { headers: cors })

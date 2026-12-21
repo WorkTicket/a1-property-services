@@ -654,7 +654,7 @@ export default function Navbar() {
       className="fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden bg-brand-dark lg:hidden"
       style={{ top: 'var(--header-offset)' }}
     >
-      <nav aria-label="Primary" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <nav aria-label="Primary navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <ul className="flex flex-col px-4 pb-4 pt-3 sm:px-5">
           <li>
             <NavLink
@@ -908,9 +908,11 @@ export default function Navbar() {
     <>
     <header
       ref={headerRef}
+      aria-label="Site header"
       className="fixed inset-x-0 top-0 z-50 overflow-visible border-b border-white/10 bg-brand-dark shadow-[0_8px_30px_-18px_rgba(13,13,13,0.45)] [transform:translateZ(0)]"
     >
       <nav
+        aria-label="Primary navigation"
         className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:items-stretch lg:gap-6 lg:px-8 lg:py-0"
       >
         <NavLink prefetch={false} href="/" className="flex min-w-0 items-center gap-3 lg:col-start-1 lg:row-start-1 lg:py-4">

@@ -109,7 +109,12 @@ export default function ServicesPage() {
               This is the hiring menu for Cedar Falls, Waterloo, and Black Hawk County: retaining walls, paver patios,
               driveways, water features, lawn care, and full installs. We plan every project around Iowa clay, freeze-thaw,
               and how water moves across local lots, from College Hill and North Cedar to downtown Waterloo. Every card
-              below opens that service page. Not sure which one you need? Jump to a category or request a free estimate.
+              below opens that service page. Not sure which one you need? Jump to a category, request a free estimate, or
+              open the{' '}
+              <Link href="/resources" className="font-semibold text-brand-green-800 underline-offset-2 hover:underline">
+                landscaping resources
+              </Link>{' '}
+              library.
             </p>
             <nav aria-label="Service categories" className="stack-cta flex flex-wrap items-center justify-center gap-2">
               {serviceNavGroups.map((group) => (
