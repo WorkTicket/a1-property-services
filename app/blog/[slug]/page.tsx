@@ -11,6 +11,7 @@ import {
   getWordCount,
 } from '@/lib/blog'
 import { generatePageMetadata, blogPostingJsonLd, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, siteConfig } from '@/lib/metadata'
+import { CONTENT_MODIFIED_TIME, formatContentDate } from '@/lib/content-dates'
 import { getAllRelatedGroups, getContentSegments } from '@/lib/internal-linking'
 import { getBlogPostImage } from '@/lib/content-images'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${post.slug}`,
     openGraphType: 'article',
     publishedTime: post.date,
+    modifiedTime: CONTENT_MODIFIED_TIME,
     ogImage: photo.src,
     ogImageAlt: photo.alt,
   })
@@ -67,11 +69,13 @@ export default async function BlogPostPage({ params }: Props) {
     path: `/blog/${post.slug}`,
     about: post.category,
     datePublished: post.date,
+    dateModified: post.dateModified,
     image: photo.src,
   })
 
   const blogSchema = blogPostingJsonLd({
     ...post,
+    dateModified: post.dateModified,
     image: photo.src,
     wordCount,
   })
@@ -96,7 +100,7 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <article>
-        <header className="relative overflow-hidden border-b border-black/5 bg-gradient-to-b from-brand-green-100 to-white pt-28 pb-12 md:pt-32 md:pb-16">
+        <header aria-label="Article" className="relative overflow-hidden border-b border-black/5 bg-gradient-to-b from-brand-green-100 to-white pt-28 pb-12 md:pt-32 md:pb-16">
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-green-800 via-brand-gold to-brand-green-700"
             aria-hidden
@@ -123,6 +127,13 @@ export default async function BlogPostPage({ params }: Props) {
                 ·
               </span>
               <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+              <span className="text-brand-body/30" aria-hidden>
+                ·
+              </span>
+              <span>
+                Last updated{' '}
+                <time dateTime={post.dateModified}>{formatContentDate(post.dateModified)}</time>
+              </span>
               <span className="text-brand-body/30" aria-hidden>
                 ·
               </span>

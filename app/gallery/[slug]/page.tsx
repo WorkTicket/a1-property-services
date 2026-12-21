@@ -48,6 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ogImage: project.after.src,
     ogImageAlt: project.after.alt,
     openGraphType: 'article',
+    modifiedTime: '2026-12-20T00:00:00-06:00',
+    publishedTime: '2026-09-06',
     absoluteTitle: true,
   })
 }
@@ -73,17 +75,23 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
     about: study.h1,
   })
 
-  const articleSchema = {
+  const galleryImages = [project.after.src, project.before?.src]
+    .filter(Boolean)
+    .map((src) => `${siteConfig.url}${src}`)
+
+  const creativeWorkSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'CreativeWork',
+    name: study.h1,
     headline: study.h1,
     description: study.description,
-    image: [project.after.src, project.before?.src].filter(Boolean).map((src) => `${siteConfig.url}${src}`),
-    author: { '@type': 'Organization', name: siteConfig.name },
+    image: galleryImages,
+    dateModified: '2026-12-20',
+    author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
     publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
     mainEntityOfPage: `${siteConfig.url}/gallery/${study.slug}`,
     about: service
-      ? { '@type': 'Thing', name: service.name, url: `${siteConfig.url}${serviceHref}` }
+      ? { '@type': 'Service', name: service.name, url: `${siteConfig.url}${serviceHref}` }
       : undefined,
     contentLocation: {
       '@type': 'City',
@@ -91,6 +99,27 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
       containedInPlace: { '@type': 'State', name: 'Iowa' },
     },
   }
+
+  const imageGallerySchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ImageGallery',
+    name: study.h1,
+    description: study.description,
+    url: `${siteConfig.url}/gallery/${study.slug}`,
+    dateModified: '2026-12-20',
+    image: galleryImages,
+  }
+
+  const serviceSchema = service
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: service.name,
+        url: `${siteConfig.url}${serviceHref}`,
+        provider: { '@type': 'LocalBusiness', name: siteConfig.name, url: siteConfig.url },
+        areaServed: 'Cedar Falls, Waterloo, and Black Hawk County, Iowa',
+      }
+    : null
 
   const faqs = [
     {
@@ -111,7 +140,9 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
           __html: JSON.stringify(
             jsonLdGraph(
               pageSchema,
-              articleSchema,
+              creativeWorkSchema,
+              imageGallerySchema,
+              ...(serviceSchema ? [serviceSchema] : []),
               imageObjectJsonLd({
                 url: `${siteConfig.url}${project.after.src}`,
                 caption: project.after.alt,
@@ -206,7 +237,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
             </FadeIn>
             {project.materials.length > 0 ? (
               <FadeIn>
-                <h2 className="font-display text-2xl font-bold text-brand-dark">Materials</h2>
+                <h2 className="font-display text-2xl font-bold text-brand-dark">What went into the build</h2>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed text-brand-body">
                   {project.materials.map((material) => (
                     <li key={material}>{material}</li>

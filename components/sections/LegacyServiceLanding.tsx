@@ -30,7 +30,7 @@ import { IMAGE_SIZES } from '@/lib/image-sizes'
 import FadeIn from '@/components/motion/FadeIn'
 import { StaggerContainer, StaggerItem } from '@/components/motion/Stagger'
 import LazyProjectPreviewGrid from '@/components/gallery/LazyProjectPreviewGrid'
-import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
+import QuoteForm from '@/components/ui/QuoteForm'
 import QuoteFormCard from '@/components/cta/QuoteFormCard'
 
 type LegacyServiceLandingProps = {
@@ -364,7 +364,7 @@ export default function LegacyServiceLanding({ page }: LegacyServiceLandingProps
 
             <FadeIn delay={0.1}>
               <QuoteFormCard>
-                <LazyQuoteForm
+                <QuoteForm
                   variant="light"
                   formLocation={formLocation}
                   defaultService={page.serviceSlug}

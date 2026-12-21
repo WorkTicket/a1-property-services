@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronRight, BookOpen, ShoppingCart, Scale, FileText } from 'lucide-react'
-import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd } from '@/lib/metadata'
+import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, articleJsonLd } from '@/lib/metadata'
+import { CONTENT_MODIFIED_TIME, formatContentDate } from '@/lib/content-dates'
 import { learnArticles, getLearnReadingTime, getRelatedLearnArticles } from '@/lib/learn'
 import { getLearnArticleImage } from '@/lib/content-images'
 import { IMAGE_SIZES } from '@/lib/image-sizes'
@@ -35,6 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: article.keywords,
     ogImage: photo.src,
     ogImageAlt: photo.alt,
+    openGraphType: 'article',
+    publishedTime: article.datePublished,
+    modifiedTime: CONTENT_MODIFIED_TIME,
   })
 }
 
@@ -78,6 +82,18 @@ export default async function LearnArticlePage({ params }: Props) {
     path: `/learn/${article.slug}`,
     about: article.categoryLabel,
     image: photo.src,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+  })
+
+  const articleSchema = articleJsonLd({
+    title: article.title,
+    excerpt: article.excerpt,
+    date: article.datePublished,
+    dateModified: article.dateModified,
+    slug: article.slug,
+    path: `/learn/${article.slug}`,
+    image: photo.src,
   })
 
   const Icon = categoryIcons[article.category] || FileText
@@ -90,6 +106,7 @@ export default async function LearnArticlePage({ params }: Props) {
           __html: JSON.stringify(
             jsonLdGraph(
               pageSchema,
+              articleSchema,
               breadcrumbJsonLd([
                 { name: 'Home', path: '/' },
                 { name: 'Learn', path: '/learn' },
@@ -117,6 +134,12 @@ export default async function LearnArticlePage({ params }: Props) {
             <span className="text-xs text-brand-body/60">{getLearnReadingTime(article)} read</span>
           </div>
           <h1 className="section-heading mt-4">{article.title}</h1>
+          <p className="mt-3 text-sm text-brand-muted">
+            Published {formatContentDate(article.datePublished)}
+            {' · '}
+            Last updated{' '}
+            <time dateTime={article.dateModified}>{formatContentDate(article.dateModified)}</time>
+          </p>
           <p className="stack-lead text-lg leading-relaxed text-brand-body">{article.excerpt}</p>
           <div className="media-frame relative stack-cta aspect-[16/9]">
             <ResponsiveImage

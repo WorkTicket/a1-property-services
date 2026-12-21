@@ -1,7 +1,7 @@
 import { Check, Phone } from 'lucide-react'
 import { siteConfig } from '@/lib/metadata'
 import TrackPhoneLink from '@/components/analytics/TrackPhoneLink'
-import LazyQuoteForm from '@/components/ui/LazyQuoteForm'
+import QuoteForm from '@/components/ui/QuoteForm'
 import QuoteFormCard from '@/components/cta/QuoteFormCard'
 
 type EstimateSectionProps = {
@@ -63,13 +63,8 @@ export default function EstimateSection({
             <p className="mt-1 text-sm text-brand-muted">
               Name and phone are enough. We&rsquo;ll take it from there.
             </p>
-            {/*
-              Server-owned height lock: PSI Slow 4G was expanding this card and
-              shoving footer.bg-brand-dark (~0.43 CLS). Keep overflow clipped so
-              even a late QuoteForm mount cannot change document flow.
-            */}
-            <div className="mt-6 h-[40rem] overflow-hidden lg:h-[36rem]">
-              <LazyQuoteForm
+            <div className="mt-6">
+              <QuoteForm
                 variant="light"
                 formLocation={formLocation}
                 defaultService={defaultService}

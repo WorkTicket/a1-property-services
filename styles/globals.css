@@ -75,6 +75,19 @@
     @apply outline-2 outline-offset-2 outline-brand-gold;
   }
 
+  a,
+  button,
+  summary,
+  select,
+  [role='button'],
+  input[type='submit'],
+  input[type='button'],
+  input[type='checkbox'],
+  input[type='radio'],
+  label[for] {
+    cursor: pointer;
+  }
+
   @keyframes fade-in-scale {
     0% { opacity: 0; transform: scale(0.92); }
     100% { opacity: 1; transform: scale(1); }
@@ -175,7 +188,7 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2;
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-gold-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2;
   }
 
   .btn-ghost {

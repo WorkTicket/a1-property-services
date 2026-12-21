@@ -70,6 +70,11 @@ export default function LearnPage() {
         <FadeIn className="section-inner-narrow">
           <p className="text-lg leading-relaxed text-brand-body">
             These are the questions people ask us on estimates. What a retaining wall actually costs. Why the lawn keeps dying in the same spot. How to read two bids that look nothing alike. We wrote them for Cedar Falls and Waterloo yards, not a generic climate chart.
+            For checklists and extra planning pages, browse the{' '}
+            <Link href="/resources" className="font-semibold text-brand-green-800 underline-offset-2 hover:underline">
+              landscaping resources
+            </Link>{' '}
+            library.
           </p>
         </FadeIn>
       </section>

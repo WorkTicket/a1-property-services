@@ -567,15 +567,26 @@ export function articleJsonLd(post: {
   title: string
   excerpt: string
   date: string
+  dateModified?: string
   slug: string
+  path?: string
+  image?: string
 }) {
+  const path = post.path ?? `/blog/${post.slug}`
+  const url = `${siteConfig.url}${path}`
+  const imageUrl = post.image
+    ? post.image.startsWith('http')
+      ? post.image
+      : `${siteConfig.url}${post.image}`
+    : `${siteConfig.url}/og-image.jpg`
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.dateModified ?? post.date,
+    image: schemaImageObject(imageUrl),
     author: { ...organizationRef(), url: siteConfig.url },
     publisher: {
       ...organizationRef(),
@@ -583,8 +594,8 @@ export function articleJsonLd(post: {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${siteConfig.url}/blog/${post.slug}`,
-      url: `${siteConfig.url}/blog/${post.slug}`,
+      '@id': url,
+      url,
     },
   }
 }
@@ -849,6 +860,7 @@ export function blogPostingJsonLd(post: {
   title: string
   excerpt: string
   date: string
+  dateModified?: string
   slug: string
   image?: string
   wordCount?: number
@@ -866,7 +878,7 @@ export function blogPostingJsonLd(post: {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.dateModified ?? post.date,
     author: { ...organizationRef(), url: siteConfig.url },
     publisher: {
       ...organizationRef(),

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
 import { Phone, Mail, MapPin, Check, Star, Shield, Clock } from 'lucide-react'
 import { generatePageMetadata, breadcrumbJsonLd, siteConfig, webPageJsonLd, jsonLdGraph, localBusinessRef } from '@/lib/metadata'
 import { siteImages } from '@/lib/images'
@@ -112,14 +111,7 @@ export default function ContactPage() {
               </div>
 
               <div className="stack-cta" id={ESTIMATE_ID} tabIndex={-1}>
-                <Suspense fallback={<div className="space-y-3" aria-hidden>
-                  <div className="h-12 rounded-lg bg-black/[0.04]" />
-                  <div className="h-12 rounded-lg bg-black/[0.04]" />
-                  <div className="h-12 rounded-lg bg-black/[0.04]" />
-                  <div className="h-12 rounded-lg bg-brand-gold/20" />
-                </div>}>
-                  <ContactQuoteForm />
-                </Suspense>
+                <ContactQuoteForm />
               </div>
             </FadeIn>
 

@@ -19,6 +19,7 @@ const companyLinks = [
 const resourceLinks = [
   { label: 'Blog', href: '/blog' },
   { label: 'Learn', href: '/learn' },
+  { label: 'Resources', href: '/resources' },
   { label: 'FAQs', href: '/faqs' },
   { label: 'Site Map', href: '/site-map' },
 ]

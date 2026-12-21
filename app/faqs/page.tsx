@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd } from '@/lib/metadata'
+import { generatePageMetadata, breadcrumbJsonLd, jsonLdGraph, webPageJsonLd, faqPageJsonLd } from '@/lib/metadata'
 import { getFaqPageServices, servicesHubFaqs, getServicePageHref } from '@/lib/services'
 import { getServiceLinksForFaq } from '@/lib/internal-linking'
 import { siteImages } from '@/lib/images'
@@ -35,6 +35,7 @@ export default function FaqsPage() {
           __html: JSON.stringify(
             jsonLdGraph(
               pageSchema,
+              faqPageJsonLd(servicesHubFaqs),
               breadcrumbJsonLd([
                 { name: 'Home', path: '/' },
                 { name: 'FAQs', path: '/faqs' },
@@ -56,6 +57,11 @@ export default function FaqsPage() {
         <div className="section-inner-narrow">
           <p className="text-lg leading-relaxed text-brand-body">
             Jump to a service for the nitty-gritty, or start with the general questions people ask before they hire us in Cedar Falls, Waterloo, and Black Hawk County.
+            For checklists and planning extras, see the{' '}
+            <Link href="/resources" className="font-semibold text-brand-green-800 underline-offset-2 hover:underline">
+              landscaping resources
+            </Link>{' '}
+            library.
           </p>
           <div className="stack-cta flex flex-wrap gap-3">
             {faqPageServices.map((s) => (

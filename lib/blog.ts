@@ -2,14 +2,20 @@ import { countWords, minutesFromWords } from './reading-time'
 import { newerBlogPosts } from './blog-posts-new'
 import { getBlogPostImage } from './content-images'
 import { BLOG_REDIRECTS, KEEP_BLOG_SET } from '@/lib/seo-consolidation'
+import { CONTENT_MODIFIED_DATE } from '@/lib/content-dates'
 
 export type BlogPost = {
   slug: string
   title: string
   excerpt: string
   date: string
+  dateModified?: string
   category: string
   content: string[]
+}
+
+export type PublishedBlogPost = BlogPost & {
+  dateModified: string
 }
 
 /** Posts that 301 to a live guide or service page. */
@@ -1440,15 +1446,18 @@ content: [
 },
 ]
 
-export const blogPosts: BlogPost[] = allBlogPosts.filter(
-  (post) => KEEP_BLOG_SET.has(post.slug) && !redirectedBlogSlugs.has(post.slug),
-)
+export const blogPosts: PublishedBlogPost[] = allBlogPosts
+  .filter((post) => KEEP_BLOG_SET.has(post.slug) && !redirectedBlogSlugs.has(post.slug))
+  .map((post) => ({
+    ...post,
+    dateModified: CONTENT_MODIFIED_DATE,
+  }))
 
 export const blogCategories = [...new Set(blogPosts.map((p) => p.category))].sort((a, b) =>
   a.localeCompare(b),
 )
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
+export function getPostBySlug(slug: string): PublishedBlogPost | undefined {
   return blogPosts.find((p) => p.slug === slug)
 }
 

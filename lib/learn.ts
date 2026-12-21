@@ -1,6 +1,7 @@
 import { countWords, minutesFromWords } from './reading-time'
 import { commercialLearnArticles } from './learn-commercial'
 import { KEEP_LEARN_SET } from '@/lib/seo-consolidation'
+import { CONTENT_MODIFIED_DATE, LEARN_PUBLISHED_DATE } from '@/lib/content-dates'
 
 export type LearnArticle = {
   slug: string
@@ -14,6 +15,13 @@ export type LearnArticle = {
   relatedFaqs: string[]
   keywords?: string[]
   faqs?: { question: string; answer: string }[]
+  datePublished?: string
+  dateModified?: string
+}
+
+export type PublishedLearnArticle = LearnArticle & {
+  datePublished: string
+  dateModified: string
 }
 
 export function getLearnReadingTime(article: LearnArticle): string {
@@ -26,7 +34,7 @@ export function getLearnReadingTime(article: LearnArticle): string {
   return `${minutesFromWords(words)} min`
 }
 
-export function getRelatedLearnArticles(slug: string, limit = 4): LearnArticle[] {
+export function getRelatedLearnArticles(slug: string, limit = 4): PublishedLearnArticle[] {
   const article = learnArticles.find((item) => item.slug === slug)
   const others = learnArticles.filter((item) => item.slug !== slug)
   if (!article) return others.slice(0, limit)
@@ -585,6 +593,10 @@ const allLearnArticles: LearnArticle[] = [
   },
 ] as LearnArticle[]
 
-export const learnArticles: LearnArticle[] = allLearnArticles.filter((article) =>
-  KEEP_LEARN_SET.has(article.slug),
-)
+export const learnArticles: PublishedLearnArticle[] = allLearnArticles
+  .filter((article) => KEEP_LEARN_SET.has(article.slug))
+  .map((article) => ({
+    ...article,
+    datePublished: article.datePublished ?? LEARN_PUBLISHED_DATE,
+    dateModified: CONTENT_MODIFIED_DATE,
+  }))

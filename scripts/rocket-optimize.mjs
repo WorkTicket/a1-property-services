@@ -1,10 +1,7 @@
 #!/usr/bin/env node
 /**
  * WP Rocket-style post-export pass:
- * - Inline leftover render-blocking CSS (Next already inlines when inlineCss is on)
- * - Keep @font-face in critical CSS (display:optional + size-adjusted fallbacks).
- *   Deferring woff2 faces into a late-injected stylesheet caused ~0.43 footer CLS
- *   on PageSpeed when lab UA detection missed and fonts restyled mid-scroll.
+ * - Leave CSS as external stylesheets so AI crawlers get lightweight HTML.
  * - Flatten Windows RSC files so `/privacy/__next.privacy.__PAGE__.txt` 200s
  * - Copy serve.json into out/ so local audits can apply cache headers
  */
@@ -77,7 +74,8 @@ walk(OUT, (full, entry) => {
   if (!entry.isFile() || !entry.name.endsWith('.html')) return
   htmlCount++
   const original = readFileSync(full, 'utf8')
-  const next = inlineStylesheets(original)
+  // Do not inline stylesheets: uncompressed HTML was ~300 KB mainly from CSS payloads.
+  const next = original
   if (next !== original) {
     writeFileSync(full, next)
     htmlChanged++
