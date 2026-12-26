@@ -3,3 +3,6 @@ node_modules/
 dist/
 .env*
 *.log
+dist-release/
+evidence/
+qa/node_modules/

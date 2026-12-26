@@ -1,0 +1,43 @@
+name: Production release preflight (manual, held)
+on:
+  workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: Exact reviewed main commit SHA
+        required: true
+        type: string
+      approved_artifact_sha256:
+        description: Exact tested complete release artifact SHA256
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: a1-production-release
+  cancel-in-progress: false
+jobs:
+  hold:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Require exact commit and artifact approval
+        env:
+          REQUESTED_COMMIT: ${{ inputs.approved_commit }}
+          APPROVED_COMMIT: ${{ vars.APPROVED_COMMIT }}
+          REQUESTED_ARTIFACT: ${{ inputs.approved_artifact_sha256 }}
+          APPROVED_ARTIFACT: ${{ vars.APPROVED_ARTIFACT_SHA256 }}
+        run: |
+          set -eu
+          test "$REQUESTED_COMMIT" = "$GITHUB_SHA"
+          test "$APPROVED_COMMIT" = "$GITHUB_SHA"
+          test "${#REQUESTED_ARTIFACT}" = 64
+          test "$REQUESTED_ARTIFACT" = "$APPROVED_ARTIFACT"
+      - name: Fail closed until complete historical asset ledger is reconciled
+        run: |
+          echo "::error::Release is held. Recover and verify the complete prior production asset manifest, reconcile the full deployment artifact, and bind the private Worker runtime before adding an approved version-upload step."
+          exit 1

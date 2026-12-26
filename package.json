@@ -3,10 +3,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "astro build",
+    "build": "node scripts/build.mjs preview",
     "dev": "astro dev",
     "check:source": "node scripts/check-source.mjs",
-    "test:build": "node scripts/check-source.mjs --build"
+    "test:build": "node scripts/check-source.mjs --release",
+    "build:release": "node scripts/build.mjs release",
+    "test:preview": "node scripts/check-source.mjs --preview"
   },
   "dependencies": {
     "astro": "7.5.3",

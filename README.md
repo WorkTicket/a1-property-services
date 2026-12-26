@@ -29,3 +29,21 @@ Source parity was checked against all 110 canonical page responses and the two p
 ## Release controls
 
 No deployment workflow, server secrets, Worker implementation, or production bindings are included. Do not publish this source automatically. The existing Cloudflare Worker, contact handling and redirect rules require separate release review. Future releases require explicit owner authorization, strict all-100 Lighthouse review, responsive/browser/accessibility and form/consent verification, and rollback readiness. Source synchronization is not production deployment.
+
+## QA
+
+`npm ci`, `npm run check:source`, `npm run build`, and `npm run test:preview` check
+the review build. `npm run build:release` followed by `npm run test:build`
+checks release HTML. The release artifact qualified by Lighthouse is tracked
+separately from the legacy-media archive. CI is read-only and does not deploy.
+
+## Production release workflow
+
+The manual release preflight intentionally fails closed. A production release
+requires an owner-approved exact commit and complete artifact digest, independent
+all-100 route/device evidence, a reconciled complete historic asset-path ledger,
+the verified original Worker runtime and binding configuration, plus a protected
+production reviewer environment. Current recovery has not verified the complete
+historical deployed asset manifest. Do not use the review artifact as a deployment
+payload. No production credentials, Worker runtime, raw QA logs, or authentication
+data are included in this public source repository.

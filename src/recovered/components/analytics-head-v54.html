@@ -1,0 +1,91 @@
+<script>
+(function () {
+  'use strict';
+  const w = window, d = document, root = d.documentElement;
+  if (root.dataset.a1Release !== 'production') return;
+  const id = root.dataset.a1GaId || '', key = 'a1_cookie_consent';
+  if (!/^G-[A-Z0-9]+$/i.test(id)) return;
+  const privacyBlocked = () => w.navigator.globalPrivacyControl === true || ['1','yes'].includes(String(w.navigator.doNotTrack || '').toLowerCase()) || ['1','yes'].includes(String(w.doNotTrack || '').toLowerCase()) || String(w.navigator.msDoNotTrack || '') === '1';
+  const consentValues = value => ({analytics_storage:value,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  const disabledKey = 'ga-disable-' + id;
+  let state = null, started = false, pageSent = false, formSent = false;
+  function canTrack() { return state === 'accepted' && !privacyBlocked(); }
+  // This must be an Arguments object, not a rest-parameter Array: Google's official gtag queue contract.
+  function gtag() { (w.dataLayer ||= []).push(arguments); }
+  const cleanPath = () => w.location.pathname.replace(/\/$/,'') || '/';
+  const pageParams = () => ({page_location:w.location.origin + cleanPath(),page_path:cleanPath(),page_title:d.title});
+  function track(name, params = {}) {
+    if (!canTrack() || !started) return false;
+    gtag('event', name, {...params,...pageParams(),send_to:id});
+    return true;
+  }
+  function currentFormView() {
+    if (formSent || !canTrack()) return;
+    const form = d.querySelector('form[data-a1-release-form]');
+    if (!form) return;
+    formSent = track('quote_form_view',{form_name:'Quote Request',form_location:form.dataset.formLocation || 'Contact'});
+  }
+  function currentPageView() {
+    if (pageSent || !canTrack()) return;
+    pageSent = track('page_view');
+    if (cleanPath() === '/contact') track('contact_page_view',{event_category:'conversion',event_label:'Contact Page'});
+    if (d.readyState !== 'loading') currentFormView();
+  }
+  function startMeasurement() {
+    if (!canTrack()) return;
+    w[disabledKey] = false;
+    if (!started) {
+      started = true;
+      w.dataLayer ||= [];
+      w.gtag = gtag;
+      gtag('consent','default',consentValues('denied'));
+      gtag('consent','update',consentValues('granted'));
+      gtag('js',new Date());
+      gtag('config',id,{send_page_view:false,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:w.location.origin+cleanPath()});
+      const tag = d.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      d.head.appendChild(tag);
+    } else {
+      gtag('consent','update',consentValues('granted'));
+    }
+    currentPageView();
+  }
+  function setConsent(next, save = true) {
+    if (privacyBlocked()) next = 'rejected';
+    if (next !== 'accepted' && next !== 'rejected') return;
+    const changed = state !== next;
+    state = next;
+    if (save && !privacyBlocked()) { try { w.localStorage.setItem(key,next); } catch {} }
+    if (next === 'accepted') { if (changed || !started) startMeasurement(); }
+    else {
+      w[disabledKey] = true;
+      pageSent = false; formSent = false;
+      if (started && changed) gtag('consent','update',consentValues('denied'));
+    }
+  }
+  // Register the capture handler at document parse time, before the deferred form module.
+  // A consented first click queues immediately; never intercept or delay the dialer, and never replay pre-consent clicks.
+  d.addEventListener('click', event => {
+    if (!event.isTrusted || !canTrack() || event.button !== 0) return;
+    const link = event.target?.closest?.('a[href^="tel:"]');
+    if (link) track('phone_click',{event_category:'engagement',event_label:'Phone',link_text:'Phone',outbound:false,transport_type:'beacon'});
+  }, {capture:true,passive:true});
+  w.A1Analytics = {track,canTrack,setConsent,get consent(){return state;}};
+  // No Google script request or tracking before consent; DNT/GPC overrides saved acceptance.
+  if (privacyBlocked()) setConsent('rejected',false);
+  else { try { const saved=w.localStorage.getItem(key); if (saved==='accepted'||saved==='rejected') setConsent(saved,false); } catch {} }
+  function bindConsentUI() {
+    const banner = d.querySelector('[data-a1-consent]');
+    const settings = d.querySelector('[data-a1-consent-settings]');
+    if (banner) {
+      banner.hidden = !!state;
+      banner.querySelector('[data-consent-accept]')?.addEventListener('click',()=>{setConsent('accepted');banner.hidden=true;});
+      banner.querySelector('[data-consent-reject]')?.addEventListener('click',()=>{setConsent('rejected');banner.hidden=true;});
+    }
+    settings?.addEventListener('click',()=>{if(banner)banner.hidden=false;});
+    currentFormView();
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded',bindConsentUI,{once:true}); else bindConsentUI();
+})();
+</script>

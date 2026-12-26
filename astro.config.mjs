@@ -1,2 +1,3 @@
 import {defineConfig} from 'astro/config';
-export default defineConfig({site:'https://a1pslandscape.com',output:'static',trailingSlash:'never',build:{format:'directory'}});
+const release = process.env.A1_RELEASE_BUILD === '1';
+export default defineConfig({site:'https://a1pslandscape.com',output:'static',trailingSlash:'never',outDir:release?'./dist-release':'./dist',build:{format:'directory'}});
