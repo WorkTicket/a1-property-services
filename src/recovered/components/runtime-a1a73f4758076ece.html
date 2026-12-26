@@ -1,0 +1,77 @@
+<div class="dock"><a href="tel:+13194641889">Call A1</a><a href="/contact">Free estimate <svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M9 5h10v10"></path></svg></a></div><script type="module">const b = document.querySelector('#menu-button'), n = document.querySelector('#main-nav');
+const drop = document.querySelector('.services-nav'), summary = drop?.querySelector('summary'), panel = drop?.querySelector('.service-menu'), subgroups = [...document.querySelectorAll('.service-subgroup')], mobile = window.matchMedia('(max-width:900px)');
+let hoverOpened = false, blocked = false, closeTimer;
+function clearClose() { window.clearTimeout(closeTimer); }
+function syncGroups() { for (const g of subgroups) {
+    const open = !mobile.matches;
+    if (g.open !== open)
+        g.open = open;
+} }
+function closeDrop() { clearClose(); if (drop)
+    drop.open = false; hoverOpened = false; blocked = !!drop?.matches(':hover'); }
+function close() { closeDrop(); b?.setAttribute('aria-expanded', 'false'); b?.setAttribute('aria-label', 'Open menu'); n?.classList.remove('open'); }
+function openDrop(hover) { clearClose(); syncGroups(); if (drop)
+    drop.open = true; hoverOpened = hover; blocked = false; }
+summary?.addEventListener('click', event => { if (event.defaultPrevented)
+    return; event.preventDefault(); if (drop?.open) {
+    if (hoverOpened && event.detail > 0) {
+        hoverOpened = false;
+        return;
+    }
+    closeDrop();
+}
+else
+    openDrop(false); });
+drop?.addEventListener('toggle', () => { if (drop?.open && !mobile.matches)
+    syncGroups(); });
+summary?.addEventListener('pointerenter', event => { if (mobile.matches || event.pointerType !== 'mouse' || blocked)
+    return; clearClose(); if (!drop?.open)
+    openDrop(true); });
+drop?.addEventListener('pointerenter', event => { if (!mobile.matches && event.pointerType === 'mouse')
+    clearClose(); });
+drop?.addEventListener('pointerleave', event => { if (mobile.matches || event.pointerType !== 'mouse')
+    return; blocked = false; clearClose(); if (hoverOpened)
+    closeTimer = window.setTimeout(() => { if (!panel?.contains(document.activeElement)) {
+        if (drop)
+            drop.open = false;
+        hoverOpened = false;
+    } }, 320); });
+mobile.addEventListener('change', () => { close(); blocked = false; syncGroups(); });
+b?.addEventListener('click', () => { if (b.getAttribute('aria-expanded') === 'true') {
+    close();
+    return;
+} b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-label', 'Close menu'); n?.classList.add('open'); });
+for (const g of subgroups)
+    g.addEventListener('toggle', () => { if (mobile.matches && g.open) {
+        for (const other of subgroups)
+            if (other !== g)
+                other.open = false;
+    } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') {
+    if (drop?.open) {
+        const group = document.activeElement?.closest('.service-subgroup');
+        if (mobile.matches && group?.open) {
+            group.open = false;
+            group.querySelector('summary')?.focus();
+            return;
+        }
+        closeDrop();
+        summary?.focus();
+        return;
+    }
+    if (n?.classList.contains('open')) {
+        close();
+        b?.focus();
+    }
+} });
+n?.addEventListener('click', e => { if (e.target?.closest('a[href]'))
+    close(); });
+const outside = (target) => target instanceof Node && !n?.contains(target) && !b?.contains(target);
+document.addEventListener('pointerdown', e => { if (drop?.open && !drop.contains(e.target))
+    closeDrop(); if (n?.classList.contains('open') && outside(e.target))
+    close(); });
+document.addEventListener('focusin', e => { if (drop?.open && !drop.contains(e.target))
+    closeDrop(); if (n?.classList.contains('open') && outside(e.target))
+    close(); });
+;!window.matchMedia(`(prefers-reduced-motion: reduce)`).matches&&`IntersectionObserver`in window&&window.addEventListener(`scroll`,function(){let e=new IntersectionObserver(t=>{for(let n of t){if(!n.isIntersecting)continue;let t=n.target;e.unobserve(t),n.boundingClientRect.bottom<100||n.boundingClientRect.top<0||(t.classList.add(`chapter-in`),t.addEventListener(`animationend`,()=>t.classList.remove(`chapter-in`),{once:!0}))}},{threshold:0,rootMargin:`0px 0px -8% 0px`});document.querySelectorAll(`main .section-head,main .care-layout>header,main .about-grid,main .local-grid,main .process-rail,main .work-spotlight,main .directory-layout>header`).forEach(t=>e.observe(t))},{once:!0,passive:!0});var c=document.querySelector(`.hero`),l=document.querySelector(`footer`);if(`IntersectionObserver`in window&&c){let e=!1,t=!1,n=()=>document.body.classList.toggle(`dock-show`,e&&!t);new IntersectionObserver(([t])=>{e=!t.isIntersecting&&t.boundingClientRect.bottom<=0,n()}).observe(c),l&&new IntersectionObserver(([e])=>{t=e.isIntersecting,n()}).observe(l)}</script><script type="module" src="/_astro/Base.astro_astro_type_script_index_1_lang.MLQhpktX.js"></script>
+</body></html>

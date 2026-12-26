@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="336" viewBox="0 0 596 336" role="img" aria-label="Conceptual landscape design plan showing house footprint, patio, planting beds and material swatches">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24242a"/><stop offset="1" stop-color="#111114"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a2b892"/><stop offset="1" stop-color="#607d53"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#bc986e"/><stop offset="1" stop-color="#88674b"/></linearGradient>
+<linearGradient id="leaves" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0c698"/><stop offset="1" stop-color="#53754d"/></linearGradient>
+<linearGradient id="canopy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#95ae78"/><stop offset=".55" stop-color="#6d925d"/><stop offset="1" stop-color="#3c6545"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5cdd0"/><stop offset="1" stop-color="#648388"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ed6862"/><stop offset="1" stop-color="#ae252c"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7f8"/><stop offset="1" stop-color="#aac2cc"/></linearGradient>
+<pattern id="gravel" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#91988e"/><path d="m1 2 3-1 3 2-1 3-4 1Z" fill="#b7bbae"/><path d="m8 6 3-1 1 3-4 2Z" fill="#757d74"/><path d="m0 9 4-1 2 2H0Z" fill="#ccd0bf"/></pattern>
+</defs><rect width="596" height="336" fill="url(#bg)"/>
+<g transform="translate(298 166) rotate(-10)"><rect x="-195" y="-114" width="390" height="228" rx="10" fill="#09090b" opacity=".6" transform="translate(6 11)"/><rect x="-195" y="-114" width="390" height="228" rx="10" fill="#a62c37"/><rect x="-184" y="-103" width="368" height="206" rx="5" fill="#ece8df"/>
+<rect x="-161" y="-81" width="326" height="166" fill="#b3c4a4" stroke="#788b70" stroke-width="1.6"/><path d="M-141-62H-35V-15H-65V12H-141Z" fill="#d4c7b3" stroke="#6d7069" stroke-width="2"/><path d="M-135-56H-42V-21H-72V4H-135Z" fill="none" stroke="#f6f1e7" stroke-width="2"/><path d="M-35-15H37V57H-65V12H-35Z" fill="#d8c5a3" stroke="#887b65" stroke-width="1.4"/><path d="M-56 12H37M-56 28H37M-56 43H37M-36-15V57M-16-15V57M4-15V57M24-15V57" fill="none" stroke="#9b896f" stroke-width=".8"/><path d="M37 22Q84 20 143 66L130 81Q77 42 37 38Z" fill="#e7dac0" stroke="#a79a81" stroke-width="1.4"/><path d="M71-65Q137-63 152-31L140-2Q92-22 60-40Z" fill="#816b51" stroke="#9d8968" stroke-width="1.2"/><path d="M-152 44Q-111 22-79 38L-85 74H-150Z" fill="#806753" stroke="#9d8968" stroke-width="1.2"/>
+<circle cx="76" cy="-52" r="12" fill="#65845b" stroke="#48684d" stroke-width="1.3"/><circle cx="73" cy="-56" r="6.959999999999999" fill="#90ac77"/>
+<circle cx="108" cy="-47" r="15" fill="#65845b" stroke="#48684d" stroke-width="1.3"/><circle cx="105" cy="-51" r="8.7" fill="#90ac77"/>
+<circle cx="132" cy="-26" r="12" fill="#65845b" stroke="#48684d" stroke-width="1.3"/><circle cx="129" cy="-30" r="6.959999999999999" fill="#90ac77"/>
+<circle cx="-131" cy="49" r="11" fill="#65845b" stroke="#48684d" stroke-width="1.3"/><circle cx="-134" cy="45" r="6.38" fill="#90ac77"/>
+<circle cx="-106" cy="55" r="13" fill="#65845b" stroke="#48684d" stroke-width="1.3"/><circle cx="-109" cy="51" r="7.539999999999999" fill="#90ac77"/>
+<circle cx="59" cy="-1" r="10" fill="#65845b" stroke="#48684d" stroke-width="1.3"/><circle cx="56" cy="-5" r="5.8" fill="#90ac77"/>
+<path d="M-160-87H165M-167-80V85M-163-87v5m328-5v5M-167-80h5m-5 165h5" fill="none" stroke="#777c75" stroke-width="1.2"/><path d="M151 65V39m-5 7 5-7 5 7" fill="none" stroke="#6e776d" stroke-width="1.5"/></g>
+<g transform="translate(458 75) rotate(30)"><rect x="-6" y="-60" width="12" height="110" rx="2" fill="#c42d3a"/><rect x="-6" y="-60" width="4" height="110" fill="#f07974"/><path d="M-6 50 0 67 6 50Z" fill="#d9c3a0"/><path d="M-2 61 0 67 2 61Z" fill="#37393b"/></g>
+<rect x="100" y="271" width="24" height="20" rx="2" fill="#aeb997" stroke="#e0d8c7" stroke-width="1"/>
+<rect x="127" y="271" width="24" height="20" rx="2" fill="#cfbda1" stroke="#e0d8c7" stroke-width="1"/>
+<rect x="154" y="271" width="24" height="20" rx="2" fill="#8d7357" stroke="#e0d8c7" stroke-width="1"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="336" viewBox="0 0 596 336" role="img" aria-label="A planted tree beside a prepared planting hole, staked for establishment">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24242a"/><stop offset="1" stop-color="#111114"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a2b892"/><stop offset="1" stop-color="#607d53"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#bc986e"/><stop offset="1" stop-color="#88674b"/></linearGradient>
+<linearGradient id="leaves" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0c698"/><stop offset="1" stop-color="#53754d"/></linearGradient>
+<linearGradient id="canopy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#95ae78"/><stop offset=".55" stop-color="#6d925d"/><stop offset="1" stop-color="#3c6545"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5cdd0"/><stop offset="1" stop-color="#648388"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ed6862"/><stop offset="1" stop-color="#ae252c"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7f8"/><stop offset="1" stop-color="#aac2cc"/></linearGradient>
+<pattern id="gravel" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#91988e"/><path d="m1 2 3-1 3 2-1 3-4 1Z" fill="#b7bbae"/><path d="m8 6 3-1 1 3-4 2Z" fill="#757d74"/><path d="m0 9 4-1 2 2H0Z" fill="#ccd0bf"/></pattern>
+</defs><rect width="596" height="336" fill="url(#bg)"/>
+<ellipse cx="298" cy="279" rx="206" ry="15" fill="#08080a" opacity=".55"/>
+<polygon points="78,182 285.36,279.92 285.36,265.92 78,168" fill="url(#soil)" stroke="#72573d" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="285.36,279.92 521.08,180.52 521.08,166.52 285.36,265.92" fill="#795d43" stroke="#72573d" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="78,168 313.72,68.6 521.08,166.52 285.36,265.92" fill="url(#grass)" stroke="#68725c" stroke-width="1" stroke-linejoin="round"/>
+<ellipse cx="311.16" cy="162.36" rx="47" ry="18" fill="#997c55" stroke="#6b5944" stroke-width="1"/>
+<ellipse cx="311.16" cy="161.36" rx="35" ry="13" fill="#74583d"/>
+<g transform="translate(311.16 161.36) scale(0.97)"><ellipse rx="24" ry="8" fill="#345138" opacity=".46"/><path d="M-4 1-2-35-12-48-9-50 0-41 5-61 8-58 6-30 6 1Z" fill="#a0825d" stroke="#64533e" stroke-width="1.2"/><path d="M1-1 1-34" stroke="#d2b88b" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M-27-43C-43-49-39-69-28-75C-27-93-11-103 2-96C16-108 36-95 37-80C49-72 44-55 34-48C29-34 12-32 3-39C-11-28-24-34-27-43Z" fill="#456f49" stroke="#385940" stroke-width="1.4"/><path d="M-29-48C-37-55-33-70-24-75C-18-92-6-94 3-90C18-99 33-88 32-77C41-67 32-54 22-48C11-37 1-46-7-43Z" fill="url(#canopy)"/><path d="M-24-61q16-7 20-22m7 33q7-15 18-21m-30-4q8-6 12-15" fill="none" stroke="#a9c094" stroke-width="1.5" opacity=".65"/>
+</g>
+<polyline points="274.96,166.04 274.96,122.04" fill="none" stroke="#b18e5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="346.28,158.17 346.28,114.17" fill="none" stroke="#b18e5f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="274.96,134.04 311.16,133.36 346.28,123.17" fill="none" stroke="#c9ba8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="304.74" cy="217.2" rx="29" ry="12" fill="#977755" stroke="#68533a" stroke-width="1"/>
+<ellipse cx="304.74" cy="217.2" rx="23" ry="9" fill="#634e38"/>
+<g transform="translate(430.08 174.0)"><ellipse cy="3" rx="23" ry="9" fill="#3e5039" opacity=".45"/><path d="M-17 0v-12q2-14 17-15 15 1 17 15V0Q0 14-17 0" fill="#c3a77e" stroke="#846a4e" stroke-width="1.2"/><path d="M-14-11 14 0M-8-24 8 5M8-24-8 5M14-11-14 0" stroke="#8e7554" stroke-width="1.2"/><path d="M0-27v-28m0 11-9-8m9-5 10-7" stroke="#987b52" stroke-width="3" stroke-linecap="round"/><path d="M-11-65q-13-6 0-16 12-6 20 3 15 6 5 18-13 6-25-5Z" fill="url(#leaves)" stroke="#54784e" stroke-width="1"/></g>
+</svg>
