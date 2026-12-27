@@ -1,5 +1,5 @@
 {
-  "artifact": "ff0b2a62ed0e1c3d426d42e83e4752a033cabb73f50e9e2c7e92c6c0e0bdd929",
+  "artifact": "f1adc85b66b2ad5b29633597a5872827a6dfc27ebc72c427b536bb406d61a86d",
   "files": {
     "backend/lib/migration-redirects.mjs": "422f51d88a90ed15cb0219f5ca1307610f4f54b648309d205d1d5875a3e04243",
     "backend/lib/robots-policy.mjs": "2db6e8120e6d6290ea8c380de0e0bd4f39dfa605f78596ffd32e23496f3aaa53",
@@ -86,7 +86,7 @@
     "dist-release/gallery/garage-side-retaining-wall-cedar-falls/index.html": "a14d6e3e268430955e42a7117399c9af1130292bd55d91a8b6c7d9d65988d2e6",
     "dist-release/gallery/herringbone-brick-paver-driveway-cedar-falls/index.html": "d05aae7e67db13f13eb99cc380208b29dc6b87bd714e5c33fc7e385e43f0040c",
     "dist-release/gallery/hillside-retaining-wall-cedar-falls/index.html": "bf0dde5337f3335bda3010a3bf5476079f51444e0589776a171a1f11c80412f6",
-    "dist-release/gallery/index.html": "32a4bc47bf878c97ba722d40bbca07bb772cae425b274d8e626940b4cab458f3",
+    "dist-release/gallery/index.html": "4b0dff7bd90f3873cb4b199b3574f5d38b20e5ccc6e6763e44209ff6091fde99",
     "dist-release/gallery/island-landscape-bed-cedar-falls/index.html": "fde0d7cbe058942dc76268df043cfaa76c7c642dd1c806092e5b12a4d51aa466",
     "dist-release/gallery/koi-pond-waterfall-cedar-falls/index.html": "cbb5f3d15ef0f72fd2273960e9fd74464950954a5b490e0ce9a04548118db234",
     "dist-release/gallery/modern-farmhouse-paver-driveway-cedar-falls/index.html": "d316e84222711a1445a24c88fd469ae5e50201507978c88d56de76e14a66eb50",
@@ -1023,8 +1023,11 @@
     "dist-release/terms/index.html": "05f455563d29d6d7380d53bf4dae502c20477e86a28e408d894228f0a6806321",
     "dist-release/thank-you/index.html": "59817141ec8894ac7d5c3e25e24e55bf2e029bb110662e0416698140c68bac36",
     "dist-release/waterloo/index.html": "adf5c9e42155a92546afcee273d2e677be2728132e3d40ea97407493f8e45a7f",
-    "paths.mjs": "1dea0d34621232b22730f7b7164dc3885f63cf3f264a1434deee271bdf665d41",
+    "paths.mjs": "84e7d49489e273e71359b9e43835b5fac3186dfe50048761cd3935ac7052e7fe",
     "production-entry.mjs": "4a702693eac03cc76103c41e5d16906c7bd5bf9403ecd4494a0c46e76c935fcc",
-    "wrangler.json": "afe88b46fce5d9bb566e4054e72063004fa168497747f770f6770bd52c1fb92f"
+    "wrangler.json": "afe88b46fce5d9bb566e4054e72063004fa168497747f770f6770bd52c1fb92f",
+    "dist-release/media/v55-gallery/wall-after-1-1440-18279732e9cb.avif": "18279732e9cba46b3a454b5bb40ed4a6ae35a6f84e6d71790baca607f569a9f8",
+    "dist-release/media/v55-gallery/wall-after-2-1440-af9f7e436846.avif": "af9f7e436846f4e881078ae19c6dccdfbf47de7319a5429aebf90733e30c2283",
+    "dist-release/media/v55-gallery/water-feature-image-4-1440-abdab5a91d9e.avif": "abdab5a91d9e391e6ce53fd57b4ea03568cd6d0703a0730f583ca3dc553e95a2"
   }
 }

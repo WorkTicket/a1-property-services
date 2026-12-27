@@ -29,3 +29,5 @@ Source parity was checked against all 110 canonical page responses and the two p
 ## Release controls
 
 This repository preserves all historic public Git media and reproduces the exact reviewed V54k deployment front end through the 900-item manifest-driven public subset. The original V53 Worker stays frozen as rollback and fallback, and new routing is qualified independently. See [the protected release procedure](runtime/RELEASE-PROCEDURE.md). Both CI and manual release verification are source-only; no workflow uploads or promotes production. Never submit real contact forms or analytics from a preview.
+
+V55 gallery review adds three high-DPR AVIF alternatives only. Current strict identity and version-safe deployment procedure are documented in runtime/RELEASE-PROCEDURE.md.

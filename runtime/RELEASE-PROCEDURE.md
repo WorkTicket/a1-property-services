@@ -1,3 +1,11 @@
+# V55 gallery-only review candidate
+
+V55 retains the previously deployed V54k frontend exactly except for three high-DPR AVIF alternatives on `/gallery`; all previous image and page URLs remain unchanged. The three source variants are 1440w, only requested within 375--500 CSS px and 2.75--3dppx. The candidate build selects 903 current public files, preserving all 6,895 historical tracked assets. The source-only manifest proves 1,028 compatibility package files and 1,015 frontend files: artifact SHA256 f1adc85b66b2ad5b29633597a5872827a6dfc27ebc72c427b536bb406d61a86d; manifest SHA256 ab56b805f82a7d87cd9babd835be851ccdfd3f363b958e00ae895f623b613337. Output is ignored runtime/compat-production-output-v55-gallery. Prior V54k manifest and exact source retained in Git history. No sitemap lastmod changes for equivalent photo encoding.
+
+The protected V54k Worker is already live. Do not reassign public routes or overwrite preserved V53 for this targeted update. If separately approved, use an inactive version upload on the exact existing A1 V54k wrapper, with identical ASSETS settings and V53 binding, verify module and asset hashes, no-send privately and rollback to last V54k version da2395c4-f355-4c3b-9181-e3a655dedfd7 / deployment d8e28e8f-e2a7-4afd-b870-d5d37f7bc97e, then explicitly promote only that verified version. Keep V53 fallback version unchanged. If inactive upload cannot be privately verified, HOLD. GitHub CI remains source-only.
+
+---
+
 # A1 V54k compatibility release (source-only)
 
 Approved editable V54k Astro source emits 110 canonical pages plus thank-you and 404. The release public subset is exactly 900 objects selected by the checked-in frozen SHA256 manifest; all 6,895 other historical public Git entries remain untouched. The generated subset is ignored, verified byte-for-byte and selected by Astro publicDir for build and dev. A new reviewed release requires a deliberately updated manifest and fresh applicable qualification. No historic production files were deleted.

@@ -9,3 +9,7 @@ qa/node_modules/
 
 /.a1-release-public/
 /runtime/compat-production-output/
+
+/runtime/compat-production-output-v55-gallery/
+
+/v55-gallery-qa/
