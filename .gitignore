@@ -6,3 +6,6 @@ dist/
 dist-release/
 evidence/
 qa/node_modules/
+
+/.a1-release-public/
+/runtime/compat-production-output/

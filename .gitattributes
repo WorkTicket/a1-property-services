@@ -1,0 +1,3 @@
+# Preserve exact reconstructed release bytes across Windows and Linux.
+* -text
+runtime/compat-production/** whitespace=cr-at-eol

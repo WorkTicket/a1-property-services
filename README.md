@@ -1,4 +1,4 @@
-# A1 Property Services — Astro website
+# A1 Property Services â€” Astro website
 
 Editable current website front end for [A1 Property Services](https://a1pslandscape.com/), built with Astro and pinned dependencies. This is a byte-equivalent reconstruction of the V53 public page output after removal of ephemeral Cloudflare-injected analytics/challenge scripts, not the missing original V53 component history. The previous Next.js implementation remains in Git history. See [SOURCE-PROVENANCE.md](SOURCE-PROVENANCE.md).
 
@@ -14,11 +14,11 @@ Use Node.js 24 LTS and the committed lockfile.
 
 ## Source architecture
 
-- `src/pages/` — Astro static route renderer.
-- `src/recovered/routes.json` — route and fragment inventory (110 canonical routes plus the thank-you and 404 pages).
-- `src/recovered/pages/` — editable per-route document metadata and main content.
-- `src/recovered/components/` — shared header, footer and browser-runtime HTML fragments.
-- `public/` — current verified public assets at their established URLs, crawler resources and retained historical public image/service-icon files.
+- `src/pages/` â€” Astro static route renderer.
+- `src/recovered/routes.json` â€” route and fragment inventory (110 canonical routes plus the thank-you and 404 pages).
+- `src/recovered/pages/` â€” editable per-route document metadata and main content.
+- `src/recovered/components/` â€” shared header, footer and browser-runtime HTML fragments.
+- `public/` â€” current verified public assets at their established URLs, crawler resources and retained historical public image/service-icon files.
 
 The public contact API and Cloudflare URL routing are separately managed. The current site contains live analytics/form integration in its source: use isolated mocked network requests and never submit real leads or send production analytics during local testing.
 
@@ -28,22 +28,4 @@ Source parity was checked against all 110 canonical page responses and the two p
 
 ## Release controls
 
-No deployment workflow, server secrets, Worker implementation, or production bindings are included. Do not publish this source automatically. The existing Cloudflare Worker, contact handling and redirect rules require separate release review. Future releases require explicit owner authorization, strict all-100 Lighthouse review, responsive/browser/accessibility and form/consent verification, and rollback readiness. Source synchronization is not production deployment.
-
-## QA
-
-`npm ci`, `npm run check:source`, `npm run build`, and `npm run test:preview` check
-the review build. `npm run build:release` followed by `npm run test:build`
-checks release HTML. The release artifact qualified by Lighthouse is tracked
-separately from the legacy-media archive. CI is read-only and does not deploy.
-
-## Production release workflow
-
-The manual release preflight intentionally fails closed. A production release
-requires an owner-approved exact commit and complete artifact digest, independent
-all-100 route/device evidence, a reconciled complete historic asset-path ledger,
-the verified original Worker runtime and binding configuration, plus a protected
-production reviewer environment. Current recovery has not verified the complete
-historical deployed asset manifest. Do not use the review artifact as a deployment
-payload. No production credentials, Worker runtime, raw QA logs, or authentication
-data are included in this public source repository.
+This repository preserves all historic public Git media and reproduces the exact reviewed V54k deployment front end through the 900-item manifest-driven public subset. The original V53 Worker stays frozen as rollback and fallback, and new routing is qualified independently. See [the protected release procedure](runtime/RELEASE-PROCEDURE.md). Both CI and manual release verification are source-only; no workflow uploads or promotes production. Never submit real contact forms or analytics from a preview.

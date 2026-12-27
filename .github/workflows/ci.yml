@@ -26,3 +26,5 @@ jobs:
       - run: npm run test:preview
       - run: npm run build:release
       - run: npm run test:build
+      - name: Reproduce exact reviewed compatibility package (no upload)
+        run: node runtime/build-compat-release.mjs

@@ -1,0 +1,26 @@
+{
+  "name": "a1-property-services-v54k",
+  "main": "production-entry.mjs",
+  "compatibility_date": "2025-07-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist-release",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "services": [
+    {
+      "binding": "V53",
+      "service": "a1-property-services"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
