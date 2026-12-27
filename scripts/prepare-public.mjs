@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const raw=fs.readFileSync('runtime/compat-production/package-manifest.json');
-assert.equal(hash(raw),'ab56b805f82a7d87cd9babd835be851ccdfd3f363b958e00ae895f623b613337');
+assert.equal(hash(raw),'9f7740ba1c4b38a73e7bedc548205982222e547159791c60283ac4a1f9e402e7');
 const m=JSON.parse(raw),routes=JSON.parse(fs.readFileSync('src/recovered/routes.json','utf8'));
 const pages=new Set(routes.map(r=>'dist-release/'+r.page+'.html'));
 assert.equal(pages.size,112);

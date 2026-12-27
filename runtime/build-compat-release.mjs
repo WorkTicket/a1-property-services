@@ -1,8 +1,8 @@
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-const base=path.resolve('runtime/compat-production'),out=path.resolve('runtime/compat-production-output-v55-gallery');
+const base=path.resolve('runtime/compat-production'),out=path.resolve('runtime/compat-production-output-v55-gallery-unrouted');
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const raw=fs.readFileSync(path.join(base,'package-manifest.json'));
-assert.equal(hash(raw),'ab56b805f82a7d87cd9babd835be851ccdfd3f363b958e00ae895f623b613337');
+assert.equal(hash(raw),'9f7740ba1c4b38a73e7bedc548205982222e547159791c60283ac4a1f9e402e7');
 const m=JSON.parse(raw);assert.equal(m.artifact,'f1adc85b66b2ad5b29633597a5872827a6dfc27ebc72c427b536bb406d61a86d');
 assert(!fs.existsSync(out),'Use a fresh output path; preserve previous evidence.');
 fs.mkdirSync(out,{recursive:true});for(const n of ['candidate-entry.mjs','production-entry.mjs','paths.mjs','wrangler.json'])fs.copyFileSync(path.join(base,n),path.join(out,n));

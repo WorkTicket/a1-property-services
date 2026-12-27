@@ -13,3 +13,5 @@ qa/node_modules/
 /runtime/compat-production-output-v55-gallery/
 
 /v55-gallery-qa/
+
+/runtime/compat-production-output-v55-gallery-unrouted/
